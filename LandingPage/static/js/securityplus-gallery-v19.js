@@ -145,15 +145,12 @@
     viewport.scrollLeft = zoom === 1 ? 0 : centerX * viewport.scrollWidth - viewport.clientWidth / 2;
     viewport.scrollTop = zoom === 1 ? 0 : centerY * viewport.scrollHeight - viewport.clientHeight / 2;
   }
-  function openPreview(button) {
-    if (swiped) { swiped = false; return; }
-    const img = slideImg;
+  function openPreview(button, img, heading, description = '') {
     if (!img || img.hidden || !img.naturalWidth) return;
     if (typeof viewer.showModal !== 'function') {
       window.open(img.currentSrc || img.src, '_blank', 'noopener');
       return;
     }
-    const [heading, description] = captions[displayed];
     opener = button;
     savedScroll = {x:window.scrollX,y:window.scrollY};
     zoom = 1;
@@ -162,6 +159,9 @@
     viewerImage.alt = img.alt;
     viewerTitle.textContent = heading;
     viewerCaption.textContent = description;
+    viewerCaption.hidden = !description;
+    if (description) viewer.setAttribute('aria-describedby', viewerCaption.id);
+    else viewer.removeAttribute('aria-describedby');
     viewerImage.src = img.currentSrc || img.src;
     viewer.showModal();
     document.documentElement.classList.add('sp-viewer-open');
@@ -169,8 +169,20 @@
     viewport.scrollLeft = viewport.scrollTop = 0;
     requestAnimationFrame(() => sizePreview(1));
   }
-  root.querySelectorAll('[data-sp-open-preview]').forEach(button => {
-    button.addEventListener('click', () => openPreview(button));
+  imageButton.addEventListener('click', () => {
+    if (swiped) { swiped = false; return; }
+    const [heading, description] = captions[displayed];
+    openPreview(imageButton, slideImg, heading, description);
+  });
+  root.querySelectorAll('.sp-proof-link').forEach(link => {
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+      const img = link.querySelector('img');
+      if (!img.naturalWidth || typeof viewer.showModal !== 'function') return;
+      event.preventDefault();
+      const caption = link.closest('figure').querySelector('figcaption').textContent;
+      openPreview(link, img, caption);
+    });
   });
   viewerImage.addEventListener('load', () => sizePreview());
   closePreview.addEventListener('click', () => viewer.close());

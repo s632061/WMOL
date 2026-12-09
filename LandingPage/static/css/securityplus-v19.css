@@ -53,3 +53,86 @@ html.sp-viewer-open:has(#securityplusPage),html.sp-viewer-open:has(#securityplus
  #securityplusPage .sp-screen,#securityplusPage .sp-tour-frame[data-shape="landscape"] .sp-screen {height:min(560px,calc((100vw - 90px)*2.06));}
 }
 @media(prefers-reduced-motion:reduce){#securityplusPage .sp-slide-description{transition:none;transform:none;}}
+
+#securityplusPage .sp-proof {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(8px, 2vw, 20px);
+  margin-block: 1rem;
+}
+#securityplusPage .sp-proof figure { min-width: 0; margin: 0; }
+#securityplusPage .sp-proof-link {
+  display: block;
+  overflow: hidden;
+  border: 1px solid #dbb8ae;
+  border-radius: 5px;
+  background: white;
+  cursor: zoom-in;
+}
+#securityplusPage .sp-proof-link:focus-visible { outline: 3px solid #b75040; outline-offset: 3px; }
+#securityplusPage .sp-proof img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  max-height: 235px;
+  object-fit: contain;
+}
+#securityplusPage .sp-proof figcaption { margin-top: .4rem; text-align: center; font-weight: 600; line-height: 1.35; }
+
+/* The single-column layout needs room for the tilted card and its offset shadow.
+   Percentage row gaps can extend past an auto-height grid in mobile WebKit. */
+@media (max-width: 900px) {
+  #securityplusPage .sp-hero { padding-bottom: 0; }
+  #securityplusPage .sp-hero-grid { row-gap: 0; }
+  #securityplusPage .sp-hero-stage {
+    --card-space: clamp(36px, 8vw, 48px);
+    margin-top: 0;
+    padding: var(--card-space) 20px calc(var(--card-space) + 16px);
+  }
+
+  #securityplusPage .sp-tour { padding-block: 28px; }
+  #securityplusPage .sp-tour-grid { row-gap: 32px; }
+  #securityplusPage .sp-tour-copy { width: 100%; margin: 0 auto; }
+  #securityplusPage .sp-tour-copy h2 { margin-bottom: 12px; }
+  #securityplusPage .sp-tour-copy h3 { margin-bottom: 6px; }
+  #securityplusPage .sp-slide-description { align-self: center; }
+  #securityplusPage .sp-slide-description p { margin-block: 0; }
+  #securityplusPage .sp-tour-controls {
+    justify-content: center;
+    align-items: center;
+    gap: 10px 12px;
+    margin-top: 14px;
+  }
+  #securityplusPage .sp-thumb-strip { align-self: center; }
+  #securityplusPage .sp-thumb {
+    height: auto;
+    min-height: 0;
+    grid-template-rows: 38px auto auto;
+    align-content: start;
+    gap: 3px;
+    padding: 5px 2px;
+  }
+  #securityplusPage .sp-thumb img { width: 38px; height: 38px; }
+  #securityplusPage .sp-thumb b { line-height: 1.1; }
+}
+
+/* Keep arrows and thumbnails on one row when they fit, then wrap them as groups. */
+@media (min-width: 375px) and (max-width: 570px) {
+  #securityplusPage .sp-tour-navigation {
+    grid-template-columns: 44px 84px 44px;
+    column-gap: 3px;
+  }
+  #securityplusPage .sp-tour-navigation .sp-tour-arrow { width: 44px; height: 44px; }
+  #securityplusPage .sp-dot-group {
+    width: 84px;
+    min-width: 0;
+    grid-template-rows: 44px 15px;
+  }
+  #securityplusPage .sp-dot-row { height: 44px; gap: 4px; }
+  #securityplusPage .sp-thumb-strip {
+    grid-template-columns: repeat(3, clamp(45px, 12vw, 55px));
+    gap: 4px;
+  }
+  #securityplusPage .sp-thumb { width: 100%; }
+}

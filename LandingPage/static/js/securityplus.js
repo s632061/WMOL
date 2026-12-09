@@ -3,8 +3,6 @@
  const root = document.getElementById('securityplusPage');if(!root)return;
  const config=window.WMOL_SECURITYPLUS_CONFIG || {};
  const base=config.assetBase || '/static/img/securityplus/';
- // Only publish verified download links for this app; disabled choices are visible but inert.
- root.querySelectorAll('[data-sp-platform]').forEach(a=>{const name=a.dataset.spPlatform,url=(config.downloads||{})[name]||'';if(url && /^https:\/\//i.test(url)){a.href=url;a.removeAttribute('aria-disabled');a.querySelector('small').textContent='Download';}else{a.removeAttribute('href');a.setAttribute('aria-disabled','true');a.querySelector('small').textContent='Coming soon';}});
  const heroImg=root.querySelector('[data-sp-hero-image]');
  if(heroImg && config.homeScreenshotReady){const test=new Image();test.onload=()=>{heroImg.src=test.src;heroImg.hidden=false;root.querySelector('[data-sp-hero-placeholder]').hidden=true;};test.src=base+(config.homeScreenshot||'home.png');}
  // The fixed-size screenshot gallery and viewer live in securityplus-gallery-v19.js.
