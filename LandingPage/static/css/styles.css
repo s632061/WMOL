@@ -20390,6 +20390,28 @@ html:root.wmol-phone-device #wmol-tools.tools-layout .tools-hub-density-surface 
 }
 html:root.wmol-phone-device #wmol-tools.tools-layout .tools-grid .tool-aws-benefits span {text-wrap:balance;}
 
+/* Keep the PASS audience on the title baseline whenever both fit.
+   Allow the label to move down as a unit at larger text sizes. */
+html:root.wmol-phone-device #wmol-tools.tools-layout .tools-hub-density-surface .tools-grid > .tool-icon-card--pass .tool-pass-heading-row {
+  flex-direction:row !important;
+  flex-wrap:wrap !important;
+  align-items:baseline !important;
+  gap:0 .35em !important;
+}
+html:root.wmol-phone-device #wmol-tools.tools-layout .tools-hub-density-surface .tools-grid > .tool-icon-card--pass .tool-pass-heading-row :is(.tool-icon-name--pass,.tool-pass-audience) {
+  flex:0 1 auto !important;
+  width:auto !important;
+  margin:0 !important;
+}
+html:root.wmol-phone-device #wmol-tools.tools-layout .tools-hub-density-surface .tools-grid > .tool-icon-card--pass .tool-pass-expanded-name {
+  margin-top:4px !important;
+}
+/* Use the full first line for the two longer labels. */
+html:root.wmol-phone-device #wmol-tools.tools-layout .tools-hub-density-surface .tools-grid > .tool-icon-card :is(.tool-pass-expanded-name,.tool-icon-kicker) {
+  text-wrap:wrap;
+  text-wrap:pretty;
+}
+
 /* Geometry and content share the same duration. Naming the group matters:
    styling only the old/new snapshots leaves the browser's shorter group morph. */
 html[data-wmol-nav-mode="morph"]::view-transition-group(med-rail),
