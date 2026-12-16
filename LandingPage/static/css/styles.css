@@ -19181,6 +19181,8 @@ html.wmol-phone-device #wmol-tools.tools-layout > .tools-hub {
   width: calc(100% - 24px) !important; max-width: calc(100% - 24px) !important;
   height: calc(var(--wmol-phone-visible-h, 100dvh) - 24px) !important;
   min-height: 0 !important; margin: 12px !important;
+  /* Allow for 12px of frame and 2px of border on either side. */
+  padding-inline: clamp(10px, calc(8.75% - 14px), 38.5px) !important;
   padding-top: max(14px, env(safe-area-inset-top, 0px)) !important;
   padding-bottom: max(22px, env(safe-area-inset-bottom, 0px)) !important;
   overflow-y: auto !important; overflow-x: hidden !important;
@@ -20318,16 +20320,17 @@ html:root:not(.wmol-phone-device) #wmol-landing.wmol-portrait-desktop #wmolArchi
   margin:calc(12px * var(--wmol-flow-mobile-scale)) auto calc(6px * var(--wmol-flow-mobile-scale)) !important;
 }
 
-/* Production-like phone measure: roughly two thirds of the viewport, with
-   readable fixed type and intact native pinch zoom. The Back row stays outside. */
+/* Share the navigation row's inner edges on phones. The hub supplies
+   both side insets, including in the portrait-width layout after rotation. */
 html:root.wmol-phone-device #wmol-tools.tools-layout > .tools-hub > .tools-hub-density-surface {
-  width:min(100%,calc(var(--wmol-phone-design-w,390px) * .65)) !important;
+  width:100% !important;
   max-width:100% !important;margin:0 auto !important;zoom:1 !important;
 }
 html:root.wmol-phone-device #wmol-tools.tools-layout .tools-hub-density-surface .tools-hub-hero,
 html:root.wmol-phone-device #wmol-tools.tools-layout .tools-hub-density-surface .tools-grid {
   width:100% !important;max-width:100% !important;margin-inline:auto !important;
 }
+html:root.wmol-phone-device #wmol-tools.tools-layout .tools-hub-density-surface .tools-hub-title::after {max-width:100%;}
 html:root.wmol-phone-device #wmol-tools.tools-layout .tools-hub-density-surface .tools-hub-title {
   font-size:clamp(25px,calc(var(--wmol-phone-design-w,390px) * .068),30px) !important;
   line-height:1.15 !important;white-space:normal !important;
@@ -20337,21 +20340,55 @@ html:root.wmol-phone-device #wmol-tools.tools-layout .tools-hub-density-surface 
 }
 html:root.wmol-phone-device #wmol-tools.tools-layout .tools-hub-density-surface .tools-grid {gap:16px !important;}
 html:root.wmol-phone-device #wmol-tools.tools-layout .tools-hub-density-surface .tools-grid .tool-icon-card[style*="--tool-phone-unit"] {
-  padding:16px !important;font-size:16px !important;min-height:var(--tool-card-min-height) !important;
+  padding:16px !important;font-size:16px !important;
+  /* Stop the square minimum growing past the old phone column's maximum.
+     Longer copy still sets its own height. */
+  min-height:min(var(--tool-card-min-height), 280px) !important;
 }
 html:root.wmol-phone-device #wmol-tools.tools-layout .tools-hub-density-surface .tools-grid .tool-icon-card .tool-icon-imgwrap {
   width:104px !important;max-width:100% !important;margin:0 0 12px !important;border-radius:16px !important;
 }
-html:root.wmol-phone-device #wmol-tools.tools-layout .tools-hub-density-surface .tools-grid .tool-icon-card :is(.tool-icon-name,.tool-pass-audience,.tool-icon-kicker,.tool-icon-desc,.tool-pass-description,.tool-aws-benefits) {
-  font-size:16px !important;line-height:1.35 !important;
+/* All five phone cards share their original wide-phone text measure.
+   A 430px phone used 245.5px of copy at 16px. Scale against the space
+   inside each card, allowing extra lines for narrow screens or larger text. */
+html:root.wmol-phone-device #wmol-tools.tools-layout .tools-hub-density-surface .tools-grid > .tool-icon-card[style*="--tool-phone-unit"] {
+  container-type:inline-size;
+  padding-inline:clamp(10px,calc(50% - 122px),16px) !important;
 }
-html:root.wmol-phone-device #wmol-tools.tools-layout .tools-hub-density-surface .tools-grid .tool-icon-card :is(.tool-pass-expanded-name,.tool-aws-expanded-name) {
-  font-size:14px !important;line-height:1.30 !important;
+html:root.wmol-phone-device #wmol-tools.tools-layout .tools-hub-density-surface .tools-grid > .tool-icon-card :is(
+  .tool-icon-name,.tool-icon-desc,.tool-pass-description,.tool-aws-benefits,
+  .tool-icon-kicker,.tool-pass-audience,.tool-pass-expanded-name,.tool-aws-expanded-name,.tool-shrm-audience,.tool-securityplus-audience
+) {
+  width:100% !important;
+  max-width:100% !important;
+  min-width:0 !important;
+  white-space:normal !important;
+  overflow-wrap:break-word !important;
+  font-family:"Times New Roman", Georgia, serif !important;
+  font-weight:400 !important;
+  font-size:16px !important;
+  font-size:clamp(16px,6.52cqi,21px) !important;
+  line-height:1.35 !important;
+  text-wrap:balance;
 }
-/* Give the smallest phones useful reading width without enlarging the type. */
-@media (max-width:360px) {
-  html:root.wmol-phone-device #wmol-tools.tools-layout > .tools-hub > .tools-hub-density-surface {width:100% !important;}
+html:root.wmol-phone-device #wmol-tools.tools-layout .tools-hub-density-surface .tools-grid > .tool-icon-card .tool-icon-name {
+  font-weight:700 !important;
 }
+html:root.wmol-phone-device #wmol-tools.tools-layout .tools-hub-density-surface .tools-grid > .tool-icon-card :is(
+  .tool-icon-kicker,.tool-pass-audience,.tool-pass-expanded-name,.tool-aws-expanded-name,.tool-shrm-audience,.tool-securityplus-audience
+) {
+  font-size:14px !important;
+  font-weight:600 !important;
+  font-size:clamp(14px,5.705cqi,18.375px) !important;
+  line-height:1.30 !important;
+}
+html:root.wmol-phone-device #wmol-tools.tools-layout .tools-hub-density-surface .tools-grid > .tool-icon-card :is(
+  .tool-icon-desc,.tool-pass-description,.tool-aws-benefits
+) {
+  margin:10px 0 0 !important;
+  text-wrap:pretty;
+}
+html:root.wmol-phone-device #wmol-tools.tools-layout .tools-grid .tool-aws-benefits span {text-wrap:balance;}
 
 /* Geometry and content share the same duration. Naming the group matters:
    styling only the old/new snapshots leaves the browser's shorter group morph. */
@@ -20411,7 +20448,7 @@ html:root.wmol-domains-controlled .home-viewport.domains-page .rail-gadgets :is(
   html:root.wmol-domains-controlled .home-viewport.domains-page .wml-home > .wml-rail {transition:none !important;}
 }
 
-html:root.wmol-phone-device #wmol-tools.tools-layout .tools-hub-density-surface .tools-hub-subtitle {font-size:14px !important;line-height:1.5 !important;}
+html:root.wmol-phone-device #wmol-tools.tools-layout .tools-hub-density-surface .tools-hub-subtitle {white-space:normal !important;text-wrap:balance !important;font-size:14px !important;line-height:1.5 !important;}
 
 /* Motion polish 28: the complete departure/return shares one snapshot timeline.
    The original long ease-out and stagger return without an empty waiting stage. */
@@ -20714,4 +20751,173 @@ html:root #wmol-medicine.medicine-layout .pass-page .pass-legal-document .pass-l
 }
 @media (prefers-reduced-motion:reduce) {
   html:root #wmol-medicine.medicine-layout .pass-page .pass-legal-chevron {transition:none;}
+}
+
+/* The third screen retains a full-size reading area between the title and the existing actions. */
+#wmol-landing #wmolWhyView #wmolStoryTitle {
+  line-height:1.08 !important; margin:0 auto var(--story-gap,18px) !important;
+  font-size:var(--story-title) !important; letter-spacing:-.016em !important;
+}
+#wmolStoryTitle span {display:block;}
+#wmol-landing #wmolWhyView #wmolStoryFrame {
+  position: relative !important; display:block !important; width:87% !important;
+  max-width:100% !important; margin:0 auto !important; padding:0 !important;
+}
+#wmol-landing:is(.wmol-phone-mode,.wmol-portrait-desktop) #wmolWhyView #wmolStoryFrame {width:100% !important;}
+#wmol-landing #wmolWhyView #wmolStory {
+  width:100% !important; max-width:none !important; height:auto; margin:0 auto !important;
+  position:relative; display:block; overflow-x:hidden !important; overflow-y:auto !important;
+  -webkit-overflow-scrolling:touch; touch-action:pan-y pinch-zoom; overscroll-behavior-y:contain;
+  scrollbar-width:none; padding:0 !important; outline:none; cursor:auto;
+  -webkit-mask-image:linear-gradient(180deg, transparent 0%, #000 var(--fade-top,0px),
+        #000 calc(100% - var(--fade-bottom,0px)), transparent 100%);
+  mask-image:linear-gradient(180deg, transparent 0%, #000 var(--fade-top,0px),
+        #000 calc(100% - var(--fade-bottom,0px)), transparent 100%);
+}
+#wmolStory::-webkit-scrollbar {display:none; width:0; height:0;}
+#wmolStoryFrame:has(#wmolStory:focus-visible) {outline:1px solid #c4a475; outline-offset:4px; border-radius:3px;}
+#wmol-landing #wmolWhyView #wmolStory .wmol-flow-proof-list {
+  display:flex !important; flex-direction:column; gap:var(--story-par-gap,16px);
+  padding:1px 0 3px !important; margin:auto !important; width:calc(100% - 72px) !important;
+  max-width:32em !important; font-size:var(--story-font) !important;
+}
+#wmol-landing.wmol-phone-mode #wmolWhyView #wmolStory .wmol-flow-proof-list {width:calc(100% - 40px) !important;}
+#wmol-landing #wmolWhyView #wmolStory .wmol-flow-proof-list p {
+  width:100% !important; max-width:none !important; margin:0 !important; padding:0 !important;
+  color:#e4d6c2 !important; font:400 var(--story-font)/1.39 Georgia,'Times New Roman',serif !important;
+  text-align:center !important; white-space:normal !important; text-wrap:balance;
+  overflow-wrap:break-word; user-select:text !important; -webkit-user-select:text !important;
+}
+#wmol-landing #wmolWhyView #wmolStory .wmol-flow-proof-list p.wmol-flow-proof-close {
+  color:#f1dbc0 !important; font-weight:700 !important;
+}
+#wmol-landing #wmolStoryRail {
+  position:absolute; top:2px; right:-8px; bottom:2px; width:28px;
+  touch-action:none; cursor:pointer; z-index:2;
+}
+#wmolStoryRail::before, #wmolStoryRail span {
+  position:absolute; display:block; left:50%; top:0; border-radius:9px;
+}
+#wmolStoryRail::before {
+  content:""; margin-left:-1px; width:2px; height:100%; background:rgba(180,145,95,.34);
+}
+#wmolStoryRail span {
+  margin-left:-2.5px; width:5px; background:linear-gradient(180deg,#d2ac74,#af8651);
+  box-shadow:inset 0 0 0 1px rgba(248,222,181,.12),0 1px 5px #130b0480;
+  cursor:grab; transform-origin:top center;
+}
+#wmolStoryRail[hidden] { display:none !important; }
+#wmolStoryRail:active span { cursor:grabbing; }
+@media (hover:hover) {#wmolStoryRail:hover span {background:#e1bb83;}}
+@media (forced-colors:active) {
+  #wmol-landing #wmolWhyView #wmolStory {scrollbar-width:auto; mask-image:none;}
+  #wmolStory::-webkit-scrollbar { display:block; width:auto; }
+  #wmol-landing #wmolStoryRail {display:none;}
+}
+
+#wmol-landing #wmolStory .wmol-keep{display:inline !important;white-space:nowrap !important;}
+
+/* Last homepage screen. Use the introduction's reading size throughout. */
+html:root #wmol-landing.wmol-landing.wmol-flow[data-step="3"] #wmolArchitectureView.wmol-flow-fit
+:is(.wmol-flow-copy, .wmol-flow-fit-context, .wmol-flow-fit-skills, .wmol-flow-mechanism-intro, .wmol-flow-mechanism > :where(strong), .wmol-flow-fit-close, .wmol-fit-motto) {
+  font-size: var(--fit-body-size, 1rem) !important;
+  line-height: var(--fit-leading, 1.3) !important;
+  white-space: normal !important;
+  text-wrap: balance !important;
+  margin-block: 0 !important;
+}
+html:root #wmol-landing.wmol-landing.wmol-flow[data-step="3"] #wmolArchitectureView.wmol-flow-fit .wmol-flow-title-large {
+  margin-bottom: calc(var(--fit-gap) + var(--fit-extra)) !important;
+}
+html:root #wmol-landing.wmol-landing.wmol-flow[data-step="3"] #wmolArchitectureView.wmol-flow-fit .wmol-flow-mechanism-intro {
+  margin-block: calc(var(--fit-gap) + .65 * var(--fit-extra)) calc(.55 * var(--fit-gap) + .6 * var(--fit-extra)) !important;
+}
+html:root #wmol-landing.wmol-landing.wmol-flow[data-step="3"] #wmolArchitectureView.wmol-flow-fit .wmol-flow-mechanism {
+  margin-block: 0 !important;
+  gap: calc(.36 * var(--fit-extra)) !important;
+}
+html:root #wmol-landing.wmol-landing.wmol-flow[data-step="3"] #wmolArchitectureView.wmol-flow-fit .wmol-flow-fit-close {
+  margin-top: calc(var(--fit-gap) + var(--fit-extra)) !important;
+  font-weight: 400 !important;
+}
+html:root #wmol-landing.wmol-landing.wmol-flow[data-step="3"] #wmolArchitectureView.wmol-flow-fit .wmol-fit-motto {
+  display: block !important;
+  margin-top: .16em !important;
+  color: #f1dbc0 !important;
+  font-weight: 700 !important;
+  letter-spacing: -.012em;
+}
+/* Place the five principles beside the copy on short landscape screens. */
+#wmol-landing #wmolArchitectureView.wmol-fit-landscape {
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 18px;
+  align-items: center;
+}
+#wmol-landing #wmolArchitectureView.wmol-fit-landscape .wmol-flow-mechanism {
+  grid-column: 2;
+  grid-row: 2 / 5;
+}
+html:root #wmol-landing.wmol-landing.wmol-flow[data-step="3"] #wmolArchitectureView.wmol-fit-landscape h1.wmol-flow-title-large {
+  grid-column: 1 / 3;
+  font-size: 24px !important;
+}
+/* Keep the opening lines clear of the curved inside edge of the arch. */
+html:root #wmol-landing.wmol-landing.wmol-flow[data-step="3"]:not(.wmol-phone-mode):not(.wmol-portrait-desktop) #wmolArchitectureView:not(.wmol-fit-landscape) .wmol-flow-fit-copy {
+  max-width: 84% !important;
+  margin-inline: auto !important;
+}
+html:root #wmol-landing.wmol-landing.wmol-flow[data-step="3"]:not(.wmol-phone-mode):not(.wmol-portrait-desktop) #wmolArchitectureView:not(.wmol-fit-landscape) .wmol-flow-fit-copy span {
+  display: inline !important;
+}
+
+/* Page two uses the same reading size as the other screens. */
+html:root #wmol-landing.wmol-landing.wmol-flow[data-step="1"] #wmolProblemView :is(h1,p) {
+  white-space:normal !important;
+  text-wrap:balance !important;
+  width:100% !important;
+  max-width:100% !important;
+  margin:0 auto !important;
+  padding:0 !important;
+}
+html:root #wmol-landing.wmol-landing.wmol-flow[data-step="1"] #wmolProblemView h1 {
+  font-size:var(--why-title) !important;
+  max-width:14.3em !important;
+  letter-spacing:-.02em !important;
+  line-height:1.08 !important;
+}
+html:root #wmol-landing.wmol-landing.wmol-flow[data-step="1"] #wmolProblemView p {
+  font-size:var(--why-text,1rem) !important;
+  line-height:var(--why-line,1.32) !important;
+  margin-top:var(--why-gap,1em) !important;
+}
+html:root #wmol-landing.wmol-landing.wmol-flow[data-step="1"] #wmolProblemView p.wmol-less {
+  font-weight:700 !important;
+  letter-spacing:-.012em !important;
+}
+html:root #wmol-landing.wmol-landing.wmol-flow[data-step="1"] #wmolProblemView p.wmol-less + p.wmol-less {
+  margin-top:var(--why-sep,.08em) !important;
+}
+html:root #wmol-landing.wmol-landing.wmol-flow[data-step="1"]:not(.wmol-phone-mode):not(.wmol-portrait-desktop) #wmolProblemView p {
+  max-width:min(85%,32em) !important;
+}
+
+#wmol-landing #wmolProblemView h1 span {display:block;}
+
+/* Match each headline and closing thought to the champagne tagline.
+   The reading color is the original ivory from the button labels. */
+#wmol-landing, .home-viewport.domains-page {
+  --wmol-ink: rgba(244,234,220,.94);
+  --wmol-accent: #f1dbc0;
+}
+#wmol-landing .wmol-flow-view :is(p, h2, .wmol-flow-mechanism strong),
+#wmol-landing #wmolWhyView #wmolStory .wmol-flow-proof-list p {
+  color:var(--wmol-ink) !important;
+}
+.home-viewport.domains-page .domains-prompt,
+#wmol-landing .wmol-flow-view h1,
+#wmol-landing .wmol-flow-view p.wmol-less,
+#wmol-landing #wmolHeroView .wmol-hero-close strong,
+#wmol-landing #wmolWhyView #wmolStory .wmol-flow-proof-list p.wmol-flow-proof-close,
+html:root #wmol-landing.wmol-landing.wmol-flow[data-step="3"] #wmolArchitectureView.wmol-flow-fit .wmol-fit-motto {
+  color:var(--wmol-accent) !important;
 }

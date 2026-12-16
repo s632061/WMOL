@@ -4,7 +4,7 @@
     <meta name="view-transition" content="same-origin">
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <link rel="stylesheet" href="/static/css/styles.css?v=wmol-pass-legal-aws-proof-44">
+    <link rel="stylesheet" href="/static/css/styles.css?v=wmol-tools-cards-50">
     <link rel="stylesheet" href="/static/css/navigation-polish.css?v=20261017-3">
     <link rel="stylesheet" href="/static/css/wmol-overscroll-v13.css?v=20261110-13">
     <link rel="stylesheet" href="/static/css/aws-preview.css?v=20261018-7">
@@ -393,6 +393,8 @@
       const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
       function fit(el) {
         if(!el.getClientRects().length)return;
+        // Let the Tools subtitle wrap naturally on narrow phones.
+        if (el.classList.contains('tools-hub-subtitle') && document.documentElement.classList.contains('wmol-phone-device')) return;
         if (el.classList.contains('wml-learning-tagline') && !document.documentElement.classList.contains('wmol-phone-device')) {
           ['font-size','white-space','text-wrap'].forEach(prop => el.style.removeProperty(prop));
           return;
