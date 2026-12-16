@@ -19181,6 +19181,8 @@ html.wmol-phone-device #wmol-tools.tools-layout > .tools-hub {
   width: calc(100% - 24px) !important; max-width: calc(100% - 24px) !important;
   height: calc(var(--wmol-phone-visible-h, 100dvh) - 24px) !important;
   min-height: 0 !important; margin: 12px !important;
+  /* Allow for 12px of frame and 2px of border on either side. */
+  padding-inline: clamp(10px, calc(8.75% - 14px), 38.5px) !important;
   padding-top: max(14px, env(safe-area-inset-top, 0px)) !important;
   padding-bottom: max(22px, env(safe-area-inset-bottom, 0px)) !important;
   overflow-y: auto !important; overflow-x: hidden !important;
@@ -20328,6 +20330,7 @@ html:root.wmol-phone-device #wmol-tools.tools-layout .tools-hub-density-surface 
 html:root.wmol-phone-device #wmol-tools.tools-layout .tools-hub-density-surface .tools-grid {
   width:100% !important;max-width:100% !important;margin-inline:auto !important;
 }
+html:root.wmol-phone-device #wmol-tools.tools-layout .tools-hub-density-surface .tools-hub-title::after {max-width:100%;}
 html:root.wmol-phone-device #wmol-tools.tools-layout .tools-hub-density-surface .tools-hub-title {
   font-size:clamp(25px,calc(var(--wmol-phone-design-w,390px) * .068),30px) !important;
   line-height:1.15 !important;white-space:normal !important;
@@ -20411,7 +20414,7 @@ html:root.wmol-domains-controlled .home-viewport.domains-page .rail-gadgets :is(
   html:root.wmol-domains-controlled .home-viewport.domains-page .wml-home > .wml-rail {transition:none !important;}
 }
 
-html:root.wmol-phone-device #wmol-tools.tools-layout .tools-hub-density-surface .tools-hub-subtitle {font-size:14px !important;line-height:1.5 !important;}
+html:root.wmol-phone-device #wmol-tools.tools-layout .tools-hub-density-surface .tools-hub-subtitle {white-space:normal !important;text-wrap:balance !important;font-size:14px !important;line-height:1.5 !important;}
 
 /* Motion polish 28: the complete departure/return shares one snapshot timeline.
    The original long ease-out and stagger return without an empty waiting stage. */
