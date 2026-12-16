@@ -74,23 +74,12 @@
 
     <!-- PAGE 2 — SO WHAT -->
     <div class="wmol-view wmol-flow-view wmol-flow-belief" id="wmolProblemView" aria-hidden="true">
-      <h1 class="wmol-flow-title wmol-flow-title-large">
-        Getting to a hard goal is already difficult enough.
-      </h1>
-
-      <p class="wmol-flow-lead">
-        Figuring out how to get there shouldn't be the hardest part.
-      </p>
-
-      <p class="wmol-flow-copy wmol-flow-copy-split">
-        <span>We've seen capable people waste a ridiculous amount of time figuring out</span>
-        <span>what matters, what comes first, how much to do, and what comes next.</span>
-      </p>
-
-      <p class="wmol-flow-payoff wmol-flow-payoff-split">
-        <span>So we built a way to reach your goals without you having to waste time or effort</span>
-        <span>on things that don't matter.</span>
-      </p>
+      <h1 class="wmol-flow-title wmol-flow-title-large"><span>Getting where you want to be</span> <span>is already hard enough.</span></h1>
+      <p class="wmol-flow-lead">You shouldn’t also have to figure out which resources to use, how to make sense of them, and how to get through it all without burning out.</p>
+      <p class="wmol-flow-copy">We take the time to work through all of that so you can spend more time learning what matters.</p>
+      <p class="wmol-flow-payoff wmol-less">Less time figuring out what to study.</p>
+      <p class="wmol-flow-payoff wmol-less">Less time putting everything in order.</p>
+      <p class="wmol-flow-payoff wmol-less">Less time wondering what to do next.</p>
     </div>
 
     <!-- PAGE 3 — FOR YOU -->
@@ -264,13 +253,13 @@
         const phone = root.classList.contains("wmol-phone-device");
         const mobile = phone || vw <= 700;
         const sideways = phone && root.classList.contains("wmol-phone-landscape");
-        const vh = sideways && step < 2 ? (parseFloat(getComputedStyle(root).getPropertyValue("--wmol-phone-layout-h")) || viewportHeight) : viewportHeight;
+        const vh = sideways && step === 0 ? (parseFloat(getComputedStyle(root).getPropertyValue("--wmol-phone-layout-h")) || viewportHeight) : viewportHeight;
         const designWidth = phone ? Math.min(vw, parseFloat(getComputedStyle(root).getPropertyValue("--wmol-phone-design-w")) || vw) : vw;
         const portraitDesktop = !mobile && vh > vw * 1.12;
         const mobileScale = portraitDesktop
           ? clamp(Math.min((vw - 56) / 390, (vh - 24) / 780), 1, 3.1)
           : clamp(designWidth / 390, 0.90, 1.06);
-        const proofWide = step >= 2 && vw>vh && vh<520 && vw>=540;
+        const proofWide = step >= 1 && vw>vh && vh<520 && vw>=540;
         const stacked = (mobile || portraitDesktop) && !proofWide;
         landing.classList.toggle("wmol-portrait-desktop", portraitDesktop);
         const desktopScale = mobile ? 1 : portraitDesktop
@@ -345,7 +334,7 @@
         }
         // Measure normal layout, not temporary entrance transforms. Scale text AND buttons
         // together only when the complete composition does not fit beneath the keystone.
-        if (stacked && step!==2) {
+        if (stacked && step!==2 && step!==1) {
           // Prefer two heading lines, but allow a third before making type unreadable.
           const heading = active.querySelector('.wmol-flow-title-large');
           if (heading) {
@@ -368,37 +357,41 @@
           }
         }
         if (window.wmolFitTaglines) window.wmolFitTaglines(landing);
-        const originalBeliefHeight = step === 1 ? inner.offsetHeight : 0;
         if (step === 1) {
-          // A restrained 12% increase for the complete belief text hierarchy.
-          // Keep buttons/arch unchanged; reduce the increase only if a phone needs room.
-          const metrics = [...active.querySelectorAll('.wmol-flow-title-large, .wmol-flow-lead, .wmol-flow-copy, .wmol-flow-payoff')].map(el => {
-            const css = getComputedStyle(el);
-            return {el, font:parseFloat(css.fontSize), line:parseFloat(css.lineHeight),
-              top:parseFloat(css.marginTop)||0, bottom:parseFloat(css.marginBottom)||0};
-          });
-          const apply = scale => metrics.forEach(m => put(m.el, {
-            'font-size':`${m.font*scale}px`, 'line-height':`${m.line*scale}px`,
-            'margin-top':`${m.top*scale}px`, 'margin-bottom':`${m.bottom*scale}px`
-          }));
-          let scale = 1.12;
-          apply(scale);
-          const reserve = parseFloat(getComputedStyle(landing).scrollPaddingBottom) || 20;
-          const budget = vh - stageTop - reserve;
-          if (phone && inner.offsetHeight > budget) {
-            apply(1);
-            scale = 1;
-            if (inner.offsetHeight <= budget) {
-              let low = 1, high = 1.12;
-              for (let i=0; i<10; i++) {
-                const mid = (low+high)/2; apply(mid);
-                if (inner.offsetHeight <= budget-1) low=mid; else high=mid;
-              }
-              scale=low;
-            }
-            apply(scale);
+          const size = Math.max(16,parseFloat(getComputedStyle(views[0].querySelector('.wmol-flow-copy')).fontSize));
+          const short = vh < 690;
+          const titleSize = proofWide ? 23 : stacked ? Math.max(22,Math.min(28*mobileScale, safeWidth / 12.3)) : 47.9 * desktopScale;
+          active.style.setProperty('--why-title', titleSize + 'px');
+          const titleLine = active.querySelector('h1 span');
+          const range = document.createRange(); range.selectNodeContents(titleLine);
+          titleLine.style.setProperty('white-space','nowrap','important');
+          const width = range.getBoundingClientRect().width;
+          if (width>safeWidth-2) active.style.setProperty('--why-title',(titleSize * (safeWidth-2)/width)+'px');
+          active.style.setProperty('--why-text',size + 'px');
+          active.style.setProperty('--why-line',short ? 1.19 : 1.32);
+          active.style.setProperty('--why-gap', (short ? 8 : Math.round(size*.68))+'px');
+          active.style.setProperty('--why-sep',short ? '0px' : '.09em');
+          const reserve = Math.max(24, parseFloat(getComputedStyle(landing).scrollPaddingBottom)||0) + 5;
+          const extra = Math.max(0,Math.min((vh-stageTop-inner.offsetHeight-74)/4,size*.8));
+          if (extra > 0) {
+            active.style.setProperty('--why-gap', ((short?8:Math.round(size*.68))+extra)+'px');
+            put(inner,{'gap':(buttonGap+extra)+'px'});
           }
-          landing.dataset.beliefTextFit=scale.toFixed(4);
+          if (stacked && vh-stageTop-inner.offsetHeight > 105) {
+            stageTop+=Math.min(42,(vh-stageTop-inner.offsetHeight-105)*.52);
+            landing.style.setProperty('--wmol-flow-stage-top',stageTop+'px');
+            put(inner,{'top':stageTop+'px'});
+          }
+          const maxTop = vh - inner.offsetHeight - reserve;
+          if (stageTop > maxTop) {
+            stageTop = Math.max(4,maxTop);
+            const target = Math.max(0,(stageTop-topGap-keyTop)*1200/215);
+            const width = Math.max(target,safeWidth*1.60);
+            landing.style.setProperty('--wmol-flow-stage-top',stageTop+'px');
+            put(arch,{'width':width+'px','top':(keyTop-target/12)+'px',
+              'transform':'translateX(-50%) scaleY('+(target/width)+')','transform-origin':'top center'});
+            put(inner,{'top':stageTop+'px'});
+          }
         }
         if (step === 2) {
           // Match the full-size home introduction, preserving both nav targets.
@@ -473,7 +466,7 @@
         }
         const naturalHeight = inner.offsetHeight;
         // Hide decorative overflow only when every line and the last button fit.
-        if (step === 3 && stageTop + naturalHeight + 6 < vh) {
+        if ((step === 3 || step === 1) && stageTop + naturalHeight + 6 < vh) {
           put(landing, {'overflow-x':'clip','overflow-y':'clip'});
         }
         // On shorter phones, use the space above the headline before asking the
@@ -498,15 +491,13 @@
         // rather than concealing lines inside an independently scrollable text box.
         // Phones keep readable, consistent type and scroll as one page if needed.
         // Do not undo the requested enlargement by squeezing everything back to one screen.
-        const appliedFit = (mobile || step >= 2) ? 1 : Math.max(portraitDesktop ? 0.76 : 0.64, fit);
+        const appliedFit = (mobile || step >= 1) ? 1 : Math.max(portraitDesktop ? 0.76 : 0.64, fit);
         put(inner, {"transform":`translateX(-50%) scale(${appliedFit})`});
         // On roomy landscape screens, balance the visible keystone/text/controls
         // as one group. The laptop reference is left at its original top anchor.
         const largeBalance = !mobile && !portraitDesktop
           ? clamp((vw - 1560) / 360, 0, 1) * clamp((vh - 760) / 200, 0, 1) : 0;
-        const originalBeliefFit = Math.max(portraitDesktop ? .76 : .64, Math.min(1, (available - 1) / Math.max(1, originalBeliefHeight)));
-        // Text enlargement does not reposition the existing arch on wide desktops.
-        const balanceHeight = step === 1 && !mobile ? originalBeliefHeight * originalBeliefFit : naturalHeight * appliedFit;
+        const balanceHeight = naturalHeight * appliedFit;
         const compositionBottom = Math.max(stageTop + balanceHeight, keyTop + visibleArchHeight);
         const occupied = compositionBottom - keyTop;
         const shift = Math.max(0, (vh - occupied) / 2 - keyTop) * largeBalance;

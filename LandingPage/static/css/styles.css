@@ -20832,3 +20832,55 @@ html:root #wmol-landing.wmol-landing.wmol-flow[data-step="3"]:not(.wmol-phone-mo
 html:root #wmol-landing.wmol-landing.wmol-flow[data-step="3"]:not(.wmol-phone-mode):not(.wmol-portrait-desktop) #wmolArchitectureView:not(.wmol-fit-landscape) .wmol-flow-fit-copy span {
   display: inline !important;
 }
+
+/* Page two uses the same reading size as the other screens. */
+html:root #wmol-landing.wmol-landing.wmol-flow[data-step="1"] #wmolProblemView :is(h1,p) {
+  white-space:normal !important;
+  text-wrap:balance !important;
+  width:100% !important;
+  max-width:100% !important;
+  margin:0 auto !important;
+  padding:0 !important;
+}
+html:root #wmol-landing.wmol-landing.wmol-flow[data-step="1"] #wmolProblemView h1 {
+  font-size:var(--why-title) !important;
+  max-width:14.3em !important;
+  letter-spacing:-.02em !important;
+  line-height:1.08 !important;
+}
+html:root #wmol-landing.wmol-landing.wmol-flow[data-step="1"] #wmolProblemView p {
+  font-size:var(--why-text,1rem) !important;
+  line-height:var(--why-line,1.32) !important;
+  margin-top:var(--why-gap,1em) !important;
+}
+html:root #wmol-landing.wmol-landing.wmol-flow[data-step="1"] #wmolProblemView p.wmol-less {
+  font-weight:700 !important;
+  letter-spacing:-.012em !important;
+}
+html:root #wmol-landing.wmol-landing.wmol-flow[data-step="1"] #wmolProblemView p.wmol-less + p.wmol-less {
+  margin-top:var(--why-sep,.08em) !important;
+}
+html:root #wmol-landing.wmol-landing.wmol-flow[data-step="1"]:not(.wmol-phone-mode):not(.wmol-portrait-desktop) #wmolProblemView p {
+  max-width:min(85%,32em) !important;
+}
+
+#wmol-landing #wmolProblemView h1 span {display:block;}
+
+/* Match each headline and closing thought to the champagne tagline.
+   The reading color is the original ivory from the button labels. */
+#wmol-landing, .home-viewport.domains-page {
+  --wmol-ink: rgba(244,234,220,.94);
+  --wmol-accent: #f1dbc0;
+}
+#wmol-landing .wmol-flow-view :is(p, h2, .wmol-flow-mechanism strong),
+#wmol-landing #wmolWhyView #wmolStory .wmol-flow-proof-list p {
+  color:var(--wmol-ink) !important;
+}
+.home-viewport.domains-page .domains-prompt,
+#wmol-landing .wmol-flow-view h1,
+#wmol-landing .wmol-flow-view p.wmol-less,
+#wmol-landing #wmolHeroView .wmol-hero-close strong,
+#wmol-landing #wmolWhyView #wmolStory .wmol-flow-proof-list p.wmol-flow-proof-close,
+html:root #wmol-landing.wmol-landing.wmol-flow[data-step="3"] #wmolArchitectureView.wmol-flow-fit .wmol-fit-motto {
+  color:var(--wmol-accent) !important;
+}
