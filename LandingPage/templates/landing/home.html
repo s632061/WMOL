@@ -121,11 +121,11 @@
       </h1>
 
       <p class="wmol-flow-copy wmol-flow-fit-copy">
-        <span class="wmol-flow-fit-context">We may all start in different places, but we all use the same skills to get where we<br class="wmol-fit-want-break"> want:</span>
+        <span class="wmol-flow-fit-context">We may all start in different places, but we all use the same skills to get where we want:</span>
         <span class="wmol-flow-fit-skills">learning, adapting, practicing, recovering, and moving forward.</span>
       </p>
 
-      <p class="wmol-flow-mechanism-intro">WMOL puts all of these skills in the:</p>
+      <p class="wmol-flow-mechanism-intro">All WMOL does is put those skills in the:</p>
 
       <div class="wmol-flow-mechanism" aria-label="WMOL guidance mechanism">
         <strong>Right Place</strong>
@@ -136,7 +136,8 @@
       </div>
 
       <p class="wmol-flow-payoff wmol-flow-fit-close">
-        If you have a goal but aren't sure how to get there, we'll figure it out ourselves and create a system you can follow to reach your goal while spending less time and energy on what doesn't matter.
+        So you spend time only on what’s important and always know what to do next.
+        <strong class="wmol-fit-motto">Efficient learning. More time doing.</strong>
       </p>
     </div>
 
@@ -263,13 +264,13 @@
         const phone = root.classList.contains("wmol-phone-device");
         const mobile = phone || vw <= 700;
         const sideways = phone && root.classList.contains("wmol-phone-landscape");
-        const vh = sideways && step!==2 ? (parseFloat(getComputedStyle(root).getPropertyValue("--wmol-phone-layout-h")) || viewportHeight) : viewportHeight;
+        const vh = sideways && step < 2 ? (parseFloat(getComputedStyle(root).getPropertyValue("--wmol-phone-layout-h")) || viewportHeight) : viewportHeight;
         const designWidth = phone ? Math.min(vw, parseFloat(getComputedStyle(root).getPropertyValue("--wmol-phone-design-w")) || vw) : vw;
         const portraitDesktop = !mobile && vh > vw * 1.12;
         const mobileScale = portraitDesktop
           ? clamp(Math.min((vw - 56) / 390, (vh - 24) / 780), 1, 3.1)
           : clamp(designWidth / 390, 0.90, 1.06);
-        const proofWide = step===2 && vw>vh && vh<520 && vw>=540;
+        const proofWide = step >= 2 && vw>vh && vh<520 && vw>=540;
         const stacked = (mobile || portraitDesktop) && !proofWide;
         landing.classList.toggle("wmol-portrait-desktop", portraitDesktop);
         const desktopScale = mobile ? 1 : portraitDesktop
@@ -434,7 +435,47 @@
           put(landing,{'overflow-y': vh < stageTop+overhead+64 ? 'auto':'hidden'});
           updateStoryRail();
         }
+        if (step === 3) {
+          const description = views[0].querySelector('.wmol-flow-copy');
+          const size = Math.max(16, parseFloat(getComputedStyle(description).fontSize));
+          const compact = vh < 690;
+          const baseGap = compact ? 7 : Math.max(10, size * (stacked ? .64 : .49));
+          active.classList.toggle('wmol-fit-landscape', proofWide);
+          if (proofWide) put(active, {'display':'grid'});
+          active.style.setProperty('--fit-body-size', size + 'px');
+          active.style.setProperty('--fit-leading', compact ? 1.20 : stacked ? 1.30 : 1.24);
+          active.style.setProperty('--fit-gap', baseGap + 'px');
+          active.style.setProperty('--fit-extra', '0px');
+
+          // Distribute spare height between groups. Reset on every resize.
+          const spare = vh - stageTop - inner.offsetHeight;
+          if (!proofWide && spare > 78) {
+            const extra = Math.min((spare - 78) / 6, .92 * size);
+            active.style.setProperty('--fit-extra', extra + 'px');
+            put(inner, {'gap': (buttonGap + extra) + 'px'});
+          }
+
+          // Short screens can give up keystone height before losing any text or CTA space.
+          const reserve = Math.max(24, parseFloat(getComputedStyle(landing).scrollPaddingBottom) || 0) + 5;
+          const maxTop = vh - inner.offsetHeight - reserve;
+          if (stageTop > maxTop) {
+            stageTop = Math.max(4, maxTop);
+            const target = Math.max(0, (stageTop - topGap - keyTop) * 1200 / 215);
+            const width = Math.max(target, safeWidth * 1.60);
+            landing.style.setProperty('--wmol-flow-stage-top', stageTop + 'px');
+            put(arch, {
+              'width': width + 'px', 'top': (keyTop - target / 12) + 'px',
+              'transform': 'translateX(-50%) scaleY(' + (target / width) + ')',
+              'transform-origin': 'top center'
+            });
+            put(inner, {'top': stageTop + 'px'});
+          }
+        }
         const naturalHeight = inner.offsetHeight;
+        // Hide decorative overflow only when every line and the last button fit.
+        if (step === 3 && stageTop + naturalHeight + 6 < vh) {
+          put(landing, {'overflow-x':'clip','overflow-y':'clip'});
+        }
         // On shorter phones, use the space above the headline before asking the
         // reader to scroll. Leave text sizes, tap targets and the other views alone.
         if (mobile && step === 0) {
@@ -457,7 +498,7 @@
         // rather than concealing lines inside an independently scrollable text box.
         // Phones keep readable, consistent type and scroll as one page if needed.
         // Do not undo the requested enlargement by squeezing everything back to one screen.
-        const appliedFit = (mobile || step===2) ? 1 : Math.max(portraitDesktop ? 0.76 : 0.64, fit);
+        const appliedFit = (mobile || step >= 2) ? 1 : Math.max(portraitDesktop ? 0.76 : 0.64, fit);
         put(inner, {"transform":`translateX(-50%) scale(${appliedFit})`});
         // On roomy landscape screens, balance the visible keystone/text/controls
         // as one group. The laptop reference is left at its original top anchor.

@@ -20779,3 +20779,56 @@ html:root #wmol-medicine.medicine-layout .pass-page .pass-legal-document .pass-l
 }
 
 #wmol-landing #wmolStory .wmol-keep{display:inline !important;white-space:nowrap !important;}
+
+/* Last homepage screen. Use the introduction's reading size throughout. */
+html:root #wmol-landing.wmol-landing.wmol-flow[data-step="3"] #wmolArchitectureView.wmol-flow-fit
+:is(.wmol-flow-copy, .wmol-flow-fit-context, .wmol-flow-fit-skills, .wmol-flow-mechanism-intro, .wmol-flow-mechanism > :where(strong), .wmol-flow-fit-close, .wmol-fit-motto) {
+  font-size: var(--fit-body-size, 1rem) !important;
+  line-height: var(--fit-leading, 1.3) !important;
+  white-space: normal !important;
+  text-wrap: balance !important;
+  margin-block: 0 !important;
+}
+html:root #wmol-landing.wmol-landing.wmol-flow[data-step="3"] #wmolArchitectureView.wmol-flow-fit .wmol-flow-title-large {
+  margin-bottom: calc(var(--fit-gap) + var(--fit-extra)) !important;
+}
+html:root #wmol-landing.wmol-landing.wmol-flow[data-step="3"] #wmolArchitectureView.wmol-flow-fit .wmol-flow-mechanism-intro {
+  margin-block: calc(var(--fit-gap) + .65 * var(--fit-extra)) calc(.55 * var(--fit-gap) + .6 * var(--fit-extra)) !important;
+}
+html:root #wmol-landing.wmol-landing.wmol-flow[data-step="3"] #wmolArchitectureView.wmol-flow-fit .wmol-flow-mechanism {
+  margin-block: 0 !important;
+  gap: calc(.36 * var(--fit-extra)) !important;
+}
+html:root #wmol-landing.wmol-landing.wmol-flow[data-step="3"] #wmolArchitectureView.wmol-flow-fit .wmol-flow-fit-close {
+  margin-top: calc(var(--fit-gap) + var(--fit-extra)) !important;
+  font-weight: 400 !important;
+}
+html:root #wmol-landing.wmol-landing.wmol-flow[data-step="3"] #wmolArchitectureView.wmol-flow-fit .wmol-fit-motto {
+  display: block !important;
+  margin-top: .16em !important;
+  color: #f1dbc0 !important;
+  font-weight: 700 !important;
+  letter-spacing: -.012em;
+}
+/* Place the five principles beside the copy on short landscape screens. */
+#wmol-landing #wmolArchitectureView.wmol-fit-landscape {
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 18px;
+  align-items: center;
+}
+#wmol-landing #wmolArchitectureView.wmol-fit-landscape .wmol-flow-mechanism {
+  grid-column: 2;
+  grid-row: 2 / 5;
+}
+html:root #wmol-landing.wmol-landing.wmol-flow[data-step="3"] #wmolArchitectureView.wmol-fit-landscape h1.wmol-flow-title-large {
+  grid-column: 1 / 3;
+  font-size: 24px !important;
+}
+/* Keep the opening lines clear of the curved inside edge of the arch. */
+html:root #wmol-landing.wmol-landing.wmol-flow[data-step="3"]:not(.wmol-phone-mode):not(.wmol-portrait-desktop) #wmolArchitectureView:not(.wmol-fit-landscape) .wmol-flow-fit-copy {
+  max-width: 84% !important;
+  margin-inline: auto !important;
+}
+html:root #wmol-landing.wmol-landing.wmol-flow[data-step="3"]:not(.wmol-phone-mode):not(.wmol-portrait-desktop) #wmolArchitectureView:not(.wmol-fit-landscape) .wmol-flow-fit-copy span {
+  display: inline !important;
+}
