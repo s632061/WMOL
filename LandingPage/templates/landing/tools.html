@@ -11,6 +11,24 @@
 <link rel="stylesheet" href="/static/css/tools-scroll-v13.css?v=20261110-13">
 <script defer src="/static/js/tools-scroll-v13.js?v=20261110-13"></script>
 <script defer src="/static/js/tools-gutter-swipe-v14.js?v=20261110-14"></script>
+<style>
+  /* Keep both destinations in the existing row above the scrolling cards. */
+  #wmol-tools .tools-hub .tools-back {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  #wmol-tools .tools-back .tools-about {
+    margin-inline-start: auto;
+    white-space: nowrap;
+  }
+  @media (min-width: 701px) and (max-width: 900px) {
+    #wmol-tools .tools-hub .tools-back { right: 14px; }
+  }
+  @media (min-width: 701px) and (orientation: portrait) {
+    #wmol-tools .tools-hub .tools-back { right: clamp(18px, 4vw, 36px); }
+  }
+</style>
 {% endblock %}
 {% block content %}
 
@@ -44,9 +62,10 @@
 
   <!-- Right content -->
   <main class="tools-hub">
-<div class="back-row tools-back">
-  <a class="btn-back" href="/domains/">← Back</a>
-</div>
+<nav class="back-row tools-back" aria-label="Site navigation">
+  <a class="btn-back" href="{% url 'landing:domains' %}">← Back</a>
+  <a class="btn-back tools-about" href="{% url 'landing:home' %}">About WMOL</a>
+</nav>
 
 <div class="tools-hub-density-surface">
 <header class="tools-hub-hero">
@@ -165,13 +184,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
 <script>
 (() => {
-  const back = document.querySelector('.tools-back .btn-back');
-  if (!back) return;
-
-  back.addEventListener('click', (e) => {
-    if (!window.wmolPlainClick(e)) return;
-    e.preventDefault();
-    window.wmolNavigate(back.href);
+  document.querySelectorAll('.tools-back .btn-back').forEach(link => {
+    link.addEventListener('click', (e) => {
+      if (!window.wmolPlainClick(e)) return;
+      e.preventDefault();
+      window.wmolNavigate(link.href);
+    });
   });
 })();
 </script>
