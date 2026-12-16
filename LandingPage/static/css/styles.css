@@ -20318,10 +20318,10 @@ html:root:not(.wmol-phone-device) #wmol-landing.wmol-portrait-desktop #wmolArchi
   margin:calc(12px * var(--wmol-flow-mobile-scale)) auto calc(6px * var(--wmol-flow-mobile-scale)) !important;
 }
 
-/* Production-like phone measure: roughly two thirds of the viewport, with
-   readable fixed type and intact native pinch zoom. The Back row stays outside. */
+/* Share the navigation row's inner edges on phones. The hub supplies
+   both side insets, including in the portrait-width layout after rotation. */
 html:root.wmol-phone-device #wmol-tools.tools-layout > .tools-hub > .tools-hub-density-surface {
-  width:min(100%,calc(var(--wmol-phone-design-w,390px) * .65)) !important;
+  width:100% !important;
   max-width:100% !important;margin:0 auto !important;zoom:1 !important;
 }
 html:root.wmol-phone-device #wmol-tools.tools-layout .tools-hub-density-surface .tools-hub-hero,
@@ -20337,7 +20337,11 @@ html:root.wmol-phone-device #wmol-tools.tools-layout .tools-hub-density-surface 
 }
 html:root.wmol-phone-device #wmol-tools.tools-layout .tools-hub-density-surface .tools-grid {gap:16px !important;}
 html:root.wmol-phone-device #wmol-tools.tools-layout .tools-hub-density-surface .tools-grid .tool-icon-card[style*="--tool-phone-unit"] {
-  padding:16px !important;font-size:16px !important;min-height:var(--tool-card-min-height) !important;
+  padding:16px !important;font-size:16px !important;
+  /* Stop the square minimum growing past the old phone column's maximum.
+     Longer copy still sets its own height. */
+  min-height:min(var(--tool-card-min-height), 280px) !important;
+  text-wrap:pretty;
 }
 html:root.wmol-phone-device #wmol-tools.tools-layout .tools-hub-density-surface .tools-grid .tool-icon-card .tool-icon-imgwrap {
   width:104px !important;max-width:100% !important;margin:0 0 12px !important;border-radius:16px !important;
@@ -20347,10 +20351,6 @@ html:root.wmol-phone-device #wmol-tools.tools-layout .tools-hub-density-surface 
 }
 html:root.wmol-phone-device #wmol-tools.tools-layout .tools-hub-density-surface .tools-grid .tool-icon-card :is(.tool-pass-expanded-name,.tool-aws-expanded-name) {
   font-size:14px !important;line-height:1.30 !important;
-}
-/* Give the smallest phones useful reading width without enlarging the type. */
-@media (max-width:360px) {
-  html:root.wmol-phone-device #wmol-tools.tools-layout > .tools-hub > .tools-hub-density-surface {width:100% !important;}
 }
 
 /* Geometry and content share the same duration. Naming the group matters:
