@@ -20715,3 +20715,67 @@ html:root #wmol-medicine.medicine-layout .pass-page .pass-legal-document .pass-l
 @media (prefers-reduced-motion:reduce) {
   html:root #wmol-medicine.medicine-layout .pass-page .pass-legal-chevron {transition:none;}
 }
+
+/* The third screen retains a full-size reading area between the title and the existing actions. */
+#wmol-landing #wmolWhyView #wmolStoryTitle {
+  line-height:1.08 !important; margin:0 auto var(--story-gap,18px) !important;
+  font-size:var(--story-title) !important; letter-spacing:-.016em !important;
+}
+#wmolStoryTitle span {display:block;}
+#wmol-landing #wmolWhyView #wmolStoryFrame {
+  position: relative !important; display:block !important; width:87% !important;
+  max-width:100% !important; margin:0 auto !important; padding:0 !important;
+}
+#wmol-landing:is(.wmol-phone-mode,.wmol-portrait-desktop) #wmolWhyView #wmolStoryFrame {width:100% !important;}
+#wmol-landing #wmolWhyView #wmolStory {
+  width:100% !important; max-width:none !important; height:auto; margin:0 auto !important;
+  position:relative; display:block; overflow-x:hidden !important; overflow-y:auto !important;
+  -webkit-overflow-scrolling:touch; touch-action:pan-y pinch-zoom; overscroll-behavior-y:contain;
+  scrollbar-width:none; padding:0 !important; outline:none; cursor:auto;
+  -webkit-mask-image:linear-gradient(180deg, transparent 0%, #000 var(--fade-top,0px),
+        #000 calc(100% - var(--fade-bottom,0px)), transparent 100%);
+  mask-image:linear-gradient(180deg, transparent 0%, #000 var(--fade-top,0px),
+        #000 calc(100% - var(--fade-bottom,0px)), transparent 100%);
+}
+#wmolStory::-webkit-scrollbar {display:none; width:0; height:0;}
+#wmolStoryFrame:has(#wmolStory:focus-visible) {outline:1px solid #c4a475; outline-offset:4px; border-radius:3px;}
+#wmol-landing #wmolWhyView #wmolStory .wmol-flow-proof-list {
+  display:flex !important; flex-direction:column; gap:var(--story-par-gap,16px);
+  padding:1px 0 3px !important; margin:auto !important; width:calc(100% - 72px) !important;
+  max-width:32em !important; font-size:var(--story-font) !important;
+}
+#wmol-landing.wmol-phone-mode #wmolWhyView #wmolStory .wmol-flow-proof-list {width:calc(100% - 40px) !important;}
+#wmol-landing #wmolWhyView #wmolStory .wmol-flow-proof-list p {
+  width:100% !important; max-width:none !important; margin:0 !important; padding:0 !important;
+  color:#e4d6c2 !important; font:400 var(--story-font)/1.39 Georgia,'Times New Roman',serif !important;
+  text-align:center !important; white-space:normal !important; text-wrap:balance;
+  overflow-wrap:break-word; user-select:text !important; -webkit-user-select:text !important;
+}
+#wmol-landing #wmolWhyView #wmolStory .wmol-flow-proof-list p.wmol-flow-proof-close {
+  color:#f1dbc0 !important; font-weight:700 !important;
+}
+#wmol-landing #wmolStoryRail {
+  position:absolute; top:2px; right:-8px; bottom:2px; width:28px;
+  touch-action:none; cursor:pointer; z-index:2;
+}
+#wmolStoryRail::before, #wmolStoryRail span {
+  position:absolute; display:block; left:50%; top:0; border-radius:9px;
+}
+#wmolStoryRail::before {
+  content:""; margin-left:-1px; width:2px; height:100%; background:rgba(180,145,95,.34);
+}
+#wmolStoryRail span {
+  margin-left:-2.5px; width:5px; background:linear-gradient(180deg,#d2ac74,#af8651);
+  box-shadow:inset 0 0 0 1px rgba(248,222,181,.12),0 1px 5px #130b0480;
+  cursor:grab; transform-origin:top center;
+}
+#wmolStoryRail[hidden] { display:none !important; }
+#wmolStoryRail:active span { cursor:grabbing; }
+@media (hover:hover) {#wmolStoryRail:hover span {background:#e1bb83;}}
+@media (forced-colors:active) {
+  #wmol-landing #wmolWhyView #wmolStory {scrollbar-width:auto; mask-image:none;}
+  #wmolStory::-webkit-scrollbar { display:block; width:auto; }
+  #wmol-landing #wmolStoryRail {display:none;}
+}
+
+#wmol-landing #wmolStory .wmol-keep{display:inline !important;white-space:nowrap !important;}

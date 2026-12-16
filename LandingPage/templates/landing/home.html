@@ -95,20 +95,22 @@
 
     <!-- PAGE 3 — FOR YOU -->
     <div class="wmol-view wmol-flow-view wmol-flow-proof" id="wmolWhyView" aria-hidden="true">
-      <h1 class="wmol-flow-title wmol-flow-title-large">
-        We put in the work so you know what's worth your time.
+      <h1 id="wmolStoryTitle" class="wmol-flow-title wmol-flow-title-large">
+        <span>Systems built for</span> <span>big goals and busy lives.</span>
       </h1>
-
-      <div class="wmol-flow-proof-list">
-        <p>Systems that let you still have time for you while reaching school records for MCAT scores.</p>
-        <p>Systems that helped keep progress moving even when other parts of life didn't go the way we expected.</p>
-        <p>Systems that helped earn a perfect ACT score while working two jobs and juggling three extracurriculars.</p>
-        <p>Systems that made it possible to train for a 100-miler while accelerating through medical school and spending less time studying.</p>
+      <div id="wmolStoryFrame">
+        <div id="wmolStory" role="region" aria-labelledby="wmolStoryTitle" tabindex="0">
+          <div class="wmol-flow-proof-list">
+            <p>The Wang Method of Learning was created by William Wang and was originally developed for people who want to do more in life but don’t always have the time, money, or energy to do so.</p>
+            <p>In high school, the systems helped him earn a perfect ACT score while juggling two jobs, extracurriculars, and sports.</p>
+            <p>At the Naval Academy, he used the same systems to set the school’s MCAT record while maintaining a <span class="wmol-keep">near-perfect</span> GPA and passing a Special Forces screener.</p>
+            <p>In medical school, the systems helped him finish his first two licensing exams two years early while training for and completing a <span class="wmol-keep">100-miler</span>.</p>
+            <p>Later, when the systems were adapted for professional certifications (HR, Security+, etc.), he was able to prepare for and pass certifications that would normally take months, sometimes in just weeks.</p>
+            <p class="wmol-flow-payoff wmol-flow-proof-close">All while still having time for friends, family, and everything else that matters in life.</p>
+          </div>
+        </div>
+        <div id="wmolStoryRail" aria-hidden="true" hidden><span></span></div>
       </div>
-
-      <p class="wmol-flow-payoff wmol-flow-proof-close">
-        No matter what the goal is, we start the same way. We try to reach it ourselves, figure out what actually matters, and turn what works into a system you can follow without wasting time or effort on the rest.
-      </p>
     </div>
 
     <!-- PAGE 4 — WHY NOT YOU -->
@@ -187,6 +189,65 @@
 
     const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 
+    const story = document.getElementById('wmolStory');
+    const rail = document.getElementById('wmolStoryRail');
+    const grip = rail.firstElementChild;
+    let held = null;
+    function updateStoryRail() {
+      if (step !== 2 || !story.clientHeight) return;
+      const room = story.clientHeight;
+      const range = Math.max(0,story.scrollHeight-room);
+      rail.hidden = range <= 1;
+      story.tabIndex = rail.hidden ? -1 : 0;
+      const h = rail.clientHeight;
+      const thumb = Math.min(h,Math.max(38,Math.round(h * room / story.scrollHeight)));
+      const offset = clamp(story.scrollTop,0,range);
+      grip.style.height = thumb+'px';
+      grip.style.transform = 'translateY('+((h-thumb)*offset/(range||1))+'px)';
+      const fade = Math.min(36,Math.round(parseFloat(getComputedStyle(story.firstElementChild).fontSize)*1.5));
+      story.style.setProperty('--fade-top', Math.min(fade,offset)+'px');
+      story.style.setProperty('--fade-bottom', Math.min(fade,range-offset)+'px');
+    }
+    story.addEventListener('scroll',updateStoryRail,{passive:true});
+    if (typeof ResizeObserver !== "undefined") {
+      const watch = new ResizeObserver(updateStoryRail);
+      watch.observe(story); watch.observe(story.firstElementChild);
+    }
+    function dragStory(evt) {
+      if (!held || held.id !== evt.pointerId) return;
+      const box = rail.getBoundingClientRect();
+      const y = evt.clientY - box.top - held.dy;
+      const free = Math.max(1,box.height-grip.getBoundingClientRect().height);
+      story.scrollTop = clamp(y/free,0,1)*(story.scrollHeight-story.clientHeight);
+      updateStoryRail();
+    }
+    rail.addEventListener('pointerdown',evt=>{
+      if (evt.button !== 0 || !evt.isPrimary) return;
+      evt.preventDefault();
+      const box = grip.getBoundingClientRect();
+      held={id:evt.pointerId,dy:evt.clientY>=box.top && evt.clientY<=box.bottom ? evt.clientY-box.top : box.height/2};
+      rail.setPointerCapture(evt.pointerId);
+      dragStory(evt);
+    });
+    rail.addEventListener('pointermove',dragStory);
+    rail.addEventListener('lostpointercapture',()=>{held=null;});
+    // Wheel movements over the arch, title or rail also move the story on Page 3.
+    landing.addEventListener('wheel', event=>{
+      if(step!==2 || event.ctrlKey || !event.deltaY || rail.hidden || story.contains(event.target))return;
+      if (event.cancelable) event.preventDefault();
+      story.scrollTop += event.deltaY * (event.deltaMode===1 ? 20 : event.deltaMode===2 ? story.clientHeight : 1);
+    },{passive:false});
+    document.addEventListener('keydown', event=>{
+      if (step!==2 || event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey || rail.hidden) return;
+      if (event.target.closest('input,textarea,select,[contenteditable]')) return;
+      if (event.key===' ' && event.target.closest('button,a')) return;
+      const jump=story.clientHeight*.84;
+      const keys={ArrowDown:44,ArrowUp:-44,PageDown:jump,PageUp:-jump,Home:-story.scrollHeight,End:story.scrollHeight,' ':event.shiftKey?-jump:jump};
+      if(!Object.prototype.hasOwnProperty.call(keys,event.key))return;
+      event.preventDefault();
+      story.scrollTop+=keys[event.key];
+    });
+
     function syncLayout(force = false) {
       if (layoutFrame) cancelAnimationFrame(layoutFrame);
       layoutFrame = requestAnimationFrame(() => {
@@ -202,13 +263,14 @@
         const phone = root.classList.contains("wmol-phone-device");
         const mobile = phone || vw <= 700;
         const sideways = phone && root.classList.contains("wmol-phone-landscape");
-        const vh = sideways ? (parseFloat(getComputedStyle(root).getPropertyValue("--wmol-phone-layout-h")) || viewportHeight) : viewportHeight;
+        const vh = sideways && step!==2 ? (parseFloat(getComputedStyle(root).getPropertyValue("--wmol-phone-layout-h")) || viewportHeight) : viewportHeight;
         const designWidth = phone ? Math.min(vw, parseFloat(getComputedStyle(root).getPropertyValue("--wmol-phone-design-w")) || vw) : vw;
         const portraitDesktop = !mobile && vh > vw * 1.12;
         const mobileScale = portraitDesktop
           ? clamp(Math.min((vw - 56) / 390, (vh - 24) / 780), 1, 3.1)
           : clamp(designWidth / 390, 0.90, 1.06);
-        const stacked = mobile || portraitDesktop;
+        const proofWide = step===2 && vw>vh && vh<520 && vw>=540;
+        const stacked = (mobile || portraitDesktop) && !proofWide;
         landing.classList.toggle("wmol-portrait-desktop", portraitDesktop);
         const desktopScale = mobile ? 1 : portraitDesktop
           ? mobileScale
@@ -223,8 +285,8 @@
         const topGap = mobile ? clamp(vh * 0.008, 5, 8) * (step === 0 ? 6 : 2)
           : portraitDesktop ? (step === 0 ? 24 : 12) * mobileScale : 16.5 * desktopScale * ((step === 0 || step === 1) ? 2.2 : 1.45);
         let stageTop = keyBottom + topGap;
-        const safeWidth = mobile ? Math.max(0, designWidth - 32) : portraitDesktop ? Math.min(vw - 56, 390 * mobileScale) : Math.min(archWidth * 0.67, vw - 40);
-        const buttonGap = mobile ? clamp(16 * mobileScale, 14, 20) : portraitDesktop ? 18 * mobileScale : clamp(30 * desktopScale, 18, 36);
+        const safeWidth = proofWide ? Math.min(760,vw-44) : mobile ? Math.max(0, designWidth - 32) : portraitDesktop ? Math.min(vw - 56, 390 * mobileScale) : Math.min(archWidth * 0.67, vw - 40);
+        const buttonGap = proofWide ? 10 : mobile ? clamp(16 * mobileScale, 14, 20) : portraitDesktop ? 18 * mobileScale : clamp(30 * desktopScale, 18, 36);
         const inner = landing.querySelector(".wmol-landing-inner");
         const active = views[step];
         const put = (el, styles) => Object.entries(styles).forEach(([k,v]) => el.style.setProperty(k, String(v), "important"));
@@ -246,7 +308,7 @@
         views.forEach((view, index) => put(view, {"display":index === step ? "block" : "none", "position":"relative", "inset":"auto", "width":"100%", "max-width":"100%", "height":"auto", "min-height":"0", "max-height":"none", "margin":"0", "padding":"0", "transform":"none", "overflow":"visible", "flex":"0 0 auto"}));
         put(actions, {"position":"static", "inset":"auto", "transform":"none", "width":stacked ? `${Math.min(safeWidth, 292 * mobileScale)}px` : "max-content", "max-width":"100%", "height":"auto", "min-height":"0", "margin":"0", "padding":"0", "display":"flex", "flex-direction":stacked ? "column" : "row", "align-items":"stretch", "justify-content":"center", "flex-wrap":"nowrap", "gap":stacked ? `${10 * mobileScale}px` : `${24 * desktopScale}px`});
         const ctaWidth = Math.min(260 * desktopScale, (safeWidth - 24 * desktopScale) / 2);
-        const ctaHeight = stacked ? 46 * mobileScale : Math.max(36, 53 * desktopScale);
+        const ctaHeight = proofWide ? 42 : stacked ? 46 * mobileScale : Math.max(36, 53 * desktopScale);
         actions.querySelectorAll(".wmol-landing-cta").forEach(cta => put(cta, {"display":cta.hidden ? "none" : "flex", "flex":"0 0 auto", "align-items":"center", "justify-content":"center", "box-sizing":"border-box", "width":stacked ? "100%" : `${ctaWidth}px`, "min-width":"0", "max-width":"100%", "height":`${ctaHeight}px`, "min-height":`${ctaHeight}px`, "padding":`0 ${mobile ? 12 : 16}px`, "font-size":`${stacked ? 9.8 * mobileScale : Math.max(10.8, 13.5 * desktopScale)}px` }));
         if (phone) {
           // Reset the prior measurement: repeated resize events must not compound scaling.
@@ -282,7 +344,7 @@
         }
         // Measure normal layout, not temporary entrance transforms. Scale text AND buttons
         // together only when the complete composition does not fit beneath the keystone.
-        if (stacked) {
+        if (stacked && step!==2) {
           // Prefer two heading lines, but allow a third before making type unreadable.
           const heading = active.querySelector('.wmol-flow-title-large');
           if (heading) {
@@ -337,49 +399,40 @@
           }
           landing.dataset.beliefTextFit=scale.toFixed(4);
         }
-        if (phone && step === 2) {
-          // Scale only the proof text, keeping its hierarchy. The arch and button
-          // touch targets stay outside this sizing calculation.
-          const textNodes = [
-            active.querySelector('.wmol-flow-title-large'),
-            ...active.querySelectorAll('.wmol-flow-proof-list p'),
-            active.querySelector('.wmol-flow-proof-close')
-          ].filter(Boolean);
-          const metrics = textNodes.map(el => {
-            const css = getComputedStyle(el);
-            return {el, font:parseFloat(css.fontSize), line:parseFloat(css.lineHeight),
-              top:parseFloat(css.marginTop)||0, bottom:parseFloat(css.marginBottom)||0};
-          });
-          const reserve = parseFloat(getComputedStyle(landing).scrollPaddingBottom) || 20;
-          const textBudget = Math.max(1, vh - stageTop - reserve);
-          // Default: 6% smaller. Reduce further only when necessary. On very short
-          // screens, retain readable type and scroll instead of hiding a button.
-          const minimumFont = Math.min(...metrics.map(item => item.font));
-          const lowerLimit = Math.min(0.94, Math.max(0.78, 12.5 / minimumFont));
-          const applyTextScale = scale => metrics.forEach(item => put(item.el, {
-            'font-size':`${item.font * scale}px`,
-            'line-height':`${item.line * scale}px`,
-            'margin-top':`${item.top * scale}px`,
-            'margin-bottom':`${item.bottom * scale}px`
-          }));
-          let scale = 0.94;
-          applyTextScale(scale);
-          if (inner.offsetHeight > textBudget) {
-            applyTextScale(lowerLimit);
-            scale = lowerLimit;
-            if (inner.offsetHeight <= textBudget) {
-              let low = lowerLimit, high = 0.94;
-              for (let i = 0; i < 10; i++) {
-                const mid = (low + high) / 2;
-                applyTextScale(mid);
-                if (inner.offsetHeight <= textBudget - 1) low = mid;
-                else high = mid;
-              }
-              scale = low;
+        if (step === 2) {
+          // Match the full-size home introduction, preserving both nav targets.
+          const description = views[0].querySelector('.wmol-flow-copy');
+          const title = active.querySelector('h1');
+          title.style.removeProperty('font-size');
+          const font = Math.max(16,parseFloat(getComputedStyle(description).fontSize));
+          const landscapeProof = vh < 520 && vw > vh;
+          const titleSize = landscapeProof ? clamp(vh*.071,22,32) :
+            stacked ? Math.max(22,Math.min(28*mobileScale,(safeWidth-4)/11.5)) : 47.9*desktopScale;
+          const storyGap = clamp(vh*.024,12,28);
+          active.style.setProperty('--story-font',font+'px');
+          active.style.setProperty('--story-title',titleSize+'px');
+          active.style.setProperty('--story-gap',storyGap+'px');
+          active.style.setProperty('--story-par-gap',Math.round(font*.83)+'px');
+          const reserve = Math.max(16,Math.min(56,vh*.044),parseFloat(getComputedStyle(landing).scrollPaddingBottom)||0);
+          const overhead=title.offsetHeight+storyGap+actions.offsetHeight+buttonGap+reserve;
+          // Keep the arch familiar and free up vertical room on compact screens.
+          const cap = Math.max(0,vh-overhead-Math.min(240,vh*.37));
+          if (stageTop>cap) {
+            const smallArch = Math.max(0,(cap-topGap-keyTop)*1200/215);
+            stageTop=cap;
+            landing.style.setProperty('--wmol-flow-arch-w',smallArch+'px');
+            landing.style.setProperty('--wmol-flow-stage-top',stageTop+'px');
+            put(arch,{'width':smallArch+'px','top':(keyTop-smallArch/12)+'px'});
+            put(inner,{'top':stageTop+'px'});
+            if (smallArch<safeWidth*1.20 && smallArch>0) {
+              const wideArch=Math.min(archWidth,Math.max(safeWidth*1.52,smallArch));
+              put(arch,{'width':wideArch+'px','top':(keyTop-smallArch/12)+'px',
+                  'transform':'translateX(-50%) scaleY('+(smallArch/wideArch)+')','transform-origin':'top center'});
             }
-            applyTextScale(scale);
           }
-          landing.dataset.proofTextFit = scale.toFixed(4);
+          put(story,{'max-height':Math.max(64,Math.floor(vh-stageTop-overhead))+'px'});
+          put(landing,{'overflow-y': vh < stageTop+overhead+64 ? 'auto':'hidden'});
+          updateStoryRail();
         }
         const naturalHeight = inner.offsetHeight;
         // On shorter phones, use the space above the headline before asking the
@@ -404,7 +457,7 @@
         // rather than concealing lines inside an independently scrollable text box.
         // Phones keep readable, consistent type and scroll as one page if needed.
         // Do not undo the requested enlargement by squeezing everything back to one screen.
-        const appliedFit = mobile ? 1 : Math.max(portraitDesktop ? 0.76 : 0.64, fit);
+        const appliedFit = (mobile || step===2) ? 1 : Math.max(portraitDesktop ? 0.76 : 0.64, fit);
         put(inner, {"transform":`translateX(-50%) scale(${appliedFit})`});
         // On roomy landscape screens, balance the visible keystone/text/controls
         // as one group. The laptop reference is left at its original top anchor.
@@ -486,6 +539,7 @@
 
     function renderStep() {
       landing.dataset.step = String(step);
+      if (step===2) story.scrollTop = 0;
 
       views.forEach((view, index) => {
         view.setAttribute("aria-hidden", index === step ? "false" : "true");
