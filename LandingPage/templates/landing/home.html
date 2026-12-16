@@ -1,5 +1,29 @@
 {% extends "base.html" %}
 {% block title %}Wang Method of Learning{% endblock %}
+{% block extra_head %}
+<style>
+  #wmol-landing #wmolHeroView :is(.wmol-flow-title, .wmol-flow-copy) {
+    white-space: normal !important;
+    text-wrap: balance !important;
+  }
+  #wmolHeroView .wmol-headline-intro { display: block; }
+  #wmolHeroView .wmol-step-label { white-space: nowrap; }
+  #wmol-landing #wmolHeroView .wmol-hero-close {
+    margin-top: .75em !important;
+  }
+  #wmol-landing.wmol-phone-mode #wmolHeroView .wmol-hero-close,
+  #wmol-landing.wmol-portrait-desktop #wmolHeroView .wmol-hero-close {
+    margin-top: .69em !important;
+  }
+  #wmolHeroView .wmol-hero-close strong {
+    display: block;
+    margin-top: .1em;
+    color: #f1dbc0;
+    font-weight: 700;
+    letter-spacing: -.012em;
+  }
+</style>
+{% endblock %}
 {% block content %}
 <script>
   // Use the original full-page texture from the first mobile content frame.
@@ -26,8 +50,9 @@
         <span>Learning</span>
       </h1>
 
-      <h2 class="wmol-flow-title" data-wmol-one-line>
-        A way to always know what to do next.
+      <h2 class="wmol-flow-title">
+        <span class="wmol-headline-intro">We make learning more efficient</span>
+        so you can spend more time doing what matters.
       </h2>
 
       <div class="wmol-landing-divider" aria-hidden="true">
@@ -38,7 +63,12 @@
       </div>
 
       <p class="wmol-flow-copy">
-        We take your learning goals, figure out what’s most important, and create a step-by-step system for you to reach them. Efficient learning, more time doing.
+        We take your learning goals, figure out what’s most important, and create a <span class="wmol-step-label">step-by-step</span> system for you to reach them.
+      </p>
+
+      <p class="wmol-flow-copy wmol-hero-close">
+        Workforce certifications, professional programs, and more.
+        <strong>Efficient learning. More time doing.</strong>
       </p>
     </div>
 
@@ -109,10 +139,6 @@
     </div>
 
     <div class="wmol-landing-actions">
-      <a class="wmol-landing-cta wmol-landing-cta-primary" href="{% url 'landing:domains' %}">
-        Explore Systems
-      </a>
-
       <button
         class="wmol-landing-cta wmol-landing-cta-secondary"
         type="button"
@@ -121,6 +147,10 @@
       >
         Why We Built This
       </button>
+
+      <a class="wmol-landing-cta wmol-landing-cta-primary" href="{% url 'landing:domains' %}">
+        Explore Systems
+      </a>
     </div>
   </div>
 </section>
@@ -192,7 +222,7 @@
         const keyBottom = keyTop + archWidth * (215 / 1200);
         const topGap = mobile ? clamp(vh * 0.008, 5, 8) * (step === 0 ? 6 : 2)
           : portraitDesktop ? (step === 0 ? 24 : 12) * mobileScale : 16.5 * desktopScale * ((step === 0 || step === 1) ? 2.2 : 1.45);
-        const stageTop = keyBottom + topGap;
+        let stageTop = keyBottom + topGap;
         const safeWidth = mobile ? Math.max(0, designWidth - 32) : portraitDesktop ? Math.min(vw - 56, 390 * mobileScale) : Math.min(archWidth * 0.67, vw - 40);
         const buttonGap = mobile ? clamp(16 * mobileScale, 14, 20) : portraitDesktop ? 18 * mobileScale : clamp(30 * desktopScale, 18, 36);
         const inner = landing.querySelector(".wmol-landing-inner");
@@ -352,6 +382,22 @@
           landing.dataset.proofTextFit = scale.toFixed(4);
         }
         const naturalHeight = inner.offsetHeight;
+        // On shorter phones, use the space above the headline before asking the
+        // reader to scroll. Leave text sizes, tap targets and the other views alone.
+        if (mobile && step === 0) {
+          const reserve = (parseFloat(getComputedStyle(landing).scrollPaddingBottom) || 20) + 2;
+          const shortage = Math.max(0, stageTop + naturalHeight + reserve - vh);
+          if (shortage > 0) {
+            const trimGap = Math.min(shortage, Math.max(0, topGap - 16 * mobileScale));
+            const trimKey = Math.min(shortage - trimGap, (keyBottom - keyTop) * .46);
+            const fittedWidth = archWidth - trimKey * 1200 / 215;
+            stageTop -= trimGap + trimKey;
+            landing.style.setProperty("--wmol-flow-stage-top", `${stageTop}px`);
+            landing.style.setProperty("--wmol-flow-arch-w", `${fittedWidth}px`);
+            put(arch, {"top":`${keyTop - fittedWidth / 12}px`, "width":`${fittedWidth}px`});
+            put(inner, {"top":`${stageTop}px`});
+          }
+        }
         const available = Math.max(1, vh - stageTop - 14);
         const fit = Math.min(1, (available - 1) / Math.max(1, naturalHeight));
         // Extremely small windows retain readable content and scroll the entire composition,
@@ -425,8 +471,11 @@
       entryFrame = requestAnimationFrame(() => {
         entryFrame = 0;
         if (generation !== entryGeneration) return;
+        // Keep both actions together after the copy, within the original 180 ms stagger.
+        const groups = views[step].children.length;
+        const interval = Math.min(45, 180 / groups);
         entryItems.forEach((el, index) => {
-          const delay = Math.min(index * 45, 180);
+          const delay = Math.min(index, groups) * interval;
           el.style.setProperty('transition', `opacity 560ms ease ${delay}ms, translate 560ms cubic-bezier(.22,.8,.25,1) ${delay}ms`, 'important');
           el.style.setProperty('opacity', '1', 'important');
           el.style.setProperty('translate', '0 0', 'important');
