@@ -269,8 +269,12 @@
           : portraitDesktop ? Math.min(vw * 2.60, 422 * mobileScale * 2.60)
           : Math.min(1380 * desktopScale, vw * 1.20);
         const visibleArchHeight = archWidth * (800 / 1200);
+        // Position the arch once from the viewport, independently of the current page.
+        const centerWeight = !mobile && !portraitDesktop
+          ? clamp((vw - 1560) / 360, 0, 1) * clamp((vh - 760) / 200, 0, 1) : 0;
+        const shift = Math.max(0, (vh - visibleArchHeight) / 2 - 31 * desktopScale) * centerWeight;
         const keyTop = mobile ? clamp(vh * 0.024, 14, 22) : portraitDesktop
-          ? 18 * mobileScale : 31 * desktopScale;
+          ? 18 * mobileScale : 31 * desktopScale + shift;
         const keyBottom = keyTop + archWidth * (215 / 1200);
         const topGap = mobile ? clamp(vh * 0.008, 5, 8) * (step === 0 ? 6 : 2)
           : portraitDesktop ? (step === 0 ? 24 : 12) * mobileScale : 16.5 * desktopScale * ((step === 0 || step === 1) ? 2.2 : 1.45);
@@ -291,7 +295,7 @@
         landing.style.setProperty("--wmol-flow-safe-w", `${safeWidth}px`);
         landing.style.setProperty("--wmol-flow-proof-title-px", `${46.2 * desktopScale * (vw < 1500 ? clamp(vw / 1500, 0.82, 1) : 1)}px`);
         landing.style.setProperty("--wmol-flow-proof-body-px", `${21.55 * desktopScale * (vw < 1500 ? clamp(vw / 1500, 0.82, 1) : 1)}px`);
-        put(landing, {"height": `${viewportHeight}px`, "min-height": "0", "overflow-x": "clip", "overflow-y": "auto"});
+        put(landing, {"height": `${viewportHeight}px`, "min-height": "0", "overflow-x": "clip", "overflow-y": mobile ? "auto" : "hidden"});
         // All screen coordinates are relative to the same viewport, never to SVG bounds.
         put(arch, {"position":"absolute", "left":"50%", "right":"auto", "top":`${keyTop - archWidth / 12}px`, "width":`${archWidth}px`, "max-width":"none", "height":"auto", "transform":"translateX(-50%)"});
         put(inner, {"position":"absolute", "inset":"auto", "left":"50%", "top":`${stageTop}px`, "width":`${safeWidth}px`, "min-width":"0", "max-width":"none", "height":"auto", "min-height":"0", "max-height":"none", "margin":"0", "padding":"0", "display":"flex", "flex-direction":"column", "align-items":"center", "justify-content":"flex-start", "gap":`${buttonGap}px`, "overflow":"visible", "zoom":"1", "transform":"translateX(-50%)", "transform-origin":"top center"});
@@ -310,6 +314,40 @@
         views[1].querySelectorAll('.wmol-flow-title-large, .wmol-flow-lead, .wmol-flow-copy, .wmol-flow-payoff').forEach(el => {
           ['font-size','line-height','margin-top','margin-bottom'].forEach(prop => el.style.removeProperty(prop));
         });
+        const heading = active.querySelector('h1');
+        heading.style.removeProperty('font-size');
+        if (step === 1) {
+          if (mobile) heading.style.removeProperty('max-width');
+          else put(heading, {'max-width':'100%'});
+        }
+        if (mobile) heading.querySelectorAll('span').forEach(line => line.style.removeProperty('white-space'));
+        // The SVG inner edge is a circular arc of radius 420 in a 1200-unit viewBox.
+        // Fit each line at its own height. Relative offsets ignore the rise animation.
+        function fitArchTitle() {
+          if (mobile) return;
+          const heading = active.querySelector('h1');
+          const lines = [...heading.querySelectorAll('span')];
+          const unit = archWidth / 1200;
+          const inset = clamp(archWidth * .019, 14, 32);
+          const range = document.createRange();
+          for (const line of lines) put(line, {'white-space':'nowrap'});
+          for (let pass = 0; pass < 3; pass++) {
+            let factor = 1;
+            const origin = heading.getBoundingClientRect().top;
+            for (const line of lines) {
+              range.selectNodeContents(line);
+              const rect = range.getBoundingClientRect();
+              if (rect.width <= 0) continue;
+              const y = clamp(100 + (stageTop - keyTop + rect.top - origin) / unit, 315, 620);
+              const radius = Math.sqrt(420 ** 2 - (662.206 - y) ** 2);
+              const available = Math.min(safeWidth - 4, 2 * (unit * radius - inset));
+              factor = Math.min(factor, available / rect.width);
+            }
+            if (factor >= .999) break;
+            const current = parseFloat(getComputedStyle(heading).fontSize);
+            put(heading, {'font-size':(current * factor * .997) + 'px'});
+          }
+        }
         // Fit both brand lines uniformly; do not clip the final letters of the first line.
         const brand = views[0].querySelector(".wmol-flow-brand");
         brand.style.removeProperty("font-size");
@@ -332,6 +370,7 @@
           const settledBrandFont = parseFloat(getComputedStyle(brand).fontSize);
           put(brand, {"font-size":`${settledBrandFont * 0.97 * 0.98}px`});
         }
+        if (step === 0) fitArchTitle();
         // Measure normal layout, not temporary entrance transforms. Scale text AND buttons
         // together only when the complete composition does not fit beneath the keystone.
         if (stacked && step!==2 && step!==1) {
@@ -367,6 +406,7 @@
           titleLine.style.setProperty('white-space','nowrap','important');
           const width = range.getBoundingClientRect().width;
           if (width>safeWidth-2) active.style.setProperty('--why-title',(titleSize * (safeWidth-2)/width)+'px');
+          fitArchTitle();
           active.style.setProperty('--why-text',size + 'px');
           active.style.setProperty('--why-line',short ? 1.19 : 1.32);
           active.style.setProperty('--why-gap', (short ? 8 : Math.round(size*.68))+'px');
@@ -383,7 +423,7 @@
             put(inner,{'top':stageTop+'px'});
           }
           const maxTop = vh - inner.offsetHeight - reserve;
-          if (stageTop > maxTop) {
+          if (mobile && stageTop > maxTop) {
             stageTop = Math.max(4,maxTop);
             const target = Math.max(0,(stageTop-topGap-keyTop)*1200/215);
             const width = Math.max(target,safeWidth*1.60);
@@ -405,13 +445,14 @@
           const storyGap = clamp(vh*.024,12,28);
           active.style.setProperty('--story-font',font+'px');
           active.style.setProperty('--story-title',titleSize+'px');
+          fitArchTitle();
           active.style.setProperty('--story-gap',storyGap+'px');
           active.style.setProperty('--story-par-gap',Math.round(font*.83)+'px');
           const reserve = Math.max(16,Math.min(56,vh*.044),parseFloat(getComputedStyle(landing).scrollPaddingBottom)||0);
           const overhead=title.offsetHeight+storyGap+actions.offsetHeight+buttonGap+reserve;
           // Keep the arch familiar and free up vertical room on compact screens.
           const cap = Math.max(0,vh-overhead-Math.min(240,vh*.37));
-          if (stageTop>cap) {
+          if (mobile && stageTop>cap) {
             const smallArch = Math.max(0,(cap-topGap-keyTop)*1200/215);
             stageTop=cap;
             landing.style.setProperty('--wmol-flow-arch-w',smallArch+'px');
@@ -433,16 +474,20 @@
           const size = Math.max(16, parseFloat(getComputedStyle(description).fontSize));
           const compact = vh < 690;
           const baseGap = compact ? 7 : Math.max(10, size * (stacked ? .64 : .49));
-          active.classList.toggle('wmol-fit-landscape', proofWide);
-          if (proofWide) put(active, {'display':'grid'});
+          // On a shallow desktop, keep the landscape text columns inside the arch.
+          const shortDesktop = !mobile && vh < 570;
+          active.classList.toggle('wmol-fit-landscape', proofWide || shortDesktop);
+          if (shortDesktop) put(active, {'display':'grid','width':Math.min(safeWidth,archWidth*.508)+'px'});
+          if (proofWide && !shortDesktop) put(active, {'display':'grid'});
           active.style.setProperty('--fit-body-size', size + 'px');
           active.style.setProperty('--fit-leading', compact ? 1.20 : stacked ? 1.30 : 1.24);
           active.style.setProperty('--fit-gap', baseGap + 'px');
           active.style.setProperty('--fit-extra', '0px');
 
+          fitArchTitle();
           // Distribute spare height between groups. Reset on every resize.
           const spare = vh - stageTop - inner.offsetHeight;
-          if (!proofWide && spare > 78) {
+          if (!proofWide && !shortDesktop && spare > 78) {
             const extra = Math.min((spare - 78) / 6, .92 * size);
             active.style.setProperty('--fit-extra', extra + 'px');
             put(inner, {'gap': (buttonGap + extra) + 'px'});
@@ -451,7 +496,7 @@
           // Short screens can give up keystone height before losing any text or CTA space.
           const reserve = Math.max(24, parseFloat(getComputedStyle(landing).scrollPaddingBottom) || 0) + 5;
           const maxTop = vh - inner.offsetHeight - reserve;
-          if (stageTop > maxTop) {
+          if (mobile && stageTop > maxTop) {
             stageTop = Math.max(4, maxTop);
             const target = Math.max(0, (stageTop - topGap - keyTop) * 1200 / 215);
             const width = Math.max(target, safeWidth * 1.60);
@@ -462,6 +507,19 @@
               'transform-origin': 'top center'
             });
             put(inner, {'top': stageTop + 'px'});
+          }
+        }
+        // A short desktop window can use the space between groups. Keep the
+        // arch at its original proportions and keep the buttons at full size.
+        if (!mobile && (step === 1 || step === 3) && stageTop + inner.offsetHeight > vh - 18) {
+          put(inner, {'gap':'12px'});
+          if (step === 3) {
+            active.style.setProperty('--fit-extra','0px');
+            active.style.setProperty('--fit-gap','6px');
+            active.style.setProperty('--fit-leading','1.16');
+          } else {
+            active.style.setProperty('--why-gap','7px');
+            active.style.setProperty('--why-line','1.18');
           }
         }
         const naturalHeight = inner.offsetHeight;
@@ -491,21 +549,11 @@
         // rather than concealing lines inside an independently scrollable text box.
         // Phones keep readable, consistent type and scroll as one page if needed.
         // Do not undo the requested enlargement by squeezing everything back to one screen.
-        const appliedFit = (mobile || step >= 1) ? 1 : Math.max(portraitDesktop ? 0.76 : 0.64, fit);
+        const appliedFit = (mobile || step === 2) ? 1 :
+          Math.max(step === 0 ? (portraitDesktop ? .76 : .64) : (vh < 520 ? .76 : .82), fit);
         put(inner, {"transform":`translateX(-50%) scale(${appliedFit})`});
-        // On roomy landscape screens, balance the visible keystone/text/controls
-        // as one group. The laptop reference is left at its original top anchor.
-        const largeBalance = !mobile && !portraitDesktop
-          ? clamp((vw - 1560) / 360, 0, 1) * clamp((vh - 760) / 200, 0, 1) : 0;
-        const balanceHeight = naturalHeight * appliedFit;
-        const compositionBottom = Math.max(stageTop + balanceHeight, keyTop + visibleArchHeight);
-        const occupied = compositionBottom - keyTop;
-        const shift = Math.max(0, (vh - occupied) / 2 - keyTop) * largeBalance;
-        if (shift > 0) {
-          put(arch, {"top":`${keyTop - archWidth / 12 + shift}px`});
-          put(inner, {"top":`${stageTop + shift}px`});
-          landing.style.setProperty("--wmol-flow-keystone-top", `${keyTop + shift}px`);
-          landing.style.setProperty("--wmol-flow-stage-top", `${stageTop + shift}px`);
+        if (!mobile && stageTop + naturalHeight * appliedFit > vh) {
+          put(landing, {'overflow-y':'auto','scrollbar-width':'none'});
         }
         landing.dataset.desktopShift = shift.toFixed(2);
         landing.dataset.fit = appliedFit.toFixed(4);
