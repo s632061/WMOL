@@ -1,0 +1,156 @@
+/* The entire button is tappable. The track and the thumb share one inset. */
+button[role="switch"]{
+ --track-w:44px;--track-h:24px;--inset:2px;
+ --diameter:calc(var(--track-h) - 2 * var(--inset));
+ --travel:calc(var(--track-w) - var(--diameter) - 2 * var(--inset));
+ display:inline-flex;flex:none;align-items:center;justify-content:center;
+ width:48px;height:46px;touch-action:manipulation;appearance:none;
+ background:none;color:inherit;padding:0;border:0;cursor:pointer;
+}
+button[role="switch"]:focus-visible{outline:2px solid currentColor;outline-offset:1px;border-radius:9px}
+button[role="switch"]>.rail{
+ position:relative;display:block;width:var(--track-w);height:var(--track-h);
+ border:0;border-radius:999px;pointer-events:none;
+ background:color-mix(in srgb,var(--switch-accent) 21%,transparent);
+ box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--switch-accent) 63%,transparent);
+ transition:background-color 220ms ease-in-out,box-shadow 220ms ease-in-out;
+}
+button[role="switch"] .knob{
+ position:absolute;display:block;inset:var(--inset) auto auto var(--inset);
+ width:var(--diameter);height:var(--diameter);border-radius:50%;
+ background:var(--switch-thumb,#fff);box-shadow:0 .5px 1.5px color-mix(in srgb,var(--switch-ink) 44%,transparent);
+ transform:translateX(0);transition:transform 220ms ease-in-out;
+}
+button[role="switch"][aria-checked="true"]>.rail{
+ background:color-mix(in srgb,var(--switch-accent) 84%,var(--switch-ink));
+ box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--switch-ink) 73%,transparent);
+}
+button[role="switch"][aria-checked="true"] .knob{
+ transform:translateX(var(--travel));
+ box-shadow:0 0 0 1px color-mix(in srgb,var(--switch-ink) 50%,transparent);
+}
+@media(prefers-reduced-motion:reduce){
+ button[role="switch"]>.rail,button[role="switch"] .knob{transition:none}
+}
+/* Product-specific colors. No filters on app screenshots, logos or badges. */
+html[data-wmol-product="hsk"]{--night:#101113;--day:#faf7ef;--brand:#c9a15a;--accent-ink:#70501c}
+html[data-wmol-product="medicine"]{--night:#071334;--day:#faf5ea;--brand:#e5b563;--accent-ink:#75551c}
+html[data-wmol-product="aws-saa"]{--night:#03152f;--day:#f2f8ff;--brand:#42c8ff;--accent-ink:#075c92}
+html[data-wmol-product="shrm"]{--night:#102637;--day:#f5f7f9;--brand:#89bdb0;--accent-ink:#37685f}
+html[data-wmol-product="securityplus"]{--night:#161d2b;--day:#fff7f3;--brand:#ff8a79;--accent-ink:#9a3d28}
+html[data-wmol-mode="dark"]{color-scheme:dark;--surface:var(--night);--copy:var(--day);--accent:var(--brand)}
+html[data-wmol-mode="light"]{color-scheme:light;--surface:var(--day);--copy:var(--night);--accent:var(--accent-ink)}
+html[data-wmol-product]{
+ --switch-accent:var(--brand);--switch-ink:var(--night);
+ --edge:color-mix(in srgb,var(--copy) 29%,transparent);
+ --panel:color-mix(in srgb,var(--brand) 7%,var(--surface));
+ --softcopy:color-mix(in srgb,var(--copy) 85%,var(--surface));
+}
+html[data-wmol-mode]:root,html[data-wmol-mode]:root body{background-color:var(--surface)!important}
+#wmol-appearance{box-sizing:border-box;align-self:center;margin:0 0 0 auto;position:relative;z-index:1;color:var(--copy);min-width:48px;min-height:46px;font-size:0;-webkit-tap-highlight-color:transparent}
+#wmol-appearance .rail,#wmol-appearance .knob{box-sizing:border-box;margin:0;padding:0;min-width:0;min-height:0}
+html[data-wmol-mode] .hsk-toprow{display:flex;align-items:center;justify-content:space-between}
+#wmol-medicine .back-row{display:flex;align-items:center;right:18px;pointer-events:none}
+#wmol-medicine .back-row>*{pointer-events:auto}
+#wmol-medicine .back-row #wmol-appearance{background-color:var(--surface);border-radius:16px;height:46px}
+#wmol-medicine .back-row:has(#backHome.hidden) #wmol-appearance,
+body:is(.modal-open,.image-modal-open,.gallery-open,.pass-modal-open) #wmol-medicine #wmol-appearance,
+body:has(.t-modal.is-open) #wmol-medicine #wmol-appearance{display:none}
+#shrmPage .hs-top,#securityplusPage .sp-site-head .sp-bounded{gap:clamp(9px,2vw,24px)}
+#shrmPage .hs-top #wmol-appearance{margin-left:0;zoom:calc(1 / var(--hs-density))}
+#securityplusPage .sp-site-head #wmol-appearance{margin-left:0}
+#securityplusPage .sp-site-head .sp-brand{margin-left:auto}
+@media(max-width:620px){
+ #securityplusPage .sp-site-head .sp-brand,#shrmPage .hs-brand{margin-inline:auto;text-align:center;min-width:0;line-height:1.22}
+ #securityplusPage .sp-site-head .sp-brand{font-size:clamp(9px,2.65vw,12px);letter-spacing:.09em;text-wrap:balance}
+ #shrmPage .hs-brand small{font-size:clamp(10px,2.65vw,12px);text-wrap:balance}
+ #shrmPage .hs-back,#securityplusPage .sp-back{flex-shrink:0}
+}
+html[data-wmol-product] :is(.aws5-back,.sp-back,.hs-back,.hsk-back,#backHome){
+ color:var(--copy)!important;-webkit-text-fill-color:currentColor!important;
+ background:var(--surface)!important;border:1px solid var(--accent)!important;border-radius:7px!important;
+}
+html[data-wmol-product] .hsk-back{display:inline-flex;align-items:center;min-height:38px;padding:0 13px}
+html[data-wmol-product] :is(.aws5-back,.sp-back,.hs-back,.hsk-back,#backHome):hover{background:var(--panel)!important}
+/* HR uses the existing page variables and keeps the original light palette. */
+html[data-wmol-mode="dark"] #shrmPage{
+ --hs-bg:var(--night);--hs-ink:var(--copy);--hs-muted:var(--softcopy);
+ --hs-voice:#c0ccee;--hs-voice-muted:#c0ccee;--hs-accent:var(--brand);
+ --hs-line:var(--edge);--hs-wash:var(--panel);--hs-card:var(--panel);
+ background-color:var(--surface);
+}
+html[data-wmol-mode="dark"] #shrmPage :is(.hs-download,.hs-pricing,.hs-questions details,.hs-footer,.hs-footer-panel,.hs-slide,.hs-stage,.hs-thumbnail){
+ background-color:var(--panel)!important;border-color:var(--edge)!important;color:var(--copy)!important
+}
+html[data-wmol-mode="dark"] #shrmPage :is(.hs-download *,.hs-brand,.hs-brand small,.hs-independent,.hs-credential,.hs-hero-copy,.hs-subtitle,.hs-answer,.hs-answer p,.hs-price-promise,.hs-caption,.hs-closing,.hs-quote,.hs-affiliation,.hs-label,.hs-footer-panel *){color:var(--copy)!important}
+html[data-wmol-mode="dark"] #shrmPage .hs-download:hover{border-color:var(--brand)!important}
+/* Keep the Security+ hero glow, then carry the chosen colors through the rest. */
+html[data-wmol-mode] #securityplusPage,
+html[data-wmol-mode] #securityplusPage :is(.sp-site-head,.sp-info,.sp-tour,.sp-footer,.sp-footer-panel,.sp-tabs,.sp-answer,details,summary){
+ background:var(--surface)!important;color:var(--copy)!important;border-color:var(--edge)!important
+}
+html[data-wmol-mode] #securityplusPage :is(.sp-brand,.sp-label,.sp-answer *,.sp-info h2,.sp-tour-copy *,.sp-note,.sp-tour-controls,.sp-tour-controls *,.sp-quote,.sp-footer-panel *,.sp-footer a,.sp-footer button,.sp-footnote,.sp-footer-brand){color:var(--copy)!important}
+html[data-wmol-mode] #securityplusPage :is(.sp-index,.sp-kicker,.sp-footer button[aria-selected="true"],.sp-info .sp-answer a,.sp-footer-panel a){color:var(--accent)!important}
+html[data-wmol-mode] #securityplusPage :is(.sp-tour-arrow,.sp-tour-controls button,.sp-info details[open],.sp-evidence-grid,.sp-tabs button){color:var(--copy)!important;background:var(--panel)!important;border-color:var(--edge)!important}
+html[data-wmol-mode="light"] #securityplusPage .sp-hero{background:radial-gradient(ellipse at 85% 13%,#ffe1da 0%,var(--day) 64%)!important}
+html[data-wmol-mode="light"] #securityplusPage .sp-hero :is(h1,p,li,.sp-benefits,.sp-credential,.sp-lead,.sp-independence,.sp-stage-note){color:var(--copy)!important}
+html[data-wmol-mode="light"] #securityplusPage .sp-hero :is(h1,.sp-credential){color:var(--accent)!important}
+html[data-wmol-mode="light"] #securityplusPage .sp-platform{background:var(--panel)!important;border-color:var(--accent)!important;color:var(--copy)!important}
+html[data-wmol-mode="light"] #securityplusPage .sp-platform *{color:var(--copy)!important}
+/* AWS and HSK already ship in dark mode. */
+html[data-wmol-mode="light"] #awsSaaPageV5{
+ --aws5-bg:var(--surface);--aws5-panel:var(--panel);--aws5-panel-2:var(--panel);
+ --aws5-text:var(--copy);--aws5-muted:var(--softcopy);--aws5-line:var(--edge);
+ --aws5-teal:var(--accent);--aws5-teal-soft:var(--accent);
+}
+html[data-wmol-mode="light"] #awsSaaPageV5 :is(.aws5-safe-bar,.aws5-hero,.aws5-info-shell,.aws5-info-zone,.aws5-info-panel,.aws5-info-left,.aws5-panel,.aws5-system-block,.aws5-legal-doc,.aws5-platform-link,.aws5-info-left button,.aws5-preview-arrows button,.aws5-policy-links button,.aws5-panel-close){
+ background:var(--surface)!important;color:var(--copy)!important;border-color:var(--edge)!important
+}
+html[data-wmol-mode="light"] #awsSaaPageV5 :is(.aws5-hero-copy *,.aws5-info-panel *,.aws5-info-left *,.aws5-legal-doc *,.aws5-footer,.aws5-disclaimer,.aws5-preview-caption,.aws5-preview-arrows button){color:var(--copy)!important;-webkit-text-fill-color:currentColor!important}
+html[data-wmol-mode="light"] #awsSaaPageV5 :is(.aws5-title,.aws5-platform-link,.aws5-panel-kicker,.aws5-hero a,.aws5-info-panel a,.aws5-info-left button.is-active span){color:var(--accent)!important}
+html[data-wmol-mode="light"] #awsSaaPageV5 :is(.aws5-info-left button.is-active,.aws5-platform-link:hover){background:var(--panel)!important;border-color:var(--accent)!important}
+html[data-wmol-mode="light"] .hsk-page{background:radial-gradient(ellipse at 80% 10%,#f5ebd7,var(--surface) 64%)!important}
+html[data-wmol-mode="light"] .hsk-page :is(h1,h2,h3,h4,p,li,a,em,small,strong,button:not(#wmol-appearance),.hsk-subtitle,.hsk-subhead,.hsk-desc,.hsk-text,.hsk-acc-icon,.hsk-shot-caption,.hsk-cta-text,.hsk-pill,.hsk-acc-btn *){
+ color:var(--copy)!important;-webkit-text-fill-color:currentColor!important;text-shadow:none!important
+}
+html[data-wmol-mode="light"] .hsk-page :is(.hsk-title,.hsk-subtitle,.hsk-shot-caption,.hsk-acc-btn,.hsk-audience-tab,.hsk-cta-btn,.hsk-pill,.hsk-car-btn,.hsk-acc,.hsk-acc-panel,.hsk-section){background:transparent!important;border-color:var(--edge)!important}
+html[data-wmol-mode="light"] .hsk-page :is(.hsk-audience-tab.active,.hsk-audience-tab[aria-selected=true],.hsk-pill,.hsk-cta-btn,.hsk-dots button){background:var(--panel)!important;color:var(--accent)!important;border-color:var(--accent)!important}
+html[data-wmol-mode="light"] .hsk-page .hsk-dots :is(.active,.is-active,[aria-current=true]){background:var(--accent)!important}
+/* PASS keeps its institution rail, photographs and original forms. */
+html[data-wmol-mode="dark"] #wmol-medicine,
+html[data-wmol-mode="dark"] #wmol-medicine .med-content{
+ background:var(--surface)!important;color:var(--copy)!important;
+}
+html[data-wmol-mode="dark"] #wmol-medicine .pass-page{
+ --pass-border:var(--edge);--pass-border-strong:var(--accent);--pass-card-bg:var(--panel);
+ background:var(--surface)!important;color:var(--copy)!important;
+}
+html[data-wmol-mode="dark"] #wmol-medicine .pass-page :is(.pass-section,.pass-hero,.pass-footer,.pass-legal,.pass-what-details,.pass-transition-copy,.pass-proof-body,.pass-contact,.pass-platforms,.pass-fit-grid,.pass-outcome-item,.pass-outcome-row,.pass-legal-document){
+ background:transparent!important;border-color:var(--edge)!important
+}
+html[data-wmol-mode="dark"] #wmol-medicine .pass-page :is(.pass-platform-button,.pass-text-card,.pass-media-card,.pass-media-card-copy,.pass-publications-card,.pass-contact-form,.pass-legal-accordion,.pass-transition-frame,input,textarea,select,.pass-carousel-btn,.pass-use-label){
+ background:var(--panel)!important;border-color:var(--edge)!important;color:var(--copy)!important
+}
+html[data-wmol-mode="dark"] #wmol-medicine .pass-page :is(h1,h2,h3,h4,h5,p,li,span,small,em,b,strong,summary,a,label,.pass-legal-document,.pass-outcome-item,.pass-transition-caption,.pass-section-head,.pass-what-points,.pass-contact-status,.pass-footer){
+ color:var(--copy)!important;-webkit-text-fill-color:currentColor!important;text-shadow:none!important
+}
+html[data-wmol-mode="dark"] #wmol-medicine .pass-page :is(.pass-title,.pass-title-line,.pass-section-kicker,.pass-card-label,.pass-direct-contact a,.pass-platform-button,.pass-contact a){color:var(--accent)!important}
+/* Earlier Security+ CSS hardcoded ivory fill. Follow the active text color. */
+html[data-wmol-mode="light"] #securityplusPage .sp-hero :is(.sp-credential,.sp-lead,.sp-lead *){-webkit-text-fill-color:currentColor!important}
+html[data-wmol-mode="light"] #shrmPage :is(.hs-brand, .hs-brand small, .hs-back svg, .hs-hero h1, .hs-credential strong, .hs-download strong){color:var(--accent)!important;-webkit-text-fill-color:currentColor!important}
+html[data-wmol-mode="light"] #securityplusPage .sp-hero .sp-platform,
+html[data-wmol-mode="light"] #securityplusPage .sp-hero .sp-platform :is(span,small){color:var(--night)!important;-webkit-text-fill-color:currentColor!important}
+html[data-wmol-mode="light"] #securityplusPage .sp-hero .sp-platform:hover{background:color-mix(in srgb,var(--brand) 20%,var(--surface))!important}
+html[data-wmol-mode="light"] #awsSaaPageV5 .aws5-info-grid a[data-panel="legal"]{background:var(--surface)!important;color:var(--copy)!important;border-color:var(--edge)!important}
+html[data-wmol-mode="light"] #awsSaaPageV5 .aws5-info-grid a[data-panel="legal"]:is(.is-active,:hover){background:var(--panel)!important;border-color:var(--accent)!important}
+html[data-wmol-mode="light"] .hsk-page .hsk-audience-tab.is-active{background:var(--panel)!important;color:var(--accent)!important;border-color:var(--accent)!important}
+html[data-wmol-mode="dark"] .hsk-page :is(.hsk-acc-btn,.hsk-acc-btn *, .hsk-audience-tab:not(.is-active)){
+ color:var(--copy)!important;-webkit-text-fill-color:currentColor!important
+}
+html[data-wmol-mode="dark"] .hsk-page .hsk-acc-btn{background:color-mix(in srgb,var(--brand) 16%,var(--surface))!important}
+@media(max-width:760px){
+ #wmol-medicine .med-content{scroll-padding-top:74px}
+ #wmol-medicine .back-row:has(#backHome:not(.hidden)):not(body:is(.modal-open,.image-modal-open,.gallery-open,.pass-modal-open) .back-row)::before{
+  content:'';position:absolute;inset:-18px -18px -7px;z-index:-1;background:var(--surface);border-bottom:1px solid var(--edge);
+ }
+}

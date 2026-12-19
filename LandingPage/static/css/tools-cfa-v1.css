@@ -1,0 +1,9 @@
+#wmol-tools.tools-layout .tool-icon-card--cfa .tool-icon-imgwrap{overflow:hidden;border-radius:24%}
+#wmol-tools.tools-layout .tool-icon-card--cfa .tool-icon-name{color:#163A31!important;-webkit-text-fill-color:#163A31!important}
+#wmol-tools.tools-layout .tool-icon-card--cfa .tool-cfa-audience{font-size:clamp(.79rem,.82vw,.92rem);line-height:1.36;color:#163A31;margin:5px 0;text-wrap:balance}
+#wmol-tools.tools-layout .tool-icon-card--cfa .tool-icon-desc{color:#163A31;font-weight:400!important;line-height:1.45;white-space:normal;text-wrap:pretty}
+#wmol-tools.tools-layout[data-hub-theme="cfa"] .tools-hub{background:radial-gradient(ellipse at 79% 32%,color-mix(in srgb,#E6C785 8%,#0D241E),#0D241E 78%)!important;color:#F5F1E6!important}
+#wmol-tools.tools-layout[data-hub-theme="cfa"] :is(.tools-hub-title,.tools-hub-subtitle){color:#E6C785!important;-webkit-text-fill-color:#E6C785!important}
+#wmol-tools.tools-layout[data-hub-theme="cfa"] :is(.tools-hub-description,.tools-hub-description strong){color:#F5F1E6!important;-webkit-text-fill-color:#F5F1E6!important}
+#wmol-tools.tools-layout[data-hub-theme="cfa"] .tool-icon-card{background:#FAF7ED!important}
+#wmol-tools.tools-layout .tool-icon-card--cfa:is(:hover,:focus-visible),#wmol-tools.tools-layout[data-hub-theme="cfa"] .tool-icon-card--cfa{background:#FAF7ED!important;border-color:#E6C785!important;box-shadow:0 0 0 2px #E6C785,0 14px 32px #0D241E21!important}

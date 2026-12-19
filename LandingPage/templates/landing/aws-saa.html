@@ -4,12 +4,15 @@
 {% block extra_head %}
 <link rel="stylesheet" href="/static/css/aws-copy.css?v=20261018-8">
 <link rel="stylesheet" href="/static/css/wmol-store-buttons-v19.css?v=20261116-19">
+<script>document.documentElement.dataset.wmolProduct="aws-saa";document.documentElement.dataset.wmolMode="dark";</script>
+<link rel="stylesheet" href="/static/css/wmol-appearance-v1.css">
+<script defer src="/static/js/wmol-appearance-v1.js"></script>
 {% endblock %}
 
 {% block content %}
 <section class="aws5-page" id="awsSaaPageV5">
   <div class="aws5-safe-bar">
-    <a class="aws5-back" href="/tools/"><svg class="aws5-back-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M13 8H3m0 0 4-4M3 8l4 4"/></svg><span>Back</span></a>
+    <a class="aws5-back" href="/tools/"><svg class="aws5-back-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M13 8H3m0 0 4-4M3 8l4 4"/></svg><span>Back</span></a>{% include "landing/appearance.html" %}
   </div>
 
   <section class="aws5-hero" aria-labelledby="aws5-title">
@@ -24,7 +27,7 @@
         <p>Walk into test day ready.</p>
       </div>
 
-      <p class="aws5-thesis">Reach the AWS SAA certification without spending time and effort on the things that don’t matter.</p>
+      <p class="aws5-thesis">Pass the AWS Certified Solutions Architect – Associate exam while only spending time and effort on the things that matter the most.</p>
 
       <div class="aws5-platform-grid" aria-label="Platform downloads">
         <a href="https://apps.apple.com/us/app/wmol-aws-associate/id6806484528" class="aws5-platform-link"><span>iPhone</span><small>Download</small></a>
@@ -56,7 +59,7 @@
         <button type="button" data-panel="meaning"><span>What Does It Do?</span></button>
         <button type="button" data-panel="works"><span>How It Works</span></button>
         <button type="button" data-panel="used"><span>Where It’s Been Used</span></button>
-        <button type="button" class="is-active" data-panel="tested" aria-selected="true"><span>How It’s Been Tested</span></button>
+        <button type="button" class="is-active" data-panel="tested" aria-selected="true"><span>Tested for you</span></button>
         <button type="button" data-panel="fit"><span>Why It Works for You</span></button>
         <button type="button" data-panel="start"><span>What you’re paying for.</span></button>
         <button type="button" data-panel="contact"><span>Contact</span></button>
@@ -971,7 +974,7 @@ html.wmol-phone-device #awsSaaPageV5 .aws5-info-panel .aws5-tested-answer {
       <div class="aws5-panel">
         <p class="aws5-panel-kicker">The Product</p>
         <h2>A structured path to the AWS SAA certification.</h2>
-        <p>The <strong>AWS SAA Companion App</strong> helps you reach the AWS Solutions Architect - Associate certification without spending time and effort on the things that don’t matter.</p>
+        <p>The <strong>AWS SAA Companion App</strong> helps you pass the AWS Certified Solutions Architect – Associate exam while only spending time and effort on the things that matter the most.</p>
         <p>It puts the material, practice, progression, and next steps in one place so you can focus on reaching the goal instead of figuring out the entire preparation process yourself.</p>
         <p class="aws5-panel-close"><strong>You still reach the goal. We help remove the unnecessary work around getting there.</strong></p>
       </div>`,
@@ -1013,7 +1016,7 @@ html.wmol-phone-device #awsSaaPageV5 .aws5-info-panel .aws5-tested-answer {
       </div>`,
     tested: `
       <div class="aws5-panel">
-        <p class="aws5-panel-kicker">How It’s Been Tested</p>
+        <p class="aws5-panel-kicker">Tested for you</p>
         <h2 class="aws5-tested-title">Tested when studying wasn’t the only priority.</h2>
         <p>The underlying WMOL systems were developed and tested through demanding academic and professional institutions, ultra-endurance training, and periods of intense pressure where large amounts of information, physically demanding work, and emotionally taxing events had to be handled at the same time.</p>
         <p>The <strong>AWS SAA Companion App was stress-tested</strong>, and the system was used to prepare for and pass the certification in seven days, with no more than four hours of work per day, while also training for a 13.1-mile open-water swim and maintaining life outside AWS preparation.</p>

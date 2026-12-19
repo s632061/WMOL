@@ -2,12 +2,17 @@
 {% block title %}HSK 1-6 Companion App | Early Access {% endblock %}
 
 
+{% block extra_head %}
+<script>document.documentElement.dataset.wmolProduct="hsk";document.documentElement.dataset.wmolMode="dark";</script>
+<link rel="stylesheet" href="/static/css/wmol-appearance-v1.css">
+<script defer src="/static/js/wmol-appearance-v1.js"></script>
+{% endblock %}
 {% block content %}
 <section class="hsk-page">
   <div class="hsk-inner">
 
     <div class="hsk-toprow">
-      <a class="hsk-back" href="/tools/">← Back</a>
+      <a class="hsk-back" href="/tools/">← Back</a>{% include "landing/appearance.html" %}
     </div>
 <header class="hsk-hero">
   <h1 class="hsk-title">HSK 1-6 Companion App</h1>
