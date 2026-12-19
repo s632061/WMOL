@@ -2,11 +2,6 @@
 {% load static %}
 {% block title %}WMOL PASS | Pre-Matriculation Academic Student Success{% endblock %}
 
-{% block extra_head %}
-<script>document.documentElement.dataset.wmolProduct="medicine";document.documentElement.dataset.wmolMode="dark";</script>
-<link rel="stylesheet" href="/static/css/wmol-appearance-v1.css">
-<script defer src="/static/js/wmol-appearance-v1.js"></script>
-{% endblock %}
 {% block content %}
 <section class="medicine-layout" id="wmol-medicine">
 
@@ -25,7 +20,7 @@
   </aside>
 
   <div class="back-row">
-    <button id="backHome" class="btn-back" aria-label="Back to tools">← Back</button>{% include "landing/appearance.html" %}
+    <button id="backHome" class="btn-back" aria-label="Back to tools">← Back</button>
   </div>
 
   <main class="med-content" role="main">

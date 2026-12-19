@@ -33,13 +33,12 @@ button[role="switch"][aria-checked="true"] .knob{
  button[role="switch"]>.rail,button[role="switch"] .knob{transition:none}
 }
 /* Product-specific colors. No filters on app screenshots, logos or badges. */
-html[data-wmol-product="hsk"]{--night:#101113;--day:#faf7ef;--brand:#c9a15a;--accent-ink:#70501c}
-html[data-wmol-product="medicine"]{--night:#071334;--day:#faf5ea;--brand:#e5b563;--accent-ink:#75551c}
-html[data-wmol-product="aws-saa"]{--night:#03152f;--day:#f2f8ff;--brand:#42c8ff;--accent-ink:#075c92}
-html[data-wmol-product="shrm"]{--night:#102637;--day:#f5f7f9;--brand:#89bdb0;--accent-ink:#37685f}
-html[data-wmol-product="securityplus"]{--night:#161d2b;--day:#fff7f3;--brand:#ff8a79;--accent-ink:#9a3d28}
+html[data-wmol-product="hsk"]{--night:#101113;--day:#faf7ef;--brand:#c9a15a}
+html[data-wmol-product="aws-saa"]{--night:#03152f;--day:#f2f8ff;--brand:#42c8ff}
+html[data-wmol-product="shrm"]{--night:#102637;--day:#f5f7f9;--brand:#89bdb0}
+html[data-wmol-product="securityplus"]{--night:#161d2b;--day:#fff7f3;--brand:#ff8a79}
 html[data-wmol-mode="dark"]{color-scheme:dark;--surface:var(--night);--copy:var(--day);--accent:var(--brand)}
-html[data-wmol-mode="light"]{color-scheme:light;--surface:var(--day);--copy:var(--night);--accent:var(--accent-ink)}
+
 html[data-wmol-product]{
  --switch-accent:var(--brand);--switch-ink:var(--night);
  --edge:color-mix(in srgb,var(--copy) 29%,transparent);
@@ -50,12 +49,6 @@ html[data-wmol-mode]:root,html[data-wmol-mode]:root body{background-color:var(--
 #wmol-appearance{box-sizing:border-box;align-self:center;margin:0 0 0 auto;position:relative;z-index:1;color:var(--copy);min-width:48px;min-height:46px;font-size:0;-webkit-tap-highlight-color:transparent}
 #wmol-appearance .rail,#wmol-appearance .knob{box-sizing:border-box;margin:0;padding:0;min-width:0;min-height:0}
 html[data-wmol-mode] .hsk-toprow{display:flex;align-items:center;justify-content:space-between}
-#wmol-medicine .back-row{display:flex;align-items:center;right:18px;pointer-events:none}
-#wmol-medicine .back-row>*{pointer-events:auto}
-#wmol-medicine .back-row #wmol-appearance{background-color:var(--surface);border-radius:16px;height:46px}
-#wmol-medicine .back-row:has(#backHome.hidden) #wmol-appearance,
-body:is(.modal-open,.image-modal-open,.gallery-open,.pass-modal-open) #wmol-medicine #wmol-appearance,
-body:has(.t-modal.is-open) #wmol-medicine #wmol-appearance{display:none}
 #shrmPage .hs-top,#securityplusPage .sp-site-head .sp-bounded{gap:clamp(9px,2vw,24px)}
 #shrmPage .hs-top #wmol-appearance{margin-left:0;zoom:calc(1 / var(--hs-density))}
 #securityplusPage .sp-site-head #wmol-appearance{margin-left:0}
@@ -66,13 +59,13 @@ body:has(.t-modal.is-open) #wmol-medicine #wmol-appearance{display:none}
  #shrmPage .hs-brand small{font-size:clamp(10px,2.65vw,12px);text-wrap:balance}
  #shrmPage .hs-back,#securityplusPage .sp-back{flex-shrink:0}
 }
-html[data-wmol-product] :is(.aws5-back,.sp-back,.hs-back,.hsk-back,#backHome){
+html[data-wmol-product] :is(.aws5-back,.sp-back,.hs-back,.hsk-back){
  color:var(--copy)!important;-webkit-text-fill-color:currentColor!important;
  background:var(--surface)!important;border:1px solid var(--accent)!important;border-radius:7px!important;
 }
 html[data-wmol-product] .hsk-back{display:inline-flex;align-items:center;min-height:38px;padding:0 13px}
-html[data-wmol-product] :is(.aws5-back,.sp-back,.hs-back,.hsk-back,#backHome):hover{background:var(--panel)!important}
-/* HR uses the existing page variables and keeps the original light palette. */
+html[data-wmol-product] :is(.aws5-back,.sp-back,.hs-back,.hsk-back):hover{background:var(--panel)!important}
+/* Preserve the existing HR dark appearance. */
 html[data-wmol-mode="dark"] #shrmPage{
  --hs-bg:var(--night);--hs-ink:var(--copy);--hs-muted:var(--softcopy);
  --hs-voice:#c0ccee;--hs-voice-muted:#c0ccee;--hs-accent:var(--brand);
@@ -84,73 +77,182 @@ html[data-wmol-mode="dark"] #shrmPage :is(.hs-download,.hs-pricing,.hs-questions
 }
 html[data-wmol-mode="dark"] #shrmPage :is(.hs-download *,.hs-brand,.hs-brand small,.hs-independent,.hs-credential,.hs-hero-copy,.hs-subtitle,.hs-answer,.hs-answer p,.hs-price-promise,.hs-caption,.hs-closing,.hs-quote,.hs-affiliation,.hs-label,.hs-footer-panel *){color:var(--copy)!important}
 html[data-wmol-mode="dark"] #shrmPage .hs-download:hover{border-color:var(--brand)!important}
-/* Keep the Security+ hero glow, then carry the chosen colors through the rest. */
-html[data-wmol-mode] #securityplusPage,
-html[data-wmol-mode] #securityplusPage :is(.sp-site-head,.sp-info,.sp-tour,.sp-footer,.sp-footer-panel,.sp-tabs,.sp-answer,details,summary){
+/* Keep the existing Security+ dark palette and hero glow. */
+html[data-wmol-mode="dark"] #securityplusPage,
+html[data-wmol-mode="dark"] #securityplusPage :is(.sp-site-head,.sp-info,.sp-tour,.sp-footer,.sp-footer-panel,.sp-tabs,.sp-answer,details,summary){
  background:var(--surface)!important;color:var(--copy)!important;border-color:var(--edge)!important
 }
-html[data-wmol-mode] #securityplusPage :is(.sp-brand,.sp-label,.sp-answer *,.sp-info h2,.sp-tour-copy *,.sp-note,.sp-tour-controls,.sp-tour-controls *,.sp-quote,.sp-footer-panel *,.sp-footer a,.sp-footer button,.sp-footnote,.sp-footer-brand){color:var(--copy)!important}
-html[data-wmol-mode] #securityplusPage :is(.sp-index,.sp-kicker,.sp-footer button[aria-selected="true"],.sp-info .sp-answer a,.sp-footer-panel a){color:var(--accent)!important}
-html[data-wmol-mode] #securityplusPage :is(.sp-tour-arrow,.sp-tour-controls button,.sp-info details[open],.sp-evidence-grid,.sp-tabs button){color:var(--copy)!important;background:var(--panel)!important;border-color:var(--edge)!important}
-html[data-wmol-mode="light"] #securityplusPage .sp-hero{background:radial-gradient(ellipse at 85% 13%,#ffe1da 0%,var(--day) 64%)!important}
-html[data-wmol-mode="light"] #securityplusPage .sp-hero :is(h1,p,li,.sp-benefits,.sp-credential,.sp-lead,.sp-independence,.sp-stage-note){color:var(--copy)!important}
-html[data-wmol-mode="light"] #securityplusPage .sp-hero :is(h1,.sp-credential){color:var(--accent)!important}
-html[data-wmol-mode="light"] #securityplusPage .sp-platform{background:var(--panel)!important;border-color:var(--accent)!important;color:var(--copy)!important}
-html[data-wmol-mode="light"] #securityplusPage .sp-platform *{color:var(--copy)!important}
-/* AWS and HSK already ship in dark mode. */
-html[data-wmol-mode="light"] #awsSaaPageV5{
- --aws5-bg:var(--surface);--aws5-panel:var(--panel);--aws5-panel-2:var(--panel);
- --aws5-text:var(--copy);--aws5-muted:var(--softcopy);--aws5-line:var(--edge);
- --aws5-teal:var(--accent);--aws5-teal-soft:var(--accent);
-}
-html[data-wmol-mode="light"] #awsSaaPageV5 :is(.aws5-safe-bar,.aws5-hero,.aws5-info-shell,.aws5-info-zone,.aws5-info-panel,.aws5-info-left,.aws5-panel,.aws5-system-block,.aws5-legal-doc,.aws5-platform-link,.aws5-info-left button,.aws5-preview-arrows button,.aws5-policy-links button,.aws5-panel-close){
- background:var(--surface)!important;color:var(--copy)!important;border-color:var(--edge)!important
-}
-html[data-wmol-mode="light"] #awsSaaPageV5 :is(.aws5-hero-copy *,.aws5-info-panel *,.aws5-info-left *,.aws5-legal-doc *,.aws5-footer,.aws5-disclaimer,.aws5-preview-caption,.aws5-preview-arrows button){color:var(--copy)!important;-webkit-text-fill-color:currentColor!important}
-html[data-wmol-mode="light"] #awsSaaPageV5 :is(.aws5-title,.aws5-platform-link,.aws5-panel-kicker,.aws5-hero a,.aws5-info-panel a,.aws5-info-left button.is-active span){color:var(--accent)!important}
-html[data-wmol-mode="light"] #awsSaaPageV5 :is(.aws5-info-left button.is-active,.aws5-platform-link:hover){background:var(--panel)!important;border-color:var(--accent)!important}
-html[data-wmol-mode="light"] .hsk-page{background:radial-gradient(ellipse at 80% 10%,#f5ebd7,var(--surface) 64%)!important}
-html[data-wmol-mode="light"] .hsk-page :is(h1,h2,h3,h4,p,li,a,em,small,strong,button:not(#wmol-appearance),.hsk-subtitle,.hsk-subhead,.hsk-desc,.hsk-text,.hsk-acc-icon,.hsk-shot-caption,.hsk-cta-text,.hsk-pill,.hsk-acc-btn *){
- color:var(--copy)!important;-webkit-text-fill-color:currentColor!important;text-shadow:none!important
-}
-html[data-wmol-mode="light"] .hsk-page :is(.hsk-title,.hsk-subtitle,.hsk-shot-caption,.hsk-acc-btn,.hsk-audience-tab,.hsk-cta-btn,.hsk-pill,.hsk-car-btn,.hsk-acc,.hsk-acc-panel,.hsk-section){background:transparent!important;border-color:var(--edge)!important}
-html[data-wmol-mode="light"] .hsk-page :is(.hsk-audience-tab.active,.hsk-audience-tab[aria-selected=true],.hsk-pill,.hsk-cta-btn,.hsk-dots button){background:var(--panel)!important;color:var(--accent)!important;border-color:var(--accent)!important}
-html[data-wmol-mode="light"] .hsk-page .hsk-dots :is(.active,.is-active,[aria-current=true]){background:var(--accent)!important}
-/* PASS keeps its institution rail, photographs and original forms. */
-html[data-wmol-mode="dark"] #wmol-medicine,
-html[data-wmol-mode="dark"] #wmol-medicine .med-content{
- background:var(--surface)!important;color:var(--copy)!important;
-}
-html[data-wmol-mode="dark"] #wmol-medicine .pass-page{
- --pass-border:var(--edge);--pass-border-strong:var(--accent);--pass-card-bg:var(--panel);
- background:var(--surface)!important;color:var(--copy)!important;
-}
-html[data-wmol-mode="dark"] #wmol-medicine .pass-page :is(.pass-section,.pass-hero,.pass-footer,.pass-legal,.pass-what-details,.pass-transition-copy,.pass-proof-body,.pass-contact,.pass-platforms,.pass-fit-grid,.pass-outcome-item,.pass-outcome-row,.pass-legal-document){
- background:transparent!important;border-color:var(--edge)!important
-}
-html[data-wmol-mode="dark"] #wmol-medicine .pass-page :is(.pass-platform-button,.pass-text-card,.pass-media-card,.pass-media-card-copy,.pass-publications-card,.pass-contact-form,.pass-legal-accordion,.pass-transition-frame,input,textarea,select,.pass-carousel-btn,.pass-use-label){
- background:var(--panel)!important;border-color:var(--edge)!important;color:var(--copy)!important
-}
-html[data-wmol-mode="dark"] #wmol-medicine .pass-page :is(h1,h2,h3,h4,h5,p,li,span,small,em,b,strong,summary,a,label,.pass-legal-document,.pass-outcome-item,.pass-transition-caption,.pass-section-head,.pass-what-points,.pass-contact-status,.pass-footer){
- color:var(--copy)!important;-webkit-text-fill-color:currentColor!important;text-shadow:none!important
-}
-html[data-wmol-mode="dark"] #wmol-medicine .pass-page :is(.pass-title,.pass-title-line,.pass-section-kicker,.pass-card-label,.pass-direct-contact a,.pass-platform-button,.pass-contact a){color:var(--accent)!important}
-/* Earlier Security+ CSS hardcoded ivory fill. Follow the active text color. */
-html[data-wmol-mode="light"] #securityplusPage .sp-hero :is(.sp-credential,.sp-lead,.sp-lead *){-webkit-text-fill-color:currentColor!important}
-html[data-wmol-mode="light"] #shrmPage :is(.hs-brand, .hs-brand small, .hs-back svg, .hs-hero h1, .hs-credential strong, .hs-download strong){color:var(--accent)!important;-webkit-text-fill-color:currentColor!important}
-html[data-wmol-mode="light"] #securityplusPage .sp-hero .sp-platform,
-html[data-wmol-mode="light"] #securityplusPage .sp-hero .sp-platform :is(span,small){color:var(--night)!important;-webkit-text-fill-color:currentColor!important}
-html[data-wmol-mode="light"] #securityplusPage .sp-hero .sp-platform:hover{background:color-mix(in srgb,var(--brand) 20%,var(--surface))!important}
-html[data-wmol-mode="light"] #awsSaaPageV5 .aws5-info-grid a[data-panel="legal"]{background:var(--surface)!important;color:var(--copy)!important;border-color:var(--edge)!important}
-html[data-wmol-mode="light"] #awsSaaPageV5 .aws5-info-grid a[data-panel="legal"]:is(.is-active,:hover){background:var(--panel)!important;border-color:var(--accent)!important}
-html[data-wmol-mode="light"] .hsk-page .hsk-audience-tab.is-active{background:var(--panel)!important;color:var(--accent)!important;border-color:var(--accent)!important}
+html[data-wmol-mode="dark"] #securityplusPage :is(.sp-brand,.sp-label,.sp-answer *,.sp-info h2,.sp-tour-copy *,.sp-note,.sp-tour-controls,.sp-tour-controls *,.sp-quote,.sp-footer-panel *,.sp-footer a,.sp-footer button,.sp-footnote,.sp-footer-brand){color:var(--copy)!important}
+html[data-wmol-mode="dark"] #securityplusPage :is(.sp-index,.sp-kicker,.sp-footer button[aria-selected="true"],.sp-info .sp-answer a,.sp-footer-panel a){color:var(--accent)!important}
+html[data-wmol-mode="dark"] #securityplusPage :is(.sp-tour-arrow,.sp-tour-controls button,.sp-info details[open],.sp-evidence-grid,.sp-tabs button){color:var(--copy)!important;background:var(--panel)!important;border-color:var(--edge)!important}
 html[data-wmol-mode="dark"] .hsk-page :is(.hsk-acc-btn,.hsk-acc-btn *, .hsk-audience-tab:not(.is-active)){
  color:var(--copy)!important;-webkit-text-fill-color:currentColor!important
 }
 html[data-wmol-mode="dark"] .hsk-page .hsk-acc-btn{background:color-mix(in srgb,var(--brand) 16%,var(--surface))!important}
-@media(max-width:760px){
- #wmol-medicine .med-content{scroll-padding-top:74px}
- #wmol-medicine .back-row:has(#backHome:not(.hidden)):not(body:is(.modal-open,.image-modal-open,.gallery-open,.pass-modal-open) .back-row)::before{
-  content:'';position:absolute;inset:-18px -18px -7px;z-index:-1;background:var(--surface);border-bottom:1px solid var(--edge);
- }
+
+/* Website colors come from each product's light palette. Use stronger ink for
+   text on pale fields. Keep the original color of screenshots and artwork. */
+html[data-wmol-mode="light"]{
+ color-scheme:light;
+ --switch-accent:var(--tint);
+ --switch-ink:var(--copy);
+ --switch-thumb:#fff;
 }
+html[data-wmol-mode="light"]:root body{color:var(--copy)}
+/* Match the safe areas and pull-to-scroll background, including on iOS. */
+html[data-wmol-mode="light"][data-wmol-product]:root,
+html[data-wmol-mode="light"][data-wmol-product]:root body{
+ --wmol-page-edge-color:var(--surface)!important;background-color:var(--surface)!important
+}
+html[data-wmol-mode="light"] .wmol-phone-backdrop{background:var(--surface)!important}
+html[data-wmol-mode="light"] :is(.aws5-back,.hs-back,.hsk-back,.sp-back){
+ border-color:var(--accent)!important;box-shadow:none!important
+}
+html[data-wmol-mode="light"] :is(.aws5-back,.hs-back,.hsk-back,.sp-back):hover{background:var(--panel)!important}
+html[data-wmol-mode="light"] :is(#shrmPage,#awsSaaPageV5,#securityplusPage,.hsk-page) :focus-visible{
+ outline-color:var(--accent)!important
+}
+
+/* Bamboo Paper — the HSK home screen uses a paper field and brown lettering. */
+html[data-wmol-mode="light"][data-wmol-product="hsk"]{
+ --surface:#ece8e1;--copy:#453322;--tint:#c9a15a;--accent:#6b451e;
+ --panel:#e1d9c9;--edge:#a98753;
+}
+html[data-wmol-mode="light"] .hsk-page{
+ background:linear-gradient(180deg,var(--surface),#e7e1d8 51%,#dfd6c4) fixed var(--surface)!important;
+ --hsk-gold:var(--accent);--hsk-gold-soft:var(--accent);
+ --hsk-ink:var(--copy);--hsk-ink-dim:#544331;color:var(--copy)!important
+}
+html[data-wmol-mode="light"] .hsk-page :is(h1,h2,h3,h4,p,li,a,em,small,b,strong,button:not(#wmol-appearance),.hsk-pill,.hsk-close,.hsk-acc-panel,.hsk-pricing-line,.hsk-acc-btn *){
+ color:var(--copy)!important;-webkit-text-fill-color:currentColor!important;text-shadow:none!important
+}
+html[data-wmol-mode="light"] .hsk-page :is(.hsk-title,.hsk-subtitle,.hsk-subhead,.hsk-shot-caption,.hsk-acc,.hsk-acc-panel,.hsk-section,.hsk-pricing-line){
+ background:transparent!important;box-shadow:none!important;border-color:var(--edge)!important
+}
+html[data-wmol-mode="light"] .hsk-page :is(.hsk-cta-links,.hsk-cta,.hsk-hero-cta){box-shadow:none!important}
+html[data-wmol-mode="light"] .hsk-page :is(.hsk-pill,.hsk-acc-btn,.hsk-audience-tab,.hsk-cta-btn,.hsk-car-btn){
+ background:color-mix(in srgb,var(--surface) 72%,white)!important;
+ border:1px solid var(--edge)!important;box-shadow:0 2px 5px #45332212!important
+}
+html[data-wmol-mode="light"] .hsk-page :is(.hsk-acc-btn[aria-expanded="true"],.hsk-audience-tab.is-active,.hsk-cta-btn){
+ background:linear-gradient(#e5c58c,var(--tint))!important;color:#1b1207!important;
+ border-color:var(--accent)!important;box-shadow:none!important
+}
+html[data-wmol-mode="light"] .hsk-page :is(.hsk-acc-btn,.hsk-audience-tab,.hsk-cta-btn,.hsk-car-btn):hover{border-color:var(--accent)!important;box-shadow:0 0 0 1px var(--accent)!important}
+html[data-wmol-mode="light"] .hsk-page .hsk-dot{background:transparent!important;border:1px solid var(--accent)!important;opacity:1}
+html[data-wmol-mode="light"] .hsk-page .hsk-dot.is-active{background:var(--accent)!important}
+html[data-wmol-mode="light"] .hsk-page .hsk-light-slide:before{background:transparent!important}
+html[data-wmol-mode="light"] .hsk-page .hsk-acc-panel{scrollbar-color:var(--edge) transparent}
+
+/* Frosted Azure — distinguish reading text, explanatory voice, and azure controls. */
+html[data-wmol-mode="light"][data-wmol-product="aws-saa"]{
+ --surface:#f6faff;--copy:#27405f;--tint:#1b8cff;--accent:#28527a;
+ --edge:rgba(27,140,255,.33);--panel:#e6f1fc;--softcopy:#436381;
+}
+html[data-wmol-mode="light"] #awsSaaPageV5{
+ --aws5-bg:var(--surface);--aws5-panel:#fff;--aws5-panel-2:var(--panel);
+ --aws5-text:var(--copy);--aws5-muted:var(--softcopy);--aws5-line:var(--edge);
+ --aws5-line-strong:var(--tint);--aws5-teal:var(--accent);--aws5-teal-soft:var(--copy);--aws5-ink:var(--copy);
+ background:linear-gradient(var(--surface),#edf6ff 50%,var(--panel)) var(--surface)!important;
+ color:var(--copy)!important;scrollbar-color:var(--tint) transparent
+}
+html[data-wmol-mode="light"] #awsSaaPageV5 .aws5-safe-bar{background:var(--surface)!important;color:var(--copy)!important}
+html[data-wmol-mode="light"] #awsSaaPageV5 :is(.aws5-hero,.aws5-info-shell,.aws5-info-zone,.aws5-info-left,.aws5-panel,.aws5-system-block,.aws5-legal-doc){
+ background:transparent!important;color:var(--copy)!important;border-color:var(--edge)!important
+}
+html[data-wmol-mode="light"] #awsSaaPageV5 :is(.aws5-info-panel,.aws5-active-image-button,.aws5-thumbnail,.aws5-preview-arrows button,.aws5-info-grid [data-panel],.aws5-policy-links button,.aws5-panel-close){
+ background:rgba(255,255,255,.88)!important;color:var(--copy)!important;border-color:var(--edge)!important;box-shadow:none!important
+}
+html[data-wmol-mode="light"] #awsSaaPageV5 :is(.aws5-hero-copy *,.aws5-info-panel *,.aws5-info-grid [data-panel] span,.aws5-footer,.aws5-disclaimer,.aws5-preview-caption,.aws5-preview-arrows,.aws5-preview-arrows *){
+ color:var(--copy)!important;-webkit-text-fill-color:currentColor!important;text-shadow:none!important
+}
+html[data-wmol-mode="light"] #awsSaaPageV5 :is(.aws5-title,.aws5-thesis,.aws5-panel-kicker,.aws5-panel-kicker *,.aws5-hero a,.aws5-info-panel a,.aws5-footer,.aws5-preview-caption){
+ color:var(--accent)!important
+}
+html[data-wmol-mode="light"] #awsSaaPageV5 :is(.aws5-legal-note,.aws5-disclaimer,.aws5-evidence-grid figcaption,.aws5-platform-link small){color:var(--softcopy)!important}
+html[data-wmol-mode="light"] #awsSaaPageV5 .aws5-platform-link{
+ background:rgba(27,140,255,.07)!important;border-color:var(--tint)!important;color:var(--accent)!important;box-shadow:none!important
+}
+html[data-wmol-mode="light"] #awsSaaPageV5 .aws5-platform-link[aria-disabled=true]{
+ background:var(--surface)!important;border-color:var(--edge)!important;opacity:1
+}
+html[data-wmol-mode="light"] #awsSaaPageV5 :is(.aws5-info-grid [data-panel].is-active,.aws5-info-grid [data-panel]:hover,.aws5-thumbnail.is-active,.aws5-platform-link[href]:hover,.aws5-preview-arrows button:hover){
+ background:rgba(27,140,255,.14)!important;border-color:var(--tint)!important;box-shadow:inset 0 0 0 1px var(--tint)!important
+}
+html[data-wmol-mode="light"] #awsSaaPageV5 .aws5-preview-modal{background:rgba(246,250,255,.98)!important;color:var(--copy)!important}
+html[data-wmol-mode="light"] #awsSaaPageV5 .aws5-preview-modal-close{background:white!important;border-color:var(--accent)!important;color:var(--copy)!important}
+
+/* Harbor — slate for reading, iris for the guide's voice, sea glass for actions. */
+html[data-wmol-mode="light"][data-wmol-product="shrm"]{
+ --surface:#f5f7f9;--copy:#3d4a55;--tint:#68a398;--accent:#37685f;
+ --edge:rgba(61,74,85,.22);--panel:#e7f1ed;
+}
+html[data-wmol-mode="light"] #shrmPage{
+ --hs-bg:var(--surface);--hs-ink:var(--copy);--hs-muted:#556370;
+ --hs-voice:#5c628f;--hs-voice-muted:#606687;--hs-accent:var(--accent);
+ --hs-line:var(--edge);--hs-wash:rgba(61,74,85,.05);--hs-card:rgba(61,74,85,.045)
+}
+html[data-wmol-mode="light"] #shrmPage :is(.hs-brand,.hs-brand small,.hs-back svg,.hs-hero h1,.hs-credential,.hs-credential strong,.hs-download span,.hs-price span,.hs-quote,.hs-tour-controls button,.hs-footer a,.hs-footer-nav button[aria-expanded=true],.hs-answer a){
+ color:var(--accent)!important;-webkit-text-fill-color:currentColor!important
+}
+html[data-wmol-mode="light"] #shrmPage :is(.hs-hero-copy,.hs-caption,.hs-caption h2,summary,.hs-answer h3,.hs-answer strong){color:var(--hs-voice)!important}
+html[data-wmol-mode="light"] #shrmPage .hs-download[href]{background:var(--panel);border-color:var(--tint)}
+html[data-wmol-mode="light"] #shrmPage .hs-download[href]:hover{background:#d5e9e2}
+html[data-wmol-mode="light"] #shrmPage .hs-download small{color:var(--copy)!important}
+html[data-wmol-mode="light"] #shrmPage summary::after{color:var(--accent)}
+html[data-wmol-mode="light"] #shrmPage .hs-viewer::backdrop{background:rgba(245,247,249,.98)}
+html[data-wmol-mode="light"] #shrmPage .hs-viewer :is(button,.hs-viewer-caption *){
+ color:var(--hs-ink)!important;-webkit-text-fill-color:currentColor!important;text-shadow:none!important
+}
+html[data-wmol-mode="light"] #shrmPage .hs-viewer button{background:var(--surface)!important;border-color:var(--accent)!important}
+
+/* Coral & Ink — the peach wash belongs behind the hero. Coral text uses
+   the light palette's deeper accent color instead of the fill color. */
+html[data-wmol-mode="light"][data-wmol-product="securityplus"]{
+ --surface:#fff7f3;--copy:#232b3a;--tint:#ff8a79;--accent:#a82b38;--voice:#934d43;
+ --panel:#fce9e1;--edge:#dca99f;--softcopy:#6e5b60;
+}
+/* securityplus.css sets a dark canvas using :has even in light mode. */
+html[data-wmol-mode="light"]:has(#securityplusPage),
+html[data-wmol-mode="light"]:has(#securityplusPage) body{background-color:var(--surface)!important}
+html[data-wmol-mode="light"] #securityplusPage{
+ --sp-ink:var(--copy);--sp-ivory:var(--surface);--sp-coral:var(--tint);--sp-outline:var(--edge);
+ background:var(--surface)!important;color:var(--copy)!important
+}
+html[data-wmol-mode="light"] #securityplusPage :is(.sp-site-head,.sp-info,.sp-tour,.sp-footer,.sp-footer-panel,.sp-tabs,.sp-answer,details,summary){
+ background:var(--surface)!important;color:var(--copy)!important;border-color:var(--edge)!important
+}
+html[data-wmol-mode="light"] #securityplusPage .sp-hero{
+ background:radial-gradient(ellipse at 85% 14%,#f9d4c5 0%,var(--surface) 64%)!important;
+ color:var(--copy)!important
+}
+html[data-wmol-mode="light"] #securityplusPage :is(.sp-brand,.sp-label,.sp-hero-copy p,.sp-hero-copy p *,.sp-answer *,.sp-info h2,.sp-tour-copy *,.sp-note,.sp-tour-controls button,.sp-tour-controls b,.sp-footer-panel *,.sp-footer a,.sp-footer button,.sp-footer-brand,.sp-benefits span){
+ color:var(--copy)!important;-webkit-text-fill-color:currentColor!important;text-shadow:none!important
+}
+html[data-wmol-mode="light"] #securityplusPage :is(.sp-hero h1,.sp-quote,.sp-toggle,.sp-index,.sp-kicker,.sp-footer button[aria-selected="true"],.sp-answer a,.sp-answer .sp-price,.sp-price [data-sp-price],.sp-footer-panel a,.sp-tour-copy .sp-slide-count){
+ color:var(--accent)!important;-webkit-text-fill-color:currentColor!important
+}
+html[data-wmol-mode="light"] #securityplusPage :is(.sp-hero .sp-credential,.sp-tour-copy h2,.sp-answer h3){color:var(--voice)!important}
+html[data-wmol-mode="light"] #securityplusPage :is(.sp-hero .sp-independence,.sp-note,.sp-footnote,.sp-slide-description,.sp-answer .sp-price span:not([data-sp-price])){color:var(--softcopy)!important}
+html[data-wmol-mode="light"] #securityplusPage :is(.sp-tour-arrow,.sp-thumb,.sp-evidence-grid,.sp-tabs button,.sp-info details[open] summary){
+ background:var(--panel)!important;border-color:var(--edge)!important
+}
+html[data-wmol-mode="light"] #securityplusPage .sp-platform{
+ background:var(--tint)!important;border-color:var(--tint)!important;box-shadow:none!important
+}
+html[data-wmol-mode="light"] #securityplusPage .sp-platform[aria-disabled=true]{background:var(--panel)!important;border-color:var(--edge)!important;opacity:1}
+html[data-wmol-mode="light"] #securityplusPage .sp-hero .sp-platform,
+html[data-wmol-mode="light"] #securityplusPage .sp-hero .sp-platform :is(span,small){
+ color:#2b2029!important;-webkit-text-fill-color:currentColor!important
+}
+html[data-wmol-mode="light"] #securityplusPage .sp-benefits{border-color:var(--edge)}
+html[data-wmol-mode="light"] #securityplusPage .sp-thumb{opacity:1}
+html[data-wmol-mode="light"] #securityplusPage .sp-tour-arrow:disabled{opacity:.68}
+html[data-wmol-mode="light"] #securityplusPage :is(.sp-platform[href]:hover,.sp-thumb[data-active=true],.sp-thumb:hover,.sp-tabs button[aria-selected=true],.sp-tour-arrow:enabled:hover){border-color:var(--accent)!important;box-shadow:inset 0 0 0 1px var(--accent)!important}
+html[data-wmol-mode="light"] #securityplusPage .sp-dot{background:transparent!important;border:1px solid var(--voice)!important}
+html[data-wmol-mode="light"] #securityplusPage .sp-dot.is-current{background:var(--accent)!important}
+html[data-wmol-mode="light"] #securityplusPage .sp-viewer::backdrop{background:rgba(255,247,243,.98)}
+html[data-wmol-mode="light"] #securityplusPage .sp-viewer :is(button,.sp-viewer-caption *){
+ color:var(--copy)!important;-webkit-text-fill-color:currentColor!important;text-shadow:none!important
+}
+html[data-wmol-mode="light"] #securityplusPage .sp-viewer button{background:white!important;border-color:var(--accent)!important}
