@@ -169,32 +169,10 @@ document.addEventListener("DOMContentLoaded", () => {
     layout.removeAttribute("data-hub-theme");
   };
 
-  // Scrolling replaces hover on touch screens. Keep the centered card in view.
-  const compact = window.matchMedia('(max-width: 760px), (hover: none)');
-  const list = hub.querySelector('.tools-grid');
-  let frame = 0;
-  function onScroll() {
-    if (!compact.matches || frame) return;
-    frame = requestAnimationFrame(() => {
-      frame = 0;
-      const grid = list.getBoundingClientRect();
-      const top = Math.max(0,grid.top), bottom = Math.min(innerHeight,grid.bottom);
-      let chosen = null, best = Infinity;
-      for (const card of themedCards) {
-        const bounds = card.getBoundingClientRect();
-        if (bounds.bottom <= top || bounds.top >= bottom) continue;
-        const score = Math.abs(bounds.top + bounds.bottom - top - bottom);
-        if (score < best) { chosen = card; best = score; }
-      }
-      if (chosen) applyTheme(chosen.dataset.hubTheme);
-    });
-  }
-  if (list) {
-    document.addEventListener('scroll', onScroll, {passive:true,capture:true});
-    window.addEventListener('resize', onScroll, {passive:true});
-    compact.addEventListener('change', () => compact.matches ? onScroll() : clearTheme());
-    onScroll();
-  }
+  // Only a card interaction selects a theme. Returning from a product
+  // through the browser cache should restore the neutral Tools board.
+  window.addEventListener('pageshow', clearTheme);
+  window.addEventListener('pagehide', clearTheme);
 
   themedCards.forEach(card => {
     const theme = card.getAttribute("data-hub-theme");

@@ -59,12 +59,23 @@ html[data-wmol-mode] .hsk-toprow{display:flex;align-items:center;justify-content
  #shrmPage .hs-brand small{font-size:clamp(10px,2.65vw,12px);text-wrap:balance}
  #shrmPage .hs-back,#securityplusPage .sp-back{flex-shrink:0}
 }
-html[data-wmol-product] :is(.aws5-back,.sp-back,.hs-back,.hsk-back){
+html[data-wmol-mode="dark"] .hs-back,
+html[data-wmol-product] :is(.aws5-back,.sp-back){
  color:var(--copy)!important;-webkit-text-fill-color:currentColor!important;
  background:var(--surface)!important;border:1px solid var(--accent)!important;border-radius:7px!important;
 }
-html[data-wmol-product] .hsk-back{display:inline-flex;align-items:center;min-height:38px;padding:0 13px}
-html[data-wmol-product] :is(.aws5-back,.sp-back,.hs-back,.hsk-back):hover{background:var(--panel)!important}
+/* HSK has a shaded header. Let the page show through the Back outline. */
+html[data-wmol-product="hsk"] .hsk-back{
+ display:inline-flex;align-items:center;justify-content:center;gap:8px;
+ min-height:44px;padding:0 13px;border-radius:7px;border:1px solid var(--accent);
+ background:transparent;color:var(--copy);-webkit-text-fill-color:currentColor;
+ font:600 14px/1 Arial,Helvetica,sans-serif;text-decoration:none;text-shadow:none
+}
+html[data-wmol-product="hsk"] .hsk-back svg{display:block;flex:none;stroke:currentColor}
+html[data-wmol-product="hsk"] .hsk-back:is(:hover,:active){background:color-mix(in srgb,var(--accent) 12%,transparent)}
+html[data-wmol-product="hsk"] .hsk-back:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+html[data-wmol-mode="dark"] .hs-back:hover,
+html[data-wmol-product] :is(.aws5-back,.sp-back):hover{background:var(--panel)!important}
 /* Preserve the existing HR dark appearance. */
 html[data-wmol-mode="dark"] #shrmPage{
  --hs-bg:var(--night);--hs-ink:var(--copy);--hs-muted:var(--softcopy);
@@ -105,10 +116,10 @@ html[data-wmol-mode="light"][data-wmol-product]:root body{
  --wmol-page-edge-color:var(--surface)!important;background-color:var(--surface)!important
 }
 html[data-wmol-mode="light"] .wmol-phone-backdrop{background:var(--surface)!important}
-html[data-wmol-mode="light"] :is(.aws5-back,.hs-back,.hsk-back,.sp-back){
+html[data-wmol-mode="light"] :is(.aws5-back,.sp-back){
  border-color:var(--accent)!important;box-shadow:none!important
 }
-html[data-wmol-mode="light"] :is(.aws5-back,.hs-back,.hsk-back,.sp-back):hover{background:var(--panel)!important}
+html[data-wmol-mode="light"] :is(.aws5-back,.sp-back):hover{background:var(--panel)!important}
 html[data-wmol-mode="light"] :is(#shrmPage,#awsSaaPageV5,#securityplusPage,.hsk-page) :focus-visible{
  outline-color:var(--accent)!important
 }
@@ -187,19 +198,15 @@ html[data-wmol-mode="light"][data-wmol-product="shrm"]{
  --surface:#f5f7f9;--copy:#3d4a55;--tint:#68a398;--accent:#37685f;
  --edge:rgba(61,74,85,.22);--panel:#e7f1ed;
 }
-html[data-wmol-mode="light"] #shrmPage{
- --hs-bg:var(--surface);--hs-ink:var(--copy);--hs-muted:#556370;
- --hs-voice:#5c628f;--hs-voice-muted:#606687;--hs-accent:var(--accent);
- --hs-line:var(--edge);--hs-wash:rgba(61,74,85,.05);--hs-card:rgba(61,74,85,.045)
+/* Keep the white thumb distinct on the pale starting track. */
+#shrmPage #wmol-appearance[aria-checked="false"] .rail{
+ box-shadow:inset 0 0 0 1px var(--accent)
 }
-html[data-wmol-mode="light"] #shrmPage :is(.hs-brand,.hs-brand small,.hs-back svg,.hs-hero h1,.hs-credential,.hs-credential strong,.hs-download span,.hs-price span,.hs-quote,.hs-tour-controls button,.hs-footer a,.hs-footer-nav button[aria-expanded=true],.hs-answer a){
- color:var(--accent)!important;-webkit-text-fill-color:currentColor!important
+#shrmPage #wmol-appearance[aria-checked="false"] .knob{
+ box-shadow:0 0 0 1px var(--accent)
 }
-html[data-wmol-mode="light"] #shrmPage :is(.hs-hero-copy,.hs-caption,.hs-caption h2,summary,.hs-answer h3,.hs-answer strong){color:var(--hs-voice)!important}
-html[data-wmol-mode="light"] #shrmPage .hs-download[href]{background:var(--panel);border-color:var(--tint)}
-html[data-wmol-mode="light"] #shrmPage .hs-download[href]:hover{background:#d5e9e2}
-html[data-wmol-mode="light"] #shrmPage .hs-download small{color:var(--copy)!important}
-html[data-wmol-mode="light"] #shrmPage summary::after{color:var(--accent)}
+/* Leave the original SHRM page colors and download buttons to shrm.css
+   and the store stylesheet. Keep the enlarged gallery in light mode. */
 html[data-wmol-mode="light"] #shrmPage .hs-viewer::backdrop{background:rgba(245,247,249,.98)}
 html[data-wmol-mode="light"] #shrmPage .hs-viewer :is(button,.hs-viewer-caption *){
  color:var(--hs-ink)!important;-webkit-text-fill-color:currentColor!important;text-shadow:none!important
