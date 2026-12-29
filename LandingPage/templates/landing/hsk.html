@@ -1,11 +1,19 @@
 {% extends "base.html" %}
-{% block title %}HSK 1-6 Companion App | Early Access {% endblock %}
+{% block title %}WMOL Learning System | HSK 1-6 Companion App{% endblock %}
 
 
 {% block extra_head %}
 <script>document.documentElement.dataset.wmolProduct="hsk";document.documentElement.dataset.wmolMode="dark";</script>
 <link rel="stylesheet" href="/static/css/wmol-appearance-v1.css?v=3">
 <script defer src="/static/js/wmol-appearance-v1.js"></script>
+<style>
+.hsk-page .hsk-wmol{margin:0 0 .55rem;color:var(--copy,#faf7ef);font-size:1.05rem;letter-spacing:.035em}
+.hsk-page .hsk-sign-in-note{font-size:1rem;line-height:1.5;max-width:64ch;margin:1.1rem auto 0}
+.hsk-policy-links{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.25rem 1.1rem;margin-top:1rem}
+.hsk-page .hsk-policy-links a,.hsk-page [data-hsk-policy] a{color:var(--copy,#faf7ef);text-decoration:underline;text-underline-offset:.19em;overflow-wrap:anywhere}
+.hsk-page .hsk-policy-links a{display:inline-flex;align-items:center;min-height:44px;font-size:1rem}
+.hsk-page .hsk-policy-links a:focus-visible,.hsk-page [data-hsk-policy] a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+</style>
 {% endblock %}
 {% block content %}
 <section class="hsk-page">
@@ -15,6 +23,7 @@
       <a class="hsk-back" href="/tools/" aria-label="Back to Tools"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5m7-7-7 7 7 7"/></svg><span>Back</span></a>{% include "landing/appearance.html" %}
     </div>
 <header class="hsk-hero">
+  <p class="hsk-wmol">WMOL Learning System</p>
   <h1 class="hsk-title">HSK 1-6 Companion App</h1>
 
   <div class="hsk-pill-wrap">
@@ -33,17 +42,24 @@
   </p>
 
   <p class="hsk-desc" id="hskAudienceDesc">
-    A guided learning system designed to help learners stay consistent, maintain momentum, and progress from HSK 1 through HSK 6.
+    A guided learning system designed to help learners stay consistent, maintain momentum, and progress from HSK 1 through HSK 5. HSK 6 is in development.
   </p>
 
   <p class="hsk-desc hsk-pricing-line" id="hskAudienceLine">
-    HSK 1-2 are free. Premium early access is $20/month.
+    Try the free lessons in your study plan. Check the in-app offer for Premium access.
   </p>
 
   <div class="hsk-cta-links hsk-hero-cta">
     <a href="https://apps.apple.com/app/id6759127346" class="hsk-cta-btn">Download on iOS</a>
     <a href="https://play.google.com/store/apps/details?id=com.wangmethodoflearning.hskcompanion&pcampaignid=web_share" class="hsk-cta-btn">Download on Android</a>
   </div>
+  <p class="hsk-desc hsk-sign-in-note">Where available, sign in with Google or Apple to connect your devices and resume your study plan. We use your sign-in details to identify your WMOL account and check access.</p>
+  <nav class="hsk-policy-links" aria-label="HSK information">
+    <a href="/tools/hsk/terms/">Terms of Use</a>
+    <a href="/tools/hsk/privacy/">Privacy Policy</a>
+    <a href="/tools/hsk/privacy/#account-deletion">Account deletion</a>
+    <a href="mailto:WangMethodOfLearning@gmail.com">Contact</a>
+  </nav>
 </header>
 
 <section class="hsk-carousel" aria-label="Preview carousel">
@@ -326,7 +342,7 @@
 
   <h3 class="hsk-subhead">Long-Term Outcome</h3>
   <p class="hsk-text">
-    Over time, this creates stable progression from HSK 1 through HSK 6.
+    Over time, this creates stable progression through the available HSK levels.
     Retention strengthens. Application becomes more automatic. Exam preparation feels structured instead of chaotic.
     You build fluency without constantly rebuilding your system.
   </p>
@@ -366,13 +382,10 @@
     This creates clear, finite units of progress and removes the ambiguity of endless word lists.
   </p>
 
-  <h3 class="hsk-subhead">Offline Support & Data Syncing</h3>
+  <h3 class="hsk-subhead">Offline study</h3>
   <p class="hsk-text">
-    The app works fully offline for normal use.
-    An internet connection is only required after extended periods away from the app
-    for subscription validation and updates.
-    Learning content is delivered in small, secure packages to support offline access
-    while protecting the integrity of the system’s data.
+    Study downloaded lessons while your access is valid. Connect to the internet
+    to download new lessons, check access, sign in or sync where available.
   </p>
 
   <h3 class="hsk-subhead">Platform Support</h3>
@@ -434,18 +447,12 @@
     and Bamboo Paper for a brighter, reading-focused experience.
   </p>
 
-  <h3 class="hsk-subhead">Data & Account Approach</h3>
-<p class="hsk-text">
-  This app does not require a separate user account.
-  Subscriptions are handled through the App Store or Google Play.
-  Learning progress is stored locally on your device, and the system is designed
-  to function without collecting or selling personal study data.
-</p>
-<p class="hsk-text">
-  Internet access is only used when needed for subscription validation
-  or periodic updates, allowing the app to remain usable offline
-  while keeping user data private and lightweight.
-</p>
+  <h3 class="hsk-subhead">Accounts and progress</h3>
+  <p class="hsk-text">
+    Guests keep their progress on the device. In versions with connected study,
+    you can use Google or Apple to sign in to the WMOL Learning System.
+    Where sync is available, signing in starts automatic progress sync.
+  </p>
 
 
 </div>
@@ -505,22 +512,10 @@
     with HSK 6 currently in development.
   </p>
 
-  <h3 class="hsk-subhead">Free Starting Point</h3>
+  <h3 class="hsk-subhead">Free study and Premium</h3>
   <p class="hsk-text">
-    HSK 1 and HSK 2 are free to try, so learners can start with the first blocks
-    before deciding whether premium access fits their study path.
-  </p>
-
-  <h3 class="hsk-subhead">Current Early Access Pricing</h3>
-  <p class="hsk-text">
-    Premium early access is currently $20/month while the system continues expanding
-    toward full HSK 6 completion.
-  </p>
-
-  <h3 class="hsk-subhead">Future Pricing</h3>
-  <p class="hsk-text">
-    After HSK 6 is completed and the full system has been refined further,
-    pricing is expected to increase.
+    Open the study plan to see which lessons are free in your version.
+    Review the price, billing period and renewal terms before you subscribe.
   </p>
 
   <p class="hsk-text">
@@ -537,97 +532,12 @@
 
 
     <button class="hsk-acc-btn" type="button" data-acc-btn>
-      Terms Of Use
+      Terms of Use
       <span class="hsk-acc-icon" aria-hidden="true">+</span>
     </button>
-<div class="hsk-acc-panel" data-acc-panel>
-
-   <h3 class="hsk-subhead">Last Updated</h3>
-  <p class="hsk-text">
-    Last updated: July 9, 2026.
-  </p>
-
-  <h3 class="hsk-subhead">Educational Use Only</h3>
-  <p class="hsk-text">
-    HSK 1-6 Companion App is provided as an educational study tool to support Chinese language learning, vocabulary review, sentence practice, speaking practice, study planning, and HSK-style preparation.
-  </p>
-
-  <p class="hsk-text">
-    The app is not an official HSK testing product and is not affiliated with, endorsed by, or sponsored by any official HSK exam administrator, testing organization, school, or government body.
-  </p>
-
-  <h3 class="hsk-subhead">No Guarantee Of Results</h3>
-  <p class="hsk-text">
-    The app is designed to support learning, but it does not guarantee fluency, exam passage, score improvement, school admission, employment outcomes, certification outcomes, or any specific result. Results depend on many factors, including prior knowledge, consistency, effort, outside practice, exam conditions, and individual learning differences.
-  </p>
-
-  <h3 class="hsk-subhead">Early Access And Product Changes</h3>
-  <p class="hsk-text">
-    Some features, content, pricing, study plans, downloadable content, and app behavior may change as the system evolves. We may add, remove, revise, reorganize, or correct content and features for technical, educational, legal, or business reasons.
-  </p>
-
-  <h3 class="hsk-subhead">Accounts, Names, And Local Personalization</h3>
-  <p class="hsk-text">
-    The app does not currently require a separate Wang Method of Learning account. You may enter a name or nickname so the app can address you during your study journey. Do not enter sensitive information or information you do not want stored on your device.
-  </p>
-
-  <h3 class="hsk-subhead">Subscriptions And Premium Access</h3>
-  <p class="hsk-text">
-    Premium features may be offered through an auto-renewing monthly subscription. Subscription purchases, billing, renewals, cancellations, refunds, and payment processing are handled by Apple App Store, Google Play, RevenueCat, or the applicable app marketplace/payment provider.
-  </p>
-
-  <p class="hsk-text">
-    Premium access may include expanded HSK 2-6 content, downloadable content packs, additional practice tools, study-plan features, app customization features, community links, and related premium materials.
-  </p>
-
-  <p class="hsk-text">
-    Subscriptions automatically renew unless canceled through the applicable app marketplace before the end of the current billing period. Deleting the app does not automatically cancel a subscription. You are responsible for managing or canceling your subscription through Apple ID Settings, Google Play subscriptions, or the applicable marketplace.
-  </p>
-
-  <h3 class="hsk-subhead">Refunds And Restore Purchases</h3>
-  <p class="hsk-text">
-    Refunds are handled by the app marketplace where the purchase was made. Wang Method of Learning does not directly process Apple App Store or Google Play refunds.
-  </p>
-
-  <p class="hsk-text">
-    If you reinstall the app, switch devices, or lose premium access, use the Restore Purchases feature in the app. Restoration depends on the app marketplace, RevenueCat, network access, and the subscription status associated with your Apple ID or Google Play account.
-  </p>
-
-  <h3 class="hsk-subhead">Local Storage And Device Data</h3>
-  <p class="hsk-text">
-    The app stores certain information on your device to operate properly, including study progress, app settings, practice history, downloaded content records, notification settings, local premium status, and similar app-functionality data. If you delete the app or reset app data, some locally stored progress or downloaded content may be lost.
-  </p>
-
-  <h3 class="hsk-subhead">Acceptable Use</h3>
-  <p class="hsk-text">
-    You may not misuse the app, copy or scrape app content, resell or redistribute premium materials, reverse engineer the app, bypass paywalls, interfere with app access, or use the app or its content to create competing products or derivative datasets without permission.
-  </p>
-
-  <h3 class="hsk-subhead">Intellectual Property</h3>
-  <p class="hsk-text">
-    The app’s content, learning structure, study plans, app design, wording, organization, premium content, software, branding, and related materials are owned by Wang Method of Learning or its creator/licensors, except for third-party materials used with permission or under applicable rights.
-  </p>
-
-  <h3 class="hsk-subhead">Availability, Errors, And Warranty Disclaimer</h3>
-  <p class="hsk-text">
-    We try to keep the app useful and reliable, but the app may contain errors, interruptions, inaccurate content, incomplete content, unavailable downloads, or compatibility issues. The app is provided “as is” and “as available” to the fullest extent permitted by law.
-  </p>
-
-  <h3 class="hsk-subhead">Limitation Of Liability</h3>
-  <p class="hsk-text">
-    To the fullest extent permitted by law, Wang Method of Learning and its creator will not be liable for indirect, incidental, consequential, special, exemplary, or punitive damages, or for lost data, lost progress, exam outcomes, learning outcomes, business losses, or subscription issues handled by app marketplaces.
-  </p>
-
-  <h3 class="hsk-subhead">Changes To These Terms</h3>
-  <p class="hsk-text">
-    These terms may be updated as the app evolves. Continued use of the app after updates indicates acceptance of the revised terms.
-  </p>
-
-  <h3 class="hsk-subhead">Contact</h3>
-  <p class="hsk-text">
-    Questions about these terms: WangMethodOfLearning@gmail.com.
-  </p>
-
+<div class="hsk-acc-panel" data-acc-panel data-hsk-policy="terms">
+  <p class="hsk-text"><a href="/tools/hsk/terms/">Open the full Terms of Use</a></p>
+  {% include "landing/hsk-terms-content.html" %}
 </div>
 
 
@@ -635,120 +545,16 @@
       Privacy Policy
       <span class="hsk-acc-icon" aria-hidden="true">+</span>
     </button>
-<div class="hsk-acc-panel" data-acc-panel>
-
-  <h3 class="hsk-subhead">Last Updated</h3>
-  <p class="hsk-text">
-    Last updated: July 9, 2026.
-  </p>
-
-  <h3 class="hsk-subhead">Summary</h3>
-  <p class="hsk-text">
-    HSK 1-6 Companion App is designed to operate primarily with local, on-device storage rather than a separate Wang Method of Learning account system. The app does not sell your personal information and is not designed to use your learning progress for third-party advertising.
-  </p>
-
-  <h3 class="hsk-subhead">Information Stored On Your Device</h3>
-  <p class="hsk-text">
-    The app may store study progress, completed blocks, review progress, practice history, paused sessions, incorrect-question review data, app settings, theme and voice preferences, onboarding state, notification preferences, downloaded content-pack records, encrypted downloaded content packs, and local premium-access cache on your device.
-  </p>
-
-  <p class="hsk-text">
-    This information is used to operate the app and preserve your study experience. Most of this information remains on your device unless you choose to send feedback, contact support, use marketplace billing, restore purchases, or use a third-party service connected to the app.
-  </p>
-
-  <h3 class="hsk-subhead">Name Or Nickname</h3>
-  <p class="hsk-text">
-    The app may ask for a name or nickname so it can address you during your study journey. You should not enter sensitive information. You may use a nickname instead of your real name.
-  </p>
-
-  <h3 class="hsk-subhead">Practice And Learning Data</h3>
-  <p class="hsk-text">
-    The app stores learning progress locally so it can show completed blocks, resume practice sessions, display attempts, preserve review queues, and support the study plan. The current version is not designed to transmit individual study progress to Wang Method of Learning servers for advertising or third-party profiling.
-  </p>
-
-  <h3 class="hsk-subhead">Speaking Practice And Microphone</h3>
-  <p class="hsk-text">
-    If you use speaking-practice features, the app may request access to your microphone so you can record and replay your own speaking answers. These recordings are used for practice playback on your device. The current version is not designed to upload speaking recordings to Wang Method of Learning servers for grading, advertising, profiling, or external review.
-  </p>
-
-  <h3 class="hsk-subhead">Subscriptions And Purchase History</h3>
-  <p class="hsk-text">
-    The app uses Apple App Store, Google Play, and RevenueCat to manage subscriptions, validate purchases, restore purchases, and provide premium access. Wang Method of Learning does not receive your payment card information.
-  </p>
-
-  <p class="hsk-text">
-    The app may receive or display subscription-related information such as premium status, active entitlement status, product identifier, price display, purchase/restore status, purchase history, and a support ID associated with your marketplace or RevenueCat subscription record. This is used to provide premium access, restore purchases, and help with support requests.
-  </p>
-
-  <h3 class="hsk-subhead">Content Delivery And Internet Use</h3>
-  <p class="hsk-text">
-    The app may use internet access to validate subscriptions, restore purchases, fetch content manifests, download study content packs, verify content integrity, update content availability, and open external links. Content packs may be downloaded from a hosted content source and stored on your device.
-  </p>
-
-  <h3 class="hsk-subhead">Local Notifications</h3>
-  <p class="hsk-text">
-    If you allow notifications, the app may schedule local reminders to help you continue studying. These reminders are intended to be generated and scheduled through your device. You can disable notifications through your device settings.
-  </p>
-
-  <h3 class="hsk-subhead">Feedback And Support</h3>
-  <p class="hsk-text">
-    If you send feedback by email or contact support, we may receive the information you choose to include, such as your feedback message, email address, device platform, support ID, screenshots if you provide them, and any other information you voluntarily send. We use this information to respond, troubleshoot, improve the app, and maintain records of support requests.
-  </p>
-
-  <h3 class="hsk-subhead">Third-Party Services</h3>
-  <p class="hsk-text">
-    The app may interact with third-party services, including Apple App Store, Google Play, RevenueCat, content hosting providers, email apps, Discord, and other services linked from the app. These third parties may process information according to their own privacy policies and terms.
-  </p>
-
-  <h3 class="hsk-subhead">Children’s Privacy</h3>
-  <p class="hsk-text">
-    The app is intended for general language-learning audiences and is not directed to children under 13. Children under 13 should use the app only with a parent or legal guardian and should not enter a real name, email address, or other personal information into the app or support messages without parent or guardian permission.
-  </p>
-
-  <h3 class="hsk-subhead">Data Deletion And Retention</h3>
-  <p class="hsk-text">
-    Most study progress and app settings are stored on your device. You can remove local app data by deleting the app, using available reset features, or clearing app storage through your device settings where available.
-  </p>
-
-  <p class="hsk-text">
-    For support messages and subscription-related customer records that Wang Method of Learning can reasonably access or control, you may request deletion by contacting WangMethodOfLearning@gmail.com.
-  </p>
-
-  <p class="hsk-text">
-    Some purchase, billing, refund, subscription, fraud-prevention, tax, and marketplace records are maintained by Apple, Google, RevenueCat, or the applicable marketplace/payment provider according to their own policies. Support emails and feedback messages may be retained as needed for support, legal, security, and business record purposes.
-  </p>
-
-  <p class="hsk-text">
-    Because the current version does not use a separate Wang Method of Learning account or central cloud-sync system, we generally cannot access, retrieve, or export study progress stored locally on your device. If future versions add accounts, cloud sync, institutional dashboards, centralized analytics, or AI features, this policy will be updated to explain the new access, deletion, and export options.
-  </p>
-
-  <h3 class="hsk-subhead">Security</h3>
-  <p class="hsk-text">
-    The app uses reasonable technical measures designed to protect app functionality and downloaded content, including encrypted storage for certain downloaded content packs and hash verification for content integrity. No method of storage or transmission is perfectly secure.
-  </p>
-
-  <h3 class="hsk-subhead">No Sale Of Personal Information</h3>
-  <p class="hsk-text">
-    Wang Method of Learning does not sell your personal information. The app does not currently use your learning progress for third-party advertising.
-  </p>
-
-  <h3 class="hsk-subhead">Changes To This Policy</h3>
-  <p class="hsk-text">
-    This privacy policy may be updated as the app evolves, including if future versions add accounts, cloud sync, analytics, AI features, institutional dashboards, new payment systems, or other features that change how information is handled.
-  </p>
-
-  <h3 class="hsk-subhead">Contact</h3>
-  <p class="hsk-text">
-    Privacy questions or deletion requests: WangMethodOfLearning@gmail.com.
-  </p>
-
+<div class="hsk-acc-panel" data-acc-panel data-hsk-policy="privacy">
+  <p class="hsk-text"><a href="/tools/hsk/privacy/">Open the full Privacy Policy</a></p>
+  {% include "landing/hsk-privacy-content.html" %}
 </div>
 
   </div>
 
 <div class="hsk-close hsk-cta">
   <p class="hsk-cta-text" id="hskBottomCtaText">
-    Make Chinese stick between sessions. HSK 1-2 are free to try.
+    Make Chinese stick between sessions. Start with a free lesson.
   </p>
   <div class="hsk-cta-links">
     <a id="hskBottomCtaPrimary" href="https://apps.apple.com/app/id6759127346" class="hsk-cta-btn">Download on iOS</a>
@@ -771,8 +577,8 @@
 const audienceData = {
   learners: {
     title: "Learn Chinese without constantly starting over.",
-    desc: "For learners who understand during study but lose momentum later, this guided system helps you stay oriented, review consistently, and keep progressing from HSK 1 through HSK 6.",
-    line: "HSK 1-2 are free. Start with the first block today."
+    desc: "For learners who understand during study but lose momentum later, this guided system helps you stay oriented, review consistently, and keep progressing from HSK 1 through HSK 5. HSK 6 is in development.",
+    line: "Start with a free lesson. Check your study plan for available content."
   },
   tutors: {
     title: "Help students keep learning between lessons.",
@@ -793,7 +599,7 @@ const audienceData = {
 
 const audienceBottomCtaData = {
   learners: {
-    text: "Learn Chinese without constantly starting over. HSK 1-2 are free to try.",
+    text: "Learn Chinese without constantly starting over. Try a free lesson.",
     primaryText: "Download on iOS",
     primaryHref: "https://apps.apple.com/app/id6759127346",
     secondaryText: "Download on Android",
@@ -911,119 +717,9 @@ const HSK_DEVELOPMENT_LOG_HTML = `
     HSK 6 is currently in development. The goal is to keep expanding the system while preserving what makes it useful: clear structure, steady progression, guided review, and practical application.
   </p>
 `;
-const HSK_TERMS_HTML = `
-  <h3 class="hsk-subhead">Last Updated</h3>
-  <p class="hsk-text">Last updated: July 9, 2026.</p>
-
-  <h3 class="hsk-subhead">Educational Use Only</h3>
-  <p class="hsk-text">HSK 1-6 Companion App is provided as an educational study tool to support Chinese language learning, vocabulary review, sentence practice, speaking practice, study planning, and HSK-style preparation.</p>
-
-  <p class="hsk-text">The app is not an official HSK testing product and is not affiliated with, endorsed by, or sponsored by any official HSK exam administrator, testing organization, school, or government body.</p>
-
-  <h3 class="hsk-subhead">No Guarantee Of Results</h3>
-  <p class="hsk-text">The app is designed to support learning, but it does not guarantee fluency, exam passage, score improvement, school admission, employment outcomes, certification outcomes, or any specific result. Results depend on many factors, including prior knowledge, consistency, effort, outside practice, exam conditions, and individual learning differences.</p>
-
-  <h3 class="hsk-subhead">Early Access And Product Changes</h3>
-  <p class="hsk-text">Some features, content, pricing, study plans, downloadable content, and app behavior may change as the system evolves. We may add, remove, revise, reorganize, or correct content and features for technical, educational, legal, or business reasons.</p>
-
-  <h3 class="hsk-subhead">Accounts, Names, And Local Personalization</h3>
-  <p class="hsk-text">The app does not currently require a separate Wang Method of Learning account. You may enter a name or nickname so the app can address you during your study journey. Do not enter sensitive information or information you do not want stored on your device.</p>
-
-  <h3 class="hsk-subhead">Subscriptions And Premium Access</h3>
-  <p class="hsk-text">Premium features may be offered through an auto-renewing monthly subscription. Subscription purchases, billing, renewals, cancellations, refunds, and payment processing are handled by Apple App Store, Google Play, RevenueCat, or the applicable app marketplace/payment provider.</p>
-
-  <p class="hsk-text">Premium access may include expanded HSK 2-6 content, downloadable content packs, additional practice tools, study-plan features, app customization features, community links, and related premium materials.</p>
-
-  <p class="hsk-text">Subscriptions automatically renew unless canceled through the applicable app marketplace before the end of the current billing period. Deleting the app does not automatically cancel a subscription. You are responsible for managing or canceling your subscription through Apple ID Settings, Google Play subscriptions, or the applicable marketplace.</p>
-
-  <h3 class="hsk-subhead">Refunds And Restore Purchases</h3>
-  <p class="hsk-text">Refunds are handled by the app marketplace where the purchase was made. Wang Method of Learning does not directly process Apple App Store or Google Play refunds.</p>
-
-  <p class="hsk-text">If you reinstall the app, switch devices, or lose premium access, use the Restore Purchases feature in the app. Restoration depends on the app marketplace, RevenueCat, network access, and the subscription status associated with your Apple ID or Google Play account.</p>
-
-  <h3 class="hsk-subhead">Local Storage And Device Data</h3>
-  <p class="hsk-text">The app stores certain information on your device to operate properly, including study progress, app settings, practice history, downloaded content records, notification settings, local premium status, and similar app-functionality data. If you delete the app or reset app data, some locally stored progress or downloaded content may be lost.</p>
-
-  <h3 class="hsk-subhead">Acceptable Use</h3>
-  <p class="hsk-text">You may not misuse the app, copy or scrape app content, resell or redistribute premium materials, reverse engineer the app, bypass paywalls, interfere with app access, or use the app or its content to create competing products or derivative datasets without permission.</p>
-
-  <h3 class="hsk-subhead">Intellectual Property</h3>
-  <p class="hsk-text">The app’s content, learning structure, study plans, app design, wording, organization, premium content, software, branding, and related materials are owned by Wang Method of Learning or its creator/licensors, except for third-party materials used with permission or under applicable rights.</p>
-
-  <h3 class="hsk-subhead">Availability, Errors, And Warranty Disclaimer</h3>
-  <p class="hsk-text">We try to keep the app useful and reliable, but the app may contain errors, interruptions, inaccurate content, incomplete content, unavailable downloads, or compatibility issues. The app is provided “as is” and “as available” to the fullest extent permitted by law.</p>
-
-  <h3 class="hsk-subhead">Limitation Of Liability</h3>
-  <p class="hsk-text">To the fullest extent permitted by law, Wang Method of Learning and its creator will not be liable for indirect, incidental, consequential, special, exemplary, or punitive damages, or for lost data, lost progress, exam outcomes, learning outcomes, business losses, or subscription issues handled by app marketplaces.</p>
-
-  <h3 class="hsk-subhead">Changes To These Terms</h3>
-  <p class="hsk-text">These terms may be updated as the app evolves. Continued use of the app after updates indicates acceptance of the revised terms.</p>
-
-  <h3 class="hsk-subhead">Contact</h3>
-  <p class="hsk-text">Questions about these terms: WangMethodOfLearning@gmail.com.</p>
-`;
-const HSK_PRIVACY_HTML = `
-  <h3 class="hsk-subhead">Last Updated</h3>
-  <p class="hsk-text">Last updated: July 9, 2026.</p>
-
-  <h3 class="hsk-subhead">Summary</h3>
-  <p class="hsk-text">HSK 1-6 Companion App is designed to operate primarily with local, on-device storage rather than a separate Wang Method of Learning account system. The app does not sell your personal information and is not designed to use your learning progress for third-party advertising.</p>
-
-  <h3 class="hsk-subhead">Information Stored On Your Device</h3>
-  <p class="hsk-text">The app may store study progress, completed blocks, review progress, practice history, paused sessions, incorrect-question review data, app settings, theme and voice preferences, onboarding state, notification preferences, downloaded content-pack records, encrypted downloaded content packs, and local premium-access cache on your device.</p>
-
-  <p class="hsk-text">This information is used to operate the app and preserve your study experience. Most of this information remains on your device unless you choose to send feedback, contact support, use marketplace billing, restore purchases, or use a third-party service connected to the app.</p>
-
-  <h3 class="hsk-subhead">Name Or Nickname</h3>
-  <p class="hsk-text">The app may ask for a name or nickname so it can address you during your study journey. You should not enter sensitive information. You may use a nickname instead of your real name.</p>
-
-  <h3 class="hsk-subhead">Practice And Learning Data</h3>
-  <p class="hsk-text">The app stores learning progress locally so it can show completed blocks, resume practice sessions, display attempts, preserve review queues, and support the study plan. The current version is not designed to transmit individual study progress to Wang Method of Learning servers for advertising or third-party profiling.</p>
-
-  <h3 class="hsk-subhead">Speaking Practice And Microphone</h3>
-  <p class="hsk-text">If you use speaking-practice features, the app may request access to your microphone so you can record and replay your own speaking answers. These recordings are used for practice playback on your device. The current version is not designed to upload speaking recordings to Wang Method of Learning servers for grading, advertising, profiling, or external review.</p>
-
-  <h3 class="hsk-subhead">Subscriptions And Purchase History</h3>
-  <p class="hsk-text">The app uses Apple App Store, Google Play, and RevenueCat to manage subscriptions, validate purchases, restore purchases, and provide premium access. Wang Method of Learning does not receive your payment card information.</p>
-
-  <p class="hsk-text">The app may receive or display subscription-related information such as premium status, active entitlement status, product identifier, price display, purchase/restore status, purchase history, and a support ID associated with your marketplace or RevenueCat subscription record. This is used to provide premium access, restore purchases, and help with support requests.</p>
-
-  <h3 class="hsk-subhead">Content Delivery And Internet Use</h3>
-  <p class="hsk-text">The app may use internet access to validate subscriptions, restore purchases, fetch content manifests, download study content packs, verify content integrity, update content availability, and open external links. Content packs may be downloaded from a hosted content source and stored on your device.</p>
-
-  <h3 class="hsk-subhead">Local Notifications</h3>
-  <p class="hsk-text">If you allow notifications, the app may schedule local reminders to help you continue studying. These reminders are intended to be generated and scheduled through your device. You can disable notifications through your device settings.</p>
-
-  <h3 class="hsk-subhead">Feedback And Support</h3>
-  <p class="hsk-text">If you send feedback by email or contact support, we may receive the information you choose to include, such as your feedback message, email address, device platform, support ID, screenshots if you provide them, and any other information you voluntarily send. We use this information to respond, troubleshoot, improve the app, and maintain records of support requests.</p>
-
-  <h3 class="hsk-subhead">Third-Party Services</h3>
-  <p class="hsk-text">The app may interact with third-party services, including Apple App Store, Google Play, RevenueCat, content hosting providers, email apps, Discord, and other services linked from the app. These third parties may process information according to their own privacy policies and terms.</p>
-
-  <h3 class="hsk-subhead">Children’s Privacy</h3>
-  <p class="hsk-text">The app is intended for general language-learning audiences and is not directed to children under 13. Children under 13 should use the app only with a parent or legal guardian and should not enter a real name, email address, or other personal information into the app or support messages without parent or guardian permission.</p>
-
-  <h3 class="hsk-subhead">Data Deletion And Retention</h3>
-  <p class="hsk-text">Most study progress and app settings are stored on your device. You can remove local app data by deleting the app, using available reset features, or clearing app storage through your device settings where available.</p>
-
-  <p class="hsk-text">For support messages and subscription-related customer records that Wang Method of Learning can reasonably access or control, you may request deletion by contacting WangMethodOfLearning@gmail.com.</p>
-
-  <p class="hsk-text">Some purchase, billing, refund, subscription, fraud-prevention, tax, and marketplace records are maintained by Apple, Google, RevenueCat, or the applicable marketplace/payment provider according to their own policies. Support emails and feedback messages may be retained as needed for support, legal, security, and business record purposes.</p>
-
-  <p class="hsk-text">Because the current version does not use a separate Wang Method of Learning account or central cloud-sync system, we generally cannot access, retrieve, or export study progress stored locally on your device. If future versions add accounts, cloud sync, institutional dashboards, centralized analytics, or AI features, this policy will be updated to explain the new access, deletion, and export options.</p>
-
-  <h3 class="hsk-subhead">Security</h3>
-  <p class="hsk-text">The app uses reasonable technical measures designed to protect app functionality and downloaded content, including encrypted storage for certain downloaded content packs and hash verification for content integrity. No method of storage or transmission is perfectly secure.</p>
-
-  <h3 class="hsk-subhead">No Sale Of Personal Information</h3>
-  <p class="hsk-text">Wang Method of Learning does not sell your personal information. The app does not currently use your learning progress for third-party advertising.</p>
-
-  <h3 class="hsk-subhead">Changes To This Policy</h3>
-  <p class="hsk-text">This privacy policy may be updated as the app evolves, including if future versions add accounts, cloud sync, analytics, AI features, institutional dashboards, new payment systems, or other features that change how information is handled.</p>
-
-  <h3 class="hsk-subhead">Contact</h3>
-  <p class="hsk-text">Privacy questions or deletion requests: WangMethodOfLearning@gmail.com.</p>
-`;
+// Reuse the server-rendered policies when switching audiences.
+const HSK_TERMS_HTML = document.querySelector('[data-hsk-policy="terms"]').innerHTML;
+const HSK_PRIVACY_HTML = document.querySelector('[data-hsk-policy="privacy"]').innerHTML;
 const audienceAccordionData = {
   learners: [
     {
@@ -1078,14 +774,14 @@ const audienceAccordionData = {
         <p class="hsk-text">As you continue, the structure stays familiar while the difficulty grows. Blocks are finite, review is predictable, and progress remains visible. The experience is calm rather than frantic, focused rather than scattered. Even on low-energy days, you have a place to return.</p>
 
         <h3 class="hsk-subhead">Long-Term Outcome</h3>
-        <p class="hsk-text">Over time, this creates a stable path from HSK 1 through HSK 6. Retention strengthens, application becomes more automatic, and exam preparation feels less chaotic. You build Chinese without constantly rebuilding your study system. That is the point of the companion system.</p>
+        <p class="hsk-text">Over time, this creates a stable path through the available HSK levels. Retention strengthens, application becomes more automatic, and exam preparation feels less chaotic. You build Chinese without constantly rebuilding your study system. That is the point of the companion system.</p>
       `
     },
     {
       title: "What's Included",
       html: `
         <h3 class="hsk-subhead">Current Learning System</h3>
-        <p class="hsk-text">HSK 1 and HSK 2 are free to try, and guided progression is currently available through HSK 5. The app includes structured word blocks, sentence practice, listening, typing, recall, review support, HSKK speaking preparation, milestone guidance, and application-focused learning phases. HSK 6 is in development. The system is built to support both exam progress and usable Chinese.</p>
+        <p class="hsk-text">Start with a free lesson. Guided study is available through HSK 5. The app includes structured word blocks, sentence practice, listening, typing, recall, review support, HSKK speaking preparation, milestone guidance, and application-focused learning phases. HSK 6 is in development. The system is built to support both exam progress and usable Chinese.</p>
 
         <h3 class="hsk-subhead">Practical Skill Coverage</h3>
         <p class="hsk-text">The app trains vocabulary, sentence construction, pronunciation, listening comprehension, recall, review, and application. It also includes specialized word lists, a built-in dictionary, exam breakdowns, and visual comfort modes. Practice is typing-based because the system prioritizes comprehension, recall, and functional use. Handwriting can be paired separately if that matters to your goals.</p>
@@ -1095,7 +791,7 @@ const audienceAccordionData = {
       title: "Start Early Access",
       html: `
         <h3 class="hsk-subhead">Start Small</h3>
-        <p class="hsk-text">You do not need to rebuild your entire Chinese study system today. Start with the first block and let the structure show you what comes next. HSK 1-2 are free, so the first step is low risk. If the system helps you feel more oriented, keep going.</p>
+        <p class="hsk-text">You do not need to rebuild your entire Chinese study system today. Start with the first block and let the structure show you what comes next. Choose a free lesson in your study plan. If the system helps you feel more oriented, keep going.</p>
       `
     },
 {
@@ -1103,7 +799,7 @@ const audienceAccordionData = {
   html: HSK_DEVELOPMENT_LOG_HTML
 },
 {
-  title: "Terms Of Use",
+  title: "Terms of Use",
   html: HSK_TERMS_HTML
 },
 {
@@ -1163,7 +859,7 @@ const audienceAccordionData = {
       title: "What's Included",
       html: `
         <h3 class="hsk-subhead">Tutor-Supportive Tools</h3>
-        <p class="hsk-text">The app includes HSK 1-5 progression, structured word blocks, sentence practice, listening, typing, recall, review weeks, HSKK speaking support, application-focused practice, and milestone guidance. Students can use it independently while tutors continue guiding higher-level understanding. HSK 1-2 are free to try, and HSK 6 is in development. The system is designed to make between-session work easier to sustain.</p>
+        <p class="hsk-text">The app includes HSK 1-5 progression, structured word blocks, sentence practice, listening, typing, recall, review weeks, HSKK speaking support, application-focused practice, and milestone guidance. Students can use it independently while tutors continue guiding higher-level understanding. HSK 6 is in development. The system is designed to make between-session work easier to sustain.</p>
       `
     },
     {
@@ -1178,7 +874,7 @@ const audienceAccordionData = {
   html: HSK_DEVELOPMENT_LOG_HTML
 },
 {
-  title: "Terms Of Use",
+  title: "Terms of Use",
   html: HSK_TERMS_HTML
 },
 {
@@ -1238,7 +934,7 @@ const audienceAccordionData = {
       title: "What's Included",
       html: `
         <h3 class="hsk-subhead">Training Support</h3>
-        <p class="hsk-text">The app includes structured HSK progression, word blocks, sentence practice, listening, typing, recall, guided review, HSKK speaking support, and application-focused learning phases. It can support employees who need a clearer language-learning path for customer-facing or workplace communication. HSK 1-2 are free to preview, HSK 5 is available, and HSK 6 is in development.</p>
+        <p class="hsk-text">The app includes structured HSK progression, word blocks, sentence practice, listening, typing, recall, guided review, HSKK speaking support, and application-focused learning phases. It can support employees who need a clearer language-learning path for customer-facing or workplace communication. Guided study is available through HSK 5. HSK 6 is in development.</p>
       `
     },
     {
@@ -1256,7 +952,7 @@ const audienceAccordionData = {
   html: HSK_DEVELOPMENT_LOG_HTML
 },
 {
-  title: "Terms Of Use",
+  title: "Terms of Use",
   html: HSK_TERMS_HTML
 },
 {
@@ -1316,7 +1012,7 @@ const audienceAccordionData = {
       title: "What's Included",
       html: `
         <h3 class="hsk-subhead">Program Support</h3>
-        <p class="hsk-text">The system includes HSK 1-5 progression, word blocks, structured sentences, listening and recall training, guided review, HSKK speaking support, milestone guidance, and application-focused learning phases. HSK 1-2 are free to preview, and HSK 6 is currently in development. The app can support independent study, class supplementation, or pilot exploration. Its strongest value is continuity outside formal instruction.</p>
+        <p class="hsk-text">The system includes HSK 1-5 progression, word blocks, structured sentences, listening and recall training, guided review, HSKK speaking support, milestone guidance, and application-focused learning phases. HSK 6 is in development. The app can support independent study, class supplementation, or pilot exploration. Its strongest value is continuity outside formal instruction.</p>
       `
     },
     {
@@ -1334,7 +1030,7 @@ const audienceAccordionData = {
   html: HSK_DEVELOPMENT_LOG_HTML
 },
 {
-  title: "Terms Of Use",
+  title: "Terms of Use",
   html: HSK_TERMS_HTML
 },
 {
