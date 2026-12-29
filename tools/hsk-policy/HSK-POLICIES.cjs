@@ -382,6 +382,49 @@ function applyFiles(launcher,undo){
   }finally{for(let t of temps){try{if(fs.existsSync(t))fs.unlinkSync(t)}catch{}}}
   return undo?'RESTORED | Original HSK mobile and desktop source files verified.':'UPDATED | iOS and Android mobile source, Windows and macOS desktop source. Both notices verified. Original files backed up.'
 }
+// Match visible headings and paragraphs in order. Masked email addresses are
+// reported separately. The checker never decodes the site's email protection.
+function comparePublic(html,key) {
+  const email='WangMethodOfLearning@gmail.com';
+  const mask='[email protected]';
+  const textOnly=s=>s.replace(/<[^>]*>/g,'').replace(/&amp;/g,'&')
+    .replace(/&#(?:39|x27);|&apos;/gi,"'").replace(/&rsquo;|&#8217;/g,'’')
+    .replace(/&ldquo;|&#8220;/g,'“').replace(/&rdquo;|&#8221;/g,'”')
+    .replace(/&nbsp;|&#160;|&#xa0;/gi,' ').replace(/\s+/g,' ').trim();
+  const rows=Array.from(html.matchAll(/<(h2|p)\b[^>]*>([\s\S]*?)<\/\1\s*>/gi),m=>[m[1].toLowerCase(),textOnly(m[2])]);
+  const starts=rows.flatMap(([tag,line],i)=>tag==='p'&&/^Last updated\b/i.test(line)?[i]:[]);
+  if(starts.length!==1)return {match:false};
+  const content=rows.slice(starts[0]);
+  const expected=[['p','Last updated '+stamp],...copies[key].flatMap(([title,...body])=>[['h2',title],...body.map(p=>['p',p])])];
+  if(content.length!==expected.length)return {match:false};
+  let masked=false;
+  const match=expected.every(([tag,line],i)=>{
+    const [actual,v]=content[i];
+    if(actual!==tag)return false;
+    if(v===line)return true;
+    if(line.includes(email)&&v===line.replaceAll(email,mask)){masked=true;return true}
+    return false
+  });
+  return {match,masked}
+}
+function inspectPage(html,part,label,need){
+  const clean=html.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi,'').replace(/<!--[\s\S]*?-->/g,'');
+  const pending='OPEN | '+label+' page does not show the expected revision.';
+  if(!need.every(s=>clean.includes(s)))return pending;
+  let results=[];
+  if(part){
+    const articles=[...clean.matchAll(/<article\b[^>]*>([\s\S]*?)<\/article\s*>/gi)];
+    if(articles.length!==1)return pending;
+    results.push(comparePublic(articles[0][1],part.slice(0,-1)));
+    if(part==='privacy/'&&!/\bid=["']account-deletion["']/i.test(articles[0][1]))return pending
+  }else{
+    const boxes=[...clean.matchAll(/<div\b[^>]*\bdata-hsk-policy=["'](terms|privacy)["'][^>]*>([\s\S]*?)<\/div\s*>/gi)];
+    if(boxes.length!==2||new Set(boxes.map(m=>m[1])).size!==2)return pending;
+    for(const [,key,inner] of boxes)results.push(comparePublic(inner,key));
+  }
+  if(results.some(r=>!r.match))return pending;
+  return 'PASS | '+label+' public wording matches.'+(results.some(r=>r.masked)?' Site masks the email address. Address not checked.':'')
+}
 async function siteCheck(){
   const checks=[['','Home',['WMOL Learning System','/tools/hsk/privacy/','/tools/hsk/terms/']],['privacy/','Privacy',[stamp,'Google and Apple sign-in','account-deletion']],['terms/','Terms',[stamp,'School access','Referral codes']]];
   return Promise.all(checks.map(async ([part,label,need])=>{
@@ -389,10 +432,7 @@ async function siteCheck(){
       const res=await fetch(publicHome+part,{headers:{'Cache-Control':'no-cache'},signal:AbortSignal.timeout(10000),redirect:'error',credentials:'omit'});
       if(!res.ok)return 'OPEN | '+label+' HTTP '+res.status;
       const html=await res.text();
-      const clear=html.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi,'').replace(/<[^>]*>/g,'').replace(/&amp;/g,'&').replace(/&#(?:39|x27);|&apos;/gi,"'").replace(/&rsquo;|&#8217;/g,'’').replace(/\s+/g,' ');
-      const key=part.slice(0,-1);
-      const matches=!key||copies[key].every(row=>row.every(v=>clear.includes(v)));
-      return matches&&need.every(t=>html.includes(t))?'PASS | '+label+' page served the new public text.':'OPEN | '+label+' page does not show the expected revision.';
+      return inspectPage(html,part,label,need);
     }catch{return 'OPEN | '+label+' page could not be checked.'}
   }))
 }
