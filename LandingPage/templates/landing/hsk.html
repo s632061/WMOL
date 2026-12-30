@@ -13,6 +13,36 @@
 .hsk-page .hsk-policy-links a,.hsk-page [data-hsk-policy] a{color:var(--copy,#faf7ef);text-decoration:underline;text-underline-offset:.19em;overflow-wrap:anywhere}
 .hsk-page .hsk-policy-links a{display:inline-flex;align-items:center;min-height:44px;font-size:1rem}
 .hsk-page .hsk-policy-links a:focus-visible,.hsk-page [data-hsk-policy] a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.hsk-page .hsk-hero .hsk-downloads {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: .6rem .75rem;
+  max-width: 26rem;
+  margin: 1.1rem auto 0;
+}
+.hsk-page .hsk-downloads > * {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 3.4rem;
+  padding: .46rem .32rem;
+  border: 1px solid transparent;
+  border-radius: 1rem;
+  font: 700 1.07rem/1.15 "Times New Roman", Georgia, serif;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.hsk-downloads small {margin-top: .16rem; font: 500 .82rem/1.2 Arial,sans-serif; letter-spacing: 0}
+.hsk-page .hsk-downloads > span {color: var(--copy,#faf7ef); border-color: var(--edge,#897956)}
+.hsk-downloads > a:focus-visible {outline: 2px solid var(--copy,#faf7ef); outline-offset: 3px}
+@media (max-width: 21rem) {
+  .hsk-page .hsk-hero .hsk-downloads {gap: .5rem}
+  .hsk-page .hsk-downloads > * {font-size: 1rem}
+}
 </style>
 {% endblock %}
 {% block content %}
@@ -49,9 +79,11 @@
     Try the free lessons in your study plan. Check the in-app offer for Premium access.
   </p>
 
-  <div class="hsk-cta-links hsk-hero-cta">
-    <a href="https://apps.apple.com/app/id6759127346" class="hsk-cta-btn">Download on iOS</a>
-    <a href="https://play.google.com/store/apps/details?id=com.wangmethodoflearning.hskcompanion&pcampaignid=web_share" class="hsk-cta-btn">Download on Android</a>
+  <div class="hsk-cta-links hsk-hero-cta hsk-downloads" role="group" aria-label="HSK downloads">
+    <a href="https://apps.apple.com/app/id6759127346" class="hsk-cta-btn" aria-label="Download on iOS from the App Store">iOS <small>App Store</small></a>
+    <a href="https://play.google.com/store/apps/details?id=com.wangmethodoflearning.hskcompanion&pcampaignid=web_share" class="hsk-cta-btn" aria-label="Download on Android from Google Play">Android <small>Google Play</small></a>
+    <span>Windows <small>Coming soon</small></span>
+    <span>macOS <small>Coming soon</small></span>
   </div>
   <p class="hsk-desc hsk-sign-in-note">Where available, sign in with Google or Apple to connect your devices and resume your study plan. We use your sign-in details to identify your WMOL account and check access.</p>
   <nav class="hsk-policy-links" aria-label="HSK information">
@@ -390,8 +422,7 @@
 
   <h3 class="hsk-subhead">Platform Support</h3>
   <p class="hsk-text">
-    The HSK 1-6 Companion App is available on iOS and Android,
-    designed for consistent performance and long-term use across both platforms.
+    The HSK 1-6 Companion App is available on iOS and Android. Windows and macOS versions are coming soon.
   </p>
 
   <h3 class="hsk-subhead">Adapted Memory Techniques</h3>
