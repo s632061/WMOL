@@ -7,42 +7,99 @@
 <link rel="stylesheet" href="/static/css/wmol-appearance-v1.css?v=3">
 <script defer src="/static/js/wmol-appearance-v1.js"></script>
 <style>
-.hsk-page .hsk-wmol{margin:0 0 .55rem;color:var(--copy,#faf7ef);font-size:1.05rem;letter-spacing:.035em}
-.hsk-page .hsk-sign-in-note{font-size:1rem;line-height:1.5;max-width:64ch;margin:1.1rem auto 0}
-.hsk-policy-links{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.25rem 1.1rem;margin-top:1rem}
-.hsk-page .hsk-policy-links a,.hsk-page [data-hsk-policy] a{color:var(--copy,#faf7ef);text-decoration:underline;text-underline-offset:.19em;overflow-wrap:anywhere}
-.hsk-page .hsk-policy-links a{display:inline-flex;align-items:center;min-height:44px;font-size:1rem}
-.hsk-page .hsk-policy-links a:focus-visible,.hsk-page [data-hsk-policy] a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
-.hsk-page .hsk-hero .hsk-downloads {
+html[data-wmol-mode] .hsk-page .hsk-toprow {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+}
+.hsk-toprow .hsk-back { justify-self: start }
+.hsk-toprow .hsk-wmol {
+  color: var(--copy);
+  font: 600 clamp(13px, 3.5vw, 17px)/1.2 "Times New Roman", Georgia, serif;
+  text-align: center;
+}
+.hsk-page .hsk-close { max-width: none }
+.hsk-close .hsk-cta-text { width: 100%; white-space: normal }
+.hsk-close [hidden] { display: none !important }
+.hsk-page .hsk-downloads {
+  display: grid;
+  width: 100%;
+  max-width: 47rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   align-items: stretch;
-  gap: .6rem .75rem;
-  max-width: 26rem;
-  margin: 1.1rem auto 0;
+  gap: clamp(4px, 1.25vw, 12px);
+  margin-inline: auto;
 }
 .hsk-page .hsk-downloads > * {
-  box-sizing: border-box;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  box-sizing: border-box;
   min-width: 0;
-  min-height: 3.4rem;
-  padding: .46rem .32rem;
+  min-height: 54px;
+  padding: 7px 2px;
   border: 1px solid transparent;
   border-radius: 1rem;
-  font: 700 1.07rem/1.15 "Times New Roman", Georgia, serif;
   text-align: center;
+  font: 700 clamp(12px, 3.6vw, 17px)/1.14 "Times New Roman", Georgia, serif;
+  letter-spacing: 0;
+  text-shadow: none;
+}
+.hsk-downloads small {
+  margin-top: 3px;
+  font: 500 clamp(10px, 2.7vw, 13px)/1.2 Arial, sans-serif;
+}
+.hsk-page .hsk-downloads > span { color: var(--copy); border-color: var(--edge) }
+.hsk-page .hsk-acc { grid-template-columns: minmax(0, 1fr); gap: 10px }
+.hsk-page .hsk-acc-btn {
+  text-decoration: none;
+  box-sizing: border-box;
+  gap: 8px;
+}
+.hsk-page .hsk-acc-btn[aria-expanded="false"] + .hsk-acc-panel { display: none }
+.hsk-page .hsk-acc-btn[aria-expanded="true"] + .hsk-acc-panel {
+  box-sizing: border-box;
+  max-height: 55vh;
+  max-height: 55dvh;
+  overflow-y: auto;
   overflow-wrap: anywhere;
 }
-.hsk-downloads small {margin-top: .16rem; font: 500 .82rem/1.2 Arial,sans-serif; letter-spacing: 0}
-.hsk-page .hsk-downloads > span {color: var(--copy,#faf7ef); border-color: var(--edge,#897956)}
-.hsk-downloads > a:focus-visible {outline: 2px solid var(--copy,#faf7ef); outline-offset: 3px}
-@media (max-width: 21rem) {
-  .hsk-page .hsk-hero .hsk-downloads {gap: .5rem}
-  .hsk-page .hsk-downloads > * {font-size: 1rem}
+.hsk-acc-panel :is(.hsk-subhead,.hsk-text) {
+  max-width: min(100%, 44rem) !important;
+  text-align: left;
 }
+.hsk-acc-panel > .hsk-subhead:first-child { margin-top: 0 }
+.hsk-page [data-hsk-policy] a { color: inherit; text-underline-offset: .18em }
+.hsk-page .hsk-acc-btn[aria-expanded="true"] .hsk-acc-icon { transform: rotate(45deg) }
+html[data-wmol-mode] .hsk-page .hsk-acc .hsk-acc-btn {
+  background: linear-gradient(180deg, rgba(201,161,90,.46), rgba(201,161,90,.28) 55%, rgba(201,161,90,.20)) !important;
+  border-color: rgba(201,161,90,.52) !important;
+  box-shadow: 0 18px 44px rgba(0,0,0,.30), inset 0 1px 0 rgba(255,255,255,.14) !important;
+}
+html[data-wmol-mode="light"] .hsk-page .hsk-acc .hsk-acc-btn {
+  box-shadow: 0 4px 12px #45332218, inset 0 1px 0 #fff8 !important;
+}
+html[data-wmol-mode] .hsk-page .hsk-acc .hsk-acc-btn[aria-expanded="true"] {
+  background: linear-gradient(180deg, rgba(235,205,130,.98), rgba(201,161,90,.94) 55%, rgba(170,128,55,.92)) !important;
+  border-color: rgba(235,205,130,.92) !important;
+  box-shadow: 0 12px 28px #0003, inset 0 1px 0 #fff5, inset 0 -10px 18px #0002 !important;
+}
+html[data-wmol-mode] .hsk-page .hsk-acc .hsk-acc-btn[aria-expanded="true"],
+html[data-wmol-mode] .hsk-page .hsk-acc .hsk-acc-btn[aria-expanded="true"] * {
+  color: #181818 !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+.hsk-page :is(.hsk-acc-btn,.hsk-downloads a):focus-visible { outline: 2px solid var(--copy); outline-offset: 2px }
+@media (max-width: 400px) {
+  html[data-wmol-product="hsk"] .hsk-page .hsk-back { gap: 3px; padding-inline: 5px; font-size: 13px }
+  .hsk-page .hsk-downloads > * { border-radius: 10px }
+}
+@media (max-width: 350px) {
+  .hsk-page .hsk-downloads small { font-size: 10px }
+}
+html.wmol-phone-device.wmol-phone-landscape .hsk-page .hsk-downloads { gap: 4px !important }
+html.wmol-phone-device.wmol-phone-landscape .hsk-page .hsk-downloads > * { padding-inline: 1px !important; font-size: 12px !important }
 </style>
 {% endblock %}
 {% block content %}
@@ -50,10 +107,11 @@
   <div class="hsk-inner">
 
     <div class="hsk-toprow">
-      <a class="hsk-back" href="/tools/" aria-label="Back to Tools"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5m7-7-7 7 7 7"/></svg><span>Back</span></a>{% include "landing/appearance.html" %}
+      <a class="hsk-back" href="/tools/" aria-label="Back to Tools"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5m7-7-7 7 7 7"/></svg><span>Back</span></a>
+      <span class="hsk-wmol">WMOL Learning System</span>
+      {% include "landing/appearance.html" %}
     </div>
 <header class="hsk-hero">
-  <p class="hsk-wmol">WMOL Learning System</p>
   <h1 class="hsk-title">HSK 1-6 Companion App</h1>
 
   <div class="hsk-pill-wrap">
@@ -71,13 +129,8 @@
     Learn Chinese without constantly starting over.
   </p>
 
-  <p class="hsk-desc" id="hskAudienceDesc">
-    A guided learning system designed to help learners stay consistent, maintain momentum, and progress from HSK 1 through HSK 5. HSK 6 is in development.
-  </p>
-
-  <p class="hsk-desc hsk-pricing-line" id="hskAudienceLine">
-    Try the free lessons in your study plan. Check the in-app offer for Premium access.
-  </p>
+  <p class="hsk-desc" id="hskAudienceDesc">For learners who understand during study but lose momentum later, this guided system helps you stay oriented, review consistently, and keep progressing from HSK 1 through HSK 6.</p>
+  <p class="hsk-desc hsk-pricing-line" id="hskAudienceLine">HSK 1-2 are free. Start with the first block today.</p>
 
   <div class="hsk-cta-links hsk-hero-cta hsk-downloads" role="group" aria-label="HSK downloads">
     <a href="https://apps.apple.com/app/id6759127346" class="hsk-cta-btn" aria-label="Download on iOS from the App Store">iOS <small>App Store</small></a>
@@ -85,13 +138,6 @@
     <span>Windows <small>Coming soon</small></span>
     <span>macOS <small>Coming soon</small></span>
   </div>
-  <p class="hsk-desc hsk-sign-in-note">Where available, sign in with Google or Apple to connect your devices and resume your study plan. We use your sign-in details to identify your WMOL account and check access.</p>
-  <nav class="hsk-policy-links" aria-label="HSK information">
-    <a href="/tools/hsk/terms/">Terms of Use</a>
-    <a href="/tools/hsk/privacy/">Privacy Policy</a>
-    <a href="/tools/hsk/privacy/#account-deletion">Account deletion</a>
-    <a href="mailto:WangMethodOfLearning@gmail.com">Contact</a>
-  </nav>
 </header>
 
 <section class="hsk-carousel" aria-label="Preview carousel">
@@ -149,353 +195,90 @@
 
   
   <div class="hsk-acc" data-acc>
-    <button class="hsk-acc-btn" type="button" data-acc-btn>
-      How it started
+    <button class="hsk-acc-btn" type="button" data-acc-btn aria-expanded="false" aria-controls="hsk-panel-0">
+      Why This System Exists
       <span class="hsk-acc-icon" aria-hidden="true">+</span>
     </button>
-<div class="hsk-acc-panel" data-acc-panel>
+    <div class="hsk-acc-panel" id="hsk-panel-0" data-acc-panel>
+      <h3 class="hsk-subhead">You're Not Alone</h3>
+        <p class="hsk-text">I wasn't naturally gifted at languages. In fact, I failed Chinese school twice as a child, and for years learning Chinese felt like constantly starting over. If you've ever wondered why consistency feels so difficult, you're not alone. Many capable learners struggle not because they lack ability, but because they lack a stable way forward.</p>
 
-    <h3 class="hsk-subhead">The Problem</h3>
-  <p class="hsk-text">
-    I didn’t grow up being very good at learning languages. In fact, in first grade,
-    I ended up failing Chinese school twice. And for a long time after that, every attempt to learn a language
-    felt like a repeated cycle of effort without traction: memorize a
-    little, forget a lot, and never feel fluent enough to actually connect.
-    What made it frustrating wasn’t a lack of resources.
-    There were plenty of apps, decks, videos, and textbooks.
-    The problem was that they were scattered, inconsistent, and often built
-    around studying instead of actually using the language. That made steady progress hard to sustain, especially when time was short and energy was low.
-    I’d lose momentum not because I lacked discipline, but because the workflow
-    itself had too many friction points.
-  </p>
+        <h3 class="hsk-subhead">Why It Matters</h3>
+        <p class="hsk-text">Over time, I realized the problem wasn't effort. It was friction: too many resources, too many decisions, and too much rebuilding. Even motivated learners struggle when the learning process itself creates instability. Weeks become months, and people begin believing they're simply bad at languages.</p>
 
-    <h3 class="hsk-subhead">The System</h3>
-  <p class="hsk-text">
-    While I eventually sidelined language learning because of those friction
-    points, I never stopped trying to understand why they existed and how to
-    remove them. That process eventually became the Wang Method of Learning.
-    Over the course of more than a decade, across demanding academic and
-    professional environments, I refined a system designed to succeed under
-    constraint in both time and energy, not abundance.
-    By systematically identifying and removing friction that had nothing to
-    do with the work itself, the method helps people learn, understand, and
-    apply large amounts of information in significantly less time.
-    It wasn’t developed in ideal conditions; it was stress-tested when time
-    was limited, energy was low, and competing priorities were unavoidable.
-    That’s where most systems fail and where mine thrives.
-  </p>
+        <h3 class="hsk-subhead">What We Built Instead</h3>
+        <p class="hsk-text">That question eventually led to the Wang Method of Learning. The principles behind it were refined across environments where learning quickly mattered, including the United States Naval Academy, medical education, and language learning itself. Those same ideas helped me progress through Chinese in a way I had never experienced growing up. The HSK Companion applies those principles to help learners build continuity, confidence, and usable fluency.</p>
 
-   <h3 class="hsk-subhead">Why Chinese</h3>
-  <p class="hsk-text">
-    Chinese became an obvious and personal place to apply it.
-    I learned that language isn’t just information; it’s access.
-    It’s the ability to meet people where they are, understand them with
-    precision, and communicate with warmth and respect.
-    I wanted that for myself, especially in an area tied to my roots that I
-    never fully had the tools to explore.
-    And I wanted a way for others to get there without the usual chaos:
-    ten tools, a hundred tabs, and constant uncertainty about what actually
-    matters next.
-  </p>
+        <h3 class="hsk-subhead">Continue From Here</h3>
+        <p class="hsk-text">You don't have to become fluent overnight. You don't need perfect motivation or endless free time. You only need a place to continue from where you left off. We'll help with the rest.</p>
+    </div>
+    <button class="hsk-acc-btn" type="button" data-acc-btn aria-expanded="false" aria-controls="hsk-panel-1">
+      Why It Sticks
+      <span class="hsk-acc-icon" aria-hidden="true">+</span>
+    </button>
+    <div class="hsk-acc-panel" id="hsk-panel-1" data-acc-panel>
+      <h3 class="hsk-subhead">Clear Outcome</h3>
+        <p class="hsk-text">The goal is not endless study. The goal is passing HSK 1-6 efficiently while building usable Chinese. The system turns scattered study into a defined path with visible progress. That makes it easier to know what matters, what to repeat, and what to move past.</p>
 
-<p class="hsk-text">
-  So I built what I wished I’d had from the start:
-  a single, integrated framework that makes Chinese feel stable.
-  Vocabulary organized into structured blocks.
-  Practice designed around real usage, not isolated recognition.
-  Sentences that build automaticity.
-  And small decisions, what to review, what to repeat, what to skip, etc., handled
-  by the system so your attention can stay on learning.
-  The HSK 1-6 Companion App is how that learning system is delivered.
-  It is not just another language app.
-  It is a reliable learning system built to help you move from effort to
-  usable fluency without constantly rebuilding your workflow.
-</p>
-</div>
+        <h3 class="hsk-subhead">Built For Real Life</h3>
+        <p class="hsk-text">The full progression is designed to be realistic under normal life constraints. You can move faster, slower, or jump ahead, but the baseline gives you something stable to return to. Review weeks and guided blocks reduce the feeling of starting from zero. The point is consistency without making Chinese feel like another exhausting obligation.</p>
 
-<button class="hsk-acc-btn" type="button" data-acc-btn>
-  Why It Sticks
-  <span class="hsk-acc-icon" aria-hidden="true">+</span>
-</button>
-<div class="hsk-acc-panel" data-acc-panel>
-
-  <h3 class="hsk-subhead">Clear Outcome</h3>
-  <p class="hsk-text">
-    The goal is not endless study. The goal is passing HSK 1-6 efficiently and building usable fluency.
-    The system compresses what would normally take scattered years of trial-and-error
-    into a structured path designed to reduce wasted time, wasted money,
-    and constant resource-hopping.
-  </p>
-
-  <h3 class="hsk-subhead">Defined Time Horizon</h3>
-  <p class="hsk-text">
-    The full progression is structured to span roughly two years.
-    That timeline is realistic, sustainable, and built to work under real-life constraints,
-    not ideal study conditions.
-  </p>
-
-  <h3 class="hsk-subhead">Built Alongside Real Learners</h3>
-  <p class="hsk-text">
-    The system is being actively refined during early access using feedback from learners,
-    language specialists, and native speakers.
-    Words, sentence nuance, and friction points are continuously tested and improved.
-  </p>
-
-<h3 class="hsk-subhead">Weekly Structure With Intent</h3>
-<p class="hsk-text">
-  In your first week, you complete a defined block, begin sentence immersion, and review inside a system that requires no customization. You do not have to build the workflow yourself. You just begin.
-</p>
-<p class="hsk-text">
-  Each week is structured with deliberate guidance. You are not simply given content, you are given direction. The plan defines what to execute and what to ignore, reducing decision fatigue and increasing follow-through.
-</p>
-
-</div>
-
-    <button class="hsk-acc-btn" type="button" data-acc-btn>
+        <h3 class="hsk-subhead">Refined With Real Use</h3>
+        <p class="hsk-text">The system is being actively refined through early access feedback from learners, tutors, language specialists, and native speakers. Sentence nuance, question flow, review structure, and learner friction points continue to improve. The goal is to preserve the structure while making the experience smoother over time. That way, the system grows without losing what makes it useful.</p>
+    </div>
+    <button class="hsk-acc-btn" type="button" data-acc-btn aria-expanded="false" aria-controls="hsk-panel-2">
       How This Is Different
       <span class="hsk-acc-icon" aria-hidden="true">+</span>
     </button>
-    <div class="hsk-acc-panel" data-acc-panel>
-
-
+    <div class="hsk-acc-panel" id="hsk-panel-2" data-acc-panel>
       <h3 class="hsk-subhead">HSK Focused, Not Casual Practice</h3>
-<p class="hsk-text">
-  Most Chinese apps focus on casual practice and general exposure.
-  This app is designed specifically for HSK oriented learners
-  who want a clear, sustainable path to exam readiness.
-</p>
-<p class="hsk-text">
-  It is built on a learning system refined over a decade, centered on
-  understanding, application, retention, and burnout reduction.
-  Vocabulary and practice are fully aligned with HSK 3.0, introduced in structured
-  blocks, and reinforced through carefully designed sentences that reflect both
-  formal and spoken usage.
-</p>
-<p class="hsk-text">
-  Instead of gamified repetition, the system emphasizes clarity, structure,
-  and long-term sustainability, helping learners progress confidently without
-  cognitive overload.
-</p>
+        <p class="hsk-text">Most Chinese apps are built around casual exposure, streaks, or disconnected practice. This app is designed for HSK-oriented learners who want a clear path from foundation to exam readiness. Vocabulary follows HSK 3.0 bands and is introduced through structured blocks. Practice is built to move words into recognition, recall, sentences, listening, and application.</p>
 
-  <h3 class="hsk-subhead">Designed For Constraint</h3>
-  <p class="hsk-text">
-    Most language apps assume you have abundant time, high energy, and perfect consistency.
-    This system is built for the opposite: busy schedules, low-energy days, and real life.
-    The goal isn’t to “feel productive", it's to make progress inevitable.
-  </p>
+        <h3 class="hsk-subhead">Structured Blocks, Not Scattered Lists</h3>
+        <p class="hsk-text">Instead of endless decks and loose word banks, each block gives you a finite unit of progress. You know what to train now, what comes next, and what done looks like. That reduces decision fatigue and makes the path feel more manageable. The system handles the small decisions so your attention can stay on learning.</p>
 
-<h3 class="hsk-subhead">Structured Blocks, Not Scattered Lists</h3>
-<p class="hsk-text">
-  Instead of endless decks and disconnected word banks, content is organized into structured blocks with a clear path forward. You always know what to train now, what comes next, and what done looks like without rebuilding your study system every week.
-</p>
-
-  <h3 class="hsk-subhead">Real Acceptance Logic</h3>
-  <p class="hsk-text">
-    This app recognizes correct variation, alternate phrasing, spacing, punctuation, and common natural answers
-    so you don’t get punished for being right in a different way, especially in later blocks.
-  </p>
-
-  <h3 class="hsk-subhead">Application First Practice</h3>
-  <p class="hsk-text">
-    Sentences are the backbone of the system, so words are applied in context as early as possible.
-  </p>
-
-  <h3 class="hsk-subhead">A Smooth Review Loop</h3>
-  <p class="hsk-text">
-    Review is built to be simple and predictable:
-    redo omitted, redo incorrect, revisit intelligently.
-    The system handles the small decisions so your attention stays on learning.
-    Less friction, less mental bookkeeping, and a workflow that feels steady instead of exhausting.
-  </p>
-
-<h3 class="hsk-subhead">How This Fits Into Your Learning</h3>
-<p class="hsk-text">
-  This app is designed to work alongside tutors, classes, or self-study.
-  Its main job is to support the space between sessions, where learners often forget,
-  lose momentum, or understand something but cannot use it later.
-</p>
-<p class="hsk-text">
-  If you already have a tutor, it gives you a structured way to keep practicing between lessons
-  so each session can build on the last instead of restarting the same material.
-</p>
-<p class="hsk-text">
-  If you are studying on your own, it gives you a clear HSK path first, so you can build a foundation,
-  get used to Chinese, and later work with a tutor from a stronger position.
-</p>
-
-<h3 class="hsk-subhead">About Writing & Handwriting</h3>
-<p class="hsk-text">
-  This app is intentionally typing-based. Handwriting is valuable, but it is a different skill
-  from comprehension and functional use. This system is optimized for understanding, recall,
-  and application, the foundation that makes writing meaningful instead of mechanical.
-</p>
-<p class="hsk-text">
-  If handwriting matters to you, pair this with dedicated writing practice.
-  Many learners find that once comprehension is stable and vocabulary is automatic,
-  writing improves faster and with far less friction.
-</p>
-
-<h3 class="hsk-subhead">What This Is Not</h3>
-<p class="hsk-text">
-  This is not a calligraphy or stroke-order training tool, and it’s not designed for learners
-  who want heavy gamification or endless novelty without structure.
-</p>
-
-
-</div>
-
-    <button class="hsk-acc-btn" type="button" data-acc-btn>
+        <h3 class="hsk-subhead">Application First Practice</h3>
+        <p class="hsk-text">Sentences are the backbone of the system because usable Chinese requires more than isolated word recognition. Learners practice meaning, structure, listening, typing, recall, and pronunciation across repeated contexts. Review is built around omitted work, incorrect work, and earlier material that needs reinforcement. The goal is less relearning and more automatic use.</p>
+    </div>
+    <button class="hsk-acc-btn" type="button" data-acc-btn aria-expanded="false" aria-controls="hsk-panel-3">
       What You'll Experience
       <span class="hsk-acc-icon" aria-hidden="true">+</span>
     </button>
-   <div class="hsk-acc-panel" data-acc-panel>
+    <div class="hsk-acc-panel" id="hsk-panel-3" data-acc-panel>
+      <h3 class="hsk-subhead">Your First Week</h3>
+        <p class="hsk-text">In your first week, you complete a defined block of vocabulary and begin applying those words in structured sentences. You do not have to design your own workflow or decide what matters next. The system gives you a clear starting point and a reason for each step. You simply begin and keep building.</p>
 
-    
-  <h3 class="hsk-subhead">Your First Week</h3>
-  <p class="hsk-text">
-    In your first week, you complete a clearly defined block of vocabulary,
-    begin applying those words in structured sentences, and review within
-    a system that requires no customization. You don’t have to design your workflow or decide what comes next.
-    You simply execute.
-  </p>
+        <h3 class="hsk-subhead">The Ongoing Experience</h3>
+        <p class="hsk-text">As you continue, the structure stays familiar while the difficulty grows. Blocks are finite, review is predictable, and progress remains visible. The experience is calm rather than frantic, focused rather than scattered. Even on low-energy days, you have a place to return.</p>
 
-  <h3 class="hsk-subhead">The Ongoing Experience</h3>
-  <p class="hsk-text">
-    As you continue, the structure remains steady.
-    Blocks are finite. Progress is visible. Review is predictable.
-    The system handles small decisions like what to revisit, what to reinforce,
-    and what to move past, so your attention stays on learning.
-  </p>
-  <p class="hsk-text">
-    The experience is calm rather than frantic.
-    Focused rather than scattered.
-    Built to work even on low-energy days.
-  </p>
-
-  <h3 class="hsk-subhead">Long-Term Outcome</h3>
-  <p class="hsk-text">
-    Over time, this creates stable progression through the available HSK levels.
-    Retention strengthens. Application becomes more automatic. Exam preparation feels structured instead of chaotic.
-    You build fluency without constantly rebuilding your system.
-  </p>
-  
-</div>
-
-
-    <button class="hsk-acc-btn" type="button" data-acc-btn>
-      Features
+        <h3 class="hsk-subhead">Long-Term Outcome</h3>
+        <p class="hsk-text">Over time, this creates a stable path from HSK 1 through HSK 6. Retention strengthens, application becomes more automatic, and exam preparation feels less chaotic. You build Chinese without constantly rebuilding your study system. That is the point of the companion system.</p>
+    </div>
+    <button class="hsk-acc-btn" type="button" data-acc-btn aria-expanded="false" aria-controls="hsk-panel-4">
+      What's Included
       <span class="hsk-acc-icon" aria-hidden="true">+</span>
     </button>
- <div class="hsk-acc-panel" data-acc-panel>
+    <div class="hsk-acc-panel" id="hsk-panel-4" data-acc-panel>
+      <h3 class="hsk-subhead">Current Learning System</h3>
+        <p class="hsk-text">HSK 1 and HSK 2 are free to try, and guided progression is currently available through HSK 5. The app includes structured word blocks, sentence practice, listening, typing, recall, review support, HSKK speaking preparation, milestone guidance, and application-focused learning phases. HSK 6 is in development. The system is built to support both exam progress and usable Chinese.</p>
 
-  <h3 class="hsk-subhead">HSK Alignment & Character Set</h3>
-  <p class="hsk-text">
-    The app is built around Simplified Chinese, aligning directly with HSK requirements.
-    Vocabulary follows the new HSK 3.0 framework, with words organized by their official bands
-    so learners always know where they stand.
-  </p>
-
-    <h3 class="hsk-subhead">Progress Tracking & Weekly Structure</h3>
-<p class="hsk-text">
-  Progress is structured around weekly plans designed to define the minimum effective work
-  needed to move forward. Each week outlines exactly what to train, removing guesswork
-  while keeping expectations realistic.
-</p>
-<p class="hsk-text">
-  Learners can move faster, slower, or jump ahead as needed, but the baseline structure
-  ensures progress remains steady even during busy or low-energy periods.
-  The system tracks completion through structured blocks rather than abstract streaks
-  or gamified metrics.
-</p>
-
-  <h3 class="hsk-subhead">Structured Word Blocks</h3>
-  <p class="hsk-text">
-    Vocabulary is organized into 100-word blocks sorted by HSK 3.0 level.
-    This creates clear, finite units of progress and removes the ambiguity of endless word lists.
-  </p>
-
-  <h3 class="hsk-subhead">Offline study</h3>
-  <p class="hsk-text">
-    Study downloaded lessons while your access is valid. Connect to the internet
-    to download new lessons, check access, sign in or sync where available.
-  </p>
-
-  <h3 class="hsk-subhead">Platform Support</h3>
-  <p class="hsk-text">
-    The HSK 1-6 Companion App is available on iOS and Android. Windows and macOS versions are coming soon.
-  </p>
-
-  <h3 class="hsk-subhead">Adapted Memory Techniques</h3>
-  <p class="hsk-text">
-    The app incorporates a structured memory approach inspired by techniques developed
-    by six-time USA Memory Champion Nelson Dellis, adapted specifically for language learning
-    to improve retention, recall, and long-term stability.
-  </p>
-
-  <h3 class="hsk-subhead">Practice Designed For Real-World Skills</h3>
-  <p class="hsk-text">
-    Each question type targets a specific friction point in language learning:
-    sentence construction under pressure, active pronunciation,
-    real-time listening comprehension, writing and character encoding,
-    and increasing fluency across all of these skills.
-    The goal is not to replicate the exam, but to make exam questions feel trivial by comparison.
-  </p>
-
-  <h3 class="hsk-subhead">Audio & Pronunciation Training</h3>
-  <p class="hsk-text">
-    Listening practice, pronunciation training, and audio support are built in,
-    using recorded speech and text-to-speech to train both recognition and production.
-  </p>
-
-  <h3 class="hsk-subhead">Study Plans Built For Sustainability</h3>
-  <p class="hsk-text">
-    Study plans are designed to build stamina, reduce burnout,
-    and deliver maximum results with minimum effective time investment.
-  </p>
-
-  <h3 class="hsk-subhead">HSK Exam Breakdowns & Integration</h3>
-  <p class="hsk-text">
-    Each level includes a clear breakdown of exam structure,
-    guidance on external resources, and instructions on how to integrate
-    exam preparation with daily training inside the app.
-  </p>
-
-  <h3 class="hsk-subhead">Specialized Word Lists & Dictionary</h3>
-  <p class="hsk-text">
-    Curated word lists for topics like food, sports, surnames, and many more are included
-    alongside a built-in dictionary that shows block placement and usage context.
-  </p>
-
-  <h3 class="hsk-subhead">Practice Sentence Generation</h3>
-  <p class="hsk-text">
-    A dedicated practice sentence system allows learners to generate
-    and train sentences dynamically, reinforcing grammar and comprehension.
-  </p>
-
-  <h3 class="hsk-subhead">Visual Comfort Modes</h3>
-  <p class="hsk-text">
-    Two visual themes are available: Volcanic Ash for low-light environments
-    and Bamboo Paper for a brighter, reading-focused experience.
-  </p>
-
-  <h3 class="hsk-subhead">Accounts and progress</h3>
-  <p class="hsk-text">
-    Guests keep their progress on the device. In versions with connected study,
-    you can use Google or Apple to sign in to the WMOL Learning System.
-    Where sync is available, signing in starts automatic progress sync.
-  </p>
-
-
-</div>
-
-
-<button class="hsk-acc-btn" type="button" data-acc-btn>
-  Development Log
-  <span class="hsk-acc-icon" aria-hidden="true">+</span>
-</button>
-<div class="hsk-acc-panel" data-acc-panel>
-
-  <h3 class="hsk-subhead">January 2026 - System Build Started</h3>
+        <h3 class="hsk-subhead">Practical Skill Coverage</h3>
+        <p class="hsk-text">The app trains vocabulary, sentence construction, pronunciation, listening comprehension, recall, review, and application. It also includes specialized word lists, a built-in dictionary, exam breakdowns, and visual comfort modes. Practice is typing-based because the system prioritizes comprehension, recall, and functional use. Handwriting can be paired separately if that matters to your goals.</p>
+    </div>
+    <button class="hsk-acc-btn" type="button" data-acc-btn aria-expanded="false" aria-controls="hsk-panel-5">
+      Start Early Access
+      <span class="hsk-acc-icon" aria-hidden="true">+</span>
+    </button>
+    <div class="hsk-acc-panel" id="hsk-panel-5" data-acc-panel>
+      <h3 class="hsk-subhead">Start Small</h3>
+        <p class="hsk-text">You do not need to rebuild your entire Chinese study system today. Start with the first block and let the structure show you what comes next. HSK 1-2 are free, so the first step is low risk. If the system helps you feel more oriented, keep going.</p>
+    </div>
+    <button class="hsk-acc-btn" type="button" data-acc-btn aria-expanded="false" aria-controls="hsk-panel-6">
+      Development Log
+      <span class="hsk-acc-icon" aria-hidden="true">+</span>
+    </button>
+    <div class="hsk-acc-panel" id="hsk-panel-6" data-acc-panel>
+      <h3 class="hsk-subhead">January 2026 - System Build Started</h3>
   <p class="hsk-text">
     Initial development began around the core idea: build a structured HSK learning system that reduces scattered studying, repeated relearning, and uncertainty about what to do next.
   </p>
@@ -529,67 +312,33 @@
   <p class="hsk-text">
     HSK 6 is currently in development. The goal is to keep expanding the system while preserving what makes it useful: clear structure, steady progression, guided review, and practical application.
   </p>
-
-</div>
-<button class="hsk-acc-btn" type="button" data-acc-btn>
-  Start Early Access
-  <span class="hsk-acc-icon" aria-hidden="true">+</span>
-</button>
-<div class="hsk-acc-panel" data-acc-panel>
-
-  <h3 class="hsk-subhead">HSK 5 Ready</h3>
-  <p class="hsk-text">
-    The HSK 1-6 Companion App now includes guided progression through HSK 5,
-    with HSK 6 currently in development.
-  </p>
-
-  <h3 class="hsk-subhead">Free study and Premium</h3>
-  <p class="hsk-text">
-    Open the study plan to see which lessons are free in your version.
-    Review the price, billing period and renewal terms before you subscribe.
-  </p>
-
-  <p class="hsk-text">
-    The goal is to keep improving the system without losing what makes it useful:
-    clear structure, guided progression, review support, and practical application.
-  </p>
-
-  <h3 class="hsk-subhead">Questions Or Additional Information</h3>
-  <p class="hsk-text">
-    If you have questions, want more information, or are exploring whether this fits your learning, tutoring, team, or program needs, contact WangMethodOfLearning@gmail.com.
-  </p>
-
-</div>
-
-
-    <button class="hsk-acc-btn" type="button" data-acc-btn>
+    </div>
+    <a class="hsk-acc-btn" href="/tools/hsk/terms/" data-acc-btn aria-expanded="false" aria-controls="hsk-panel-7">
       Terms of Use
       <span class="hsk-acc-icon" aria-hidden="true">+</span>
-    </button>
-<div class="hsk-acc-panel" data-acc-panel data-hsk-policy="terms">
-  <p class="hsk-text"><a href="/tools/hsk/terms/">Open the full Terms of Use</a></p>
-  {% include "landing/hsk-terms-content.html" %}
-</div>
-
-
-    <button class="hsk-acc-btn" type="button" data-acc-btn>
+    </a>
+    <div class="hsk-acc-panel" id="hsk-panel-7" data-acc-panel data-hsk-policy="terms">
+      {% include "landing/hsk-terms-content.html" %}
+    </div>
+    <a class="hsk-acc-btn" href="/tools/hsk/privacy/" data-acc-btn aria-expanded="false" aria-controls="hsk-panel-8">
       Privacy Policy
       <span class="hsk-acc-icon" aria-hidden="true">+</span>
-    </button>
-<div class="hsk-acc-panel" data-acc-panel data-hsk-policy="privacy">
-  <p class="hsk-text"><a href="/tools/hsk/privacy/">Open the full Privacy Policy</a></p>
-  {% include "landing/hsk-privacy-content.html" %}
-</div>
-
+    </a>
+    <div class="hsk-acc-panel" id="hsk-panel-8" data-acc-panel data-hsk-policy="privacy">
+      {% include "landing/hsk-privacy-content.html" %}
+    </div>
   </div>
 
 <div class="hsk-close hsk-cta">
   <p class="hsk-cta-text" id="hskBottomCtaText">
-    Make Chinese stick between sessions. Start with a free lesson.
+    Make Chinese stick between sessions. HSK 1-2 are free to try.
   </p>
-  <div class="hsk-cta-links">
-    <a id="hskBottomCtaPrimary" href="https://apps.apple.com/app/id6759127346" class="hsk-cta-btn">Download on iOS</a>
-    <a id="hskBottomCtaSecondary" href="https://play.google.com/store/apps/details?id=com.wangmethodoflearning.hskcompanion&pcampaignid=web_share" class="hsk-cta-btn">Download on Android</a>
+  <a class="hsk-cta-btn" id="hskBottomCtaPrimary" hidden></a>
+  <div class="hsk-cta-links hsk-downloads" role="group" aria-label="HSK downloads">
+    <a href="https://apps.apple.com/app/id6759127346" class="hsk-cta-btn" aria-label="Download on iOS from the App Store">iOS <small>App Store</small></a>
+    <a href="https://play.google.com/store/apps/details?id=com.wangmethodoflearning.hskcompanion&pcampaignid=web_share" class="hsk-cta-btn" aria-label="Download on Android from Google Play">Android <small>Google Play</small></a>
+    <span>Windows <small>Coming soon</small></span>
+    <span>macOS <small>Coming soon</small></span>
   </div>
 </div>
 </section>
@@ -608,8 +357,8 @@
 const audienceData = {
   learners: {
     title: "Learn Chinese without constantly starting over.",
-    desc: "For learners who understand during study but lose momentum later, this guided system helps you stay oriented, review consistently, and keep progressing from HSK 1 through HSK 5. HSK 6 is in development.",
-    line: "Start with a free lesson. Check your study plan for available content."
+    desc: "For learners who understand during study but lose momentum later, this guided system helps you stay oriented, review consistently, and keep progressing from HSK 1 through HSK 6.",
+    line: "HSK 1-2 are free. Start with the first block today."
   },
   tutors: {
     title: "Help students keep learning between lessons.",
@@ -630,7 +379,7 @@ const audienceData = {
 
 const audienceBottomCtaData = {
   learners: {
-    text: "Learn Chinese without constantly starting over. Try a free lesson.",
+    text: "Learn Chinese without constantly starting over. HSK 1-2 are free to try.",
     primaryText: "Download on iOS",
     primaryHref: "https://apps.apple.com/app/id6759127346",
     secondaryText: "Download on Android",
@@ -805,14 +554,14 @@ const audienceAccordionData = {
         <p class="hsk-text">As you continue, the structure stays familiar while the difficulty grows. Blocks are finite, review is predictable, and progress remains visible. The experience is calm rather than frantic, focused rather than scattered. Even on low-energy days, you have a place to return.</p>
 
         <h3 class="hsk-subhead">Long-Term Outcome</h3>
-        <p class="hsk-text">Over time, this creates a stable path through the available HSK levels. Retention strengthens, application becomes more automatic, and exam preparation feels less chaotic. You build Chinese without constantly rebuilding your study system. That is the point of the companion system.</p>
+        <p class="hsk-text">Over time, this creates a stable path from HSK 1 through HSK 6. Retention strengthens, application becomes more automatic, and exam preparation feels less chaotic. You build Chinese without constantly rebuilding your study system. That is the point of the companion system.</p>
       `
     },
     {
       title: "What's Included",
       html: `
         <h3 class="hsk-subhead">Current Learning System</h3>
-        <p class="hsk-text">Start with a free lesson. Guided study is available through HSK 5. The app includes structured word blocks, sentence practice, listening, typing, recall, review support, HSKK speaking preparation, milestone guidance, and application-focused learning phases. HSK 6 is in development. The system is built to support both exam progress and usable Chinese.</p>
+        <p class="hsk-text">HSK 1 and HSK 2 are free to try, and guided progression is currently available through HSK 5. The app includes structured word blocks, sentence practice, listening, typing, recall, review support, HSKK speaking preparation, milestone guidance, and application-focused learning phases. HSK 6 is in development. The system is built to support both exam progress and usable Chinese.</p>
 
         <h3 class="hsk-subhead">Practical Skill Coverage</h3>
         <p class="hsk-text">The app trains vocabulary, sentence construction, pronunciation, listening comprehension, recall, review, and application. It also includes specialized word lists, a built-in dictionary, exam breakdowns, and visual comfort modes. Practice is typing-based because the system prioritizes comprehension, recall, and functional use. Handwriting can be paired separately if that matters to your goals.</p>
@@ -822,7 +571,7 @@ const audienceAccordionData = {
       title: "Start Early Access",
       html: `
         <h3 class="hsk-subhead">Start Small</h3>
-        <p class="hsk-text">You do not need to rebuild your entire Chinese study system today. Start with the first block and let the structure show you what comes next. Choose a free lesson in your study plan. If the system helps you feel more oriented, keep going.</p>
+        <p class="hsk-text">You do not need to rebuild your entire Chinese study system today. Start with the first block and let the structure show you what comes next. HSK 1-2 are free, so the first step is low risk. If the system helps you feel more oriented, keep going.</p>
       `
     },
 {
@@ -890,7 +639,7 @@ const audienceAccordionData = {
       title: "What's Included",
       html: `
         <h3 class="hsk-subhead">Tutor-Supportive Tools</h3>
-        <p class="hsk-text">The app includes HSK 1-5 progression, structured word blocks, sentence practice, listening, typing, recall, review weeks, HSKK speaking support, application-focused practice, and milestone guidance. Students can use it independently while tutors continue guiding higher-level understanding. HSK 6 is in development. The system is designed to make between-session work easier to sustain.</p>
+        <p class="hsk-text">The app includes HSK 1-5 progression, structured word blocks, sentence practice, listening, typing, recall, review weeks, HSKK speaking support, application-focused practice, and milestone guidance. Students can use it independently while tutors continue guiding higher-level understanding. HSK 1-2 are free to try, and HSK 6 is in development. The system is designed to make between-session work easier to sustain.</p>
       `
     },
     {
@@ -965,7 +714,7 @@ const audienceAccordionData = {
       title: "What's Included",
       html: `
         <h3 class="hsk-subhead">Training Support</h3>
-        <p class="hsk-text">The app includes structured HSK progression, word blocks, sentence practice, listening, typing, recall, guided review, HSKK speaking support, and application-focused learning phases. It can support employees who need a clearer language-learning path for customer-facing or workplace communication. Guided study is available through HSK 5. HSK 6 is in development.</p>
+        <p class="hsk-text">The app includes structured HSK progression, word blocks, sentence practice, listening, typing, recall, guided review, HSKK speaking support, and application-focused learning phases. It can support employees who need a clearer language-learning path for customer-facing or workplace communication. HSK 1-2 are free to preview, HSK 5 is available, and HSK 6 is in development.</p>
       `
     },
     {
@@ -1043,7 +792,7 @@ const audienceAccordionData = {
       title: "What's Included",
       html: `
         <h3 class="hsk-subhead">Program Support</h3>
-        <p class="hsk-text">The system includes HSK 1-5 progression, word blocks, structured sentences, listening and recall training, guided review, HSKK speaking support, milestone guidance, and application-focused learning phases. HSK 6 is in development. The app can support independent study, class supplementation, or pilot exploration. Its strongest value is continuity outside formal instruction.</p>
+        <p class="hsk-text">The system includes HSK 1-5 progression, word blocks, structured sentences, listening and recall training, guided review, HSKK speaking support, milestone guidance, and application-focused learning phases. HSK 1-2 are free to preview, and HSK 6 is currently in development. The app can support independent study, class supplementation, or pilot exploration. Its strongest value is continuity outside formal instruction.</p>
       `
     },
     {
@@ -1077,7 +826,7 @@ const audienceDesc = document.getElementById('hskAudienceDesc');
 const audienceLine = document.getElementById('hskAudienceLine');
 const bottomCtaText = document.getElementById('hskBottomCtaText');
 const bottomCtaPrimary = document.getElementById('hskBottomCtaPrimary');
-const bottomCtaSecondary = document.getElementById('hskBottomCtaSecondary');
+const bottomIOS = document.querySelector('.hsk-close .hsk-downloads a');
 
 let i = 0;
 
@@ -1122,7 +871,7 @@ function renderAudienceAccordions(audience){
 
     panel.innerHTML = item.html;
     btn.setAttribute('aria-expanded', 'false');
-    panel.style.maxHeight = '0px';
+    panel.scrollTop = 0;
   });
 }
 
@@ -1169,15 +918,12 @@ function renderBottomCta(audience){
 
   if (bottomCtaText) bottomCtaText.textContent = data.text;
 
-  if (bottomCtaPrimary) {
-    bottomCtaPrimary.textContent = data.primaryText;
-    bottomCtaPrimary.href = data.primaryHref;
-  }
-
-  if (bottomCtaSecondary) {
-    bottomCtaSecondary.textContent = data.secondaryText;
-    bottomCtaSecondary.href = data.secondaryHref;
-  }
+  const request = data.primaryHref.startsWith('mailto:');
+  bottomCtaPrimary.hidden = !request;
+  bottomCtaPrimary.textContent = request ? data.primaryText : '';
+  if (request) bottomCtaPrimary.href = data.primaryHref;
+  else bottomCtaPrimary.removeAttribute('href');
+  bottomIOS.setAttribute('aria-label', request ? data.secondaryText : data.primaryText);
 }
 function goTo(nextIndex){
   if (!track || slides.length === 0) return;
@@ -1235,40 +981,21 @@ goTo(0);
 shotCaption?.classList.add('is-visible');
 
 
-    // ===== Accordion (single-open, click to toggle) =====
-    const acc = document.querySelector('[data-acc]');
-    if (acc){
-      const btns = Array.from(acc.querySelectorAll('[data-acc-btn]'));
-      const panels = Array.from(acc.querySelectorAll('[data-acc-panel]'));
-
-      function closeAll(){
-        btns.forEach(b => b.setAttribute('aria-expanded', 'false'));
-        panels.forEach(p => p.style.maxHeight = '0px');
-      }
-
-      closeAll();
-
-      btns.forEach((btn, idx) => {
-        btn.setAttribute('aria-expanded', 'false');
-        btn.addEventListener('click', () => {
-          const panel = panels[idx];
-          const isOpen = btn.getAttribute('aria-expanded') === 'true';
-
-          closeAll();
-
-          if (!isOpen){
-            btn.setAttribute('aria-expanded', 'true');
-const cap = Math.floor(window.innerHeight * 0.55); // ~55% viewport height
-const full = panel.scrollHeight;
-
-panel.style.maxHeight = Math.min(full, cap) + 'px';
-panel.style.overflowY = (full > cap) ? 'auto' : 'hidden';
-
-
-          }
-        });
+    // Plain clicks expand each policy in place. Keep native destinations for
+    // crawlers, opening in another tab and browsers without JavaScript.
+    const buttons = document.querySelectorAll('[data-acc-btn]');
+    buttons.forEach(btn => {
+      if (btn.tagName === 'A') btn.addEventListener('keydown', event => {
+        if (event.key === ' ') { event.preventDefault(); btn.click(); }
       });
-    }
+      btn.addEventListener('click', event => {
+        if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+        event.preventDefault();
+        const opening = btn.getAttribute('aria-expanded') !== 'true';
+        buttons.forEach(b => b.setAttribute('aria-expanded', String(b === btn && opening)));
+        if (opening) btn.nextElementSibling.scrollTop = 0;
+      });
+    });
   })();
 </script>
 
