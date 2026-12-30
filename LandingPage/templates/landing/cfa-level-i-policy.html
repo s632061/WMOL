@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{{ policy_title }} | CFA Level I Companion App | WMOL Learning System</title>
+<link rel="stylesheet" href="/static/css/cfa-level-i-v1.css">
+<style>
+@media(prefers-color-scheme:light){:root{--bg:var(--paper);--fg:var(--ink);--hi:var(--ink);color-scheme:light}}
+html,body{margin:0;height:auto;overflow:visible}
+body{padding:clamp(18px,5vw,62px) max(20px,env(safe-area-inset-left)) 3rem;overflow-wrap:anywhere}
+.cfa-notice{max-width:44rem;margin:0 auto;color:var(--fg,#f5f1e6);font:1.06rem/1.65 var(--sans,Arial,sans-serif)}
+.cfa-notice nav{display:flex;gap:1rem 1.6rem;align-items:center;flex-wrap:wrap;border-block:1px solid var(--line);padding:.7rem 0}
+.cfa-notice a{color:inherit;text-underline-offset:.19em;text-decoration:underline}
+.cfa-notice a:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.cfa-notice nav a,.cfa-notice .back{display:inline-flex;align-items:center;min-height:44px;font-size:1rem}
+.cfa-notice h1,.cfa-notice h3{font:700 1.38rem/1.28 var(--serif,serif);color:var(--hi,#e6c785);margin:1.8rem 0 .5rem;letter-spacing:normal}
+.cfa-notice h1{font-size:clamp(2rem,7vw,3.4rem);margin:.25rem 0 1rem}
+.cfa-notice p{font:inherit;margin:.55rem 0 1rem}
+.cfa-notice .brand{font-size:.93rem;letter-spacing:.045em;font-weight:bold;margin:2rem 0 0}
+.cfa-notice nav{margin-top:2rem}
+@media print{html,body{background:white}.cfa-notice,.cfa-notice h1,.cfa-notice h3{color:black}.cfa-notice h3{break-after:avoid}.cfa-notice nav,.cfa-notice .back{display:none}}
+</style>
+</head>
+<body>
+<div role="main" class="cfa-notice">
+<a class="back" href="/tools/cfa-level-i/">← CFA Level I Companion App</a>
+<p class="brand">WMOL Learning System</p>
+<h1>{{ policy_title }}</h1>
+<h2 style="font:700 1.2rem var(--sans);margin:1rem 0">CFA Level I Companion</h2>
+{% include notice %}
+<nav aria-label="CFA Level I Companion">
+<a href="/tools/cfa-level-i/">CFA Level I</a>
+<a href="/tools/cfa-level-i/terms/">Terms of Use</a>
+<a href="/tools/cfa-level-i/privacy/">Privacy Policy</a>
+</nav>
+</div>
+</body>
+</html>

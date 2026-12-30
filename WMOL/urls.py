@@ -23,6 +23,22 @@ from django.views.generic import TemplateView
 urlpatterns = [
     path("admin/", admin.site.urls),
     path("tools/cfa-level-i/", TemplateView.as_view(template_name="landing/cfa-level-i.html"), name="cfa_level_i_companion"),
+    path(
+        "tools/cfa-level-i/terms/",
+        TemplateView.as_view(
+            template_name="landing/cfa-level-i-policy.html",
+            extra_context={"policy_title": "Terms of Use", "notice": "landing/cfa-level-i-terms.html"},
+        ),
+        name="cfa_level_i_terms",
+    ),
+    path(
+        "tools/cfa-level-i/privacy/",
+        TemplateView.as_view(
+            template_name="landing/cfa-level-i-policy.html",
+            extra_context={"policy_title": "Privacy Policy", "notice": "landing/cfa-level-i-privacy.html"},
+        ),
+        name="cfa_level_i_privacy",
+    ),
     path("tools/aws-saa/", TemplateView.as_view(template_name="landing/aws-saa.html"), name="aws_saa_companion"),
     path("tools/shrm/", TemplateView.as_view(template_name="landing/shrm.html"), name="shrm_companion"),
     path("tools/securityplus/", TemplateView.as_view(template_name="landing/securityplus.html"), name="securityplus_companion"),
